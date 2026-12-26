@@ -11,6 +11,9 @@ Generates UI templates in SVG and HTML (other formats later) from sketches of UI
 <td width="33%" valign="top"><a href="templates/maternal-ui-html-1/"><img src="docs/thumbnails/maternal-ui-html-1.png" alt="Demo page of Maternal UI (HTML)"></a><br><b>Maternal UI (HTML)</b><br><code>maternal-ui-html-1</code></td>
 <td width="33%" valign="top"><a href="templates/maternal-ui-svg-1/"><img src="docs/thumbnails/maternal-ui-svg-1.png" alt="Demo page of Maternal UI (SVG)"></a><br><b>Maternal UI (SVG)</b><br><code>maternal-ui-svg-1</code></td>
 </tr>
+<tr>
+<td width="33%" valign="top"><a href="templates/vanille-1/"><img src="docs/thumbnails/vanille-1.png" alt="Demo page of Vanille (HTML)"></a><br><b>Vanille (HTML)</b><br><code>vanille-1</code></td>
+</tr>
 </table>
 <!-- gallery:end -->
 

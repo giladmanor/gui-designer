@@ -1,0 +1,506 @@
+/* Vanille. Thick matte cream slabs on a warm wall, few flat colours, crisp geometric glyphs.
+   One soft light from the upper left: rims are bright there, and shadows fall down and to the right.
+   Put class="va" on <body>. Everything else is named .va-*. Change the tokens below to re-theme. */
+
+:root {
+  /* Wall and slab */
+  --va-wall: #f8efde;               /* lit corner of the wall */
+  --va-wall-far: #ecdcc1;           /* the corner away from the light */
+  --va-cream: #f4ecdb;              /* slabs, keys, knobs */
+  --va-lip: #fffaee;                /* the lit rim of an edge */
+  --va-bar: #dac5ad;                /* flat bars: table head, placeholders, disabled */
+
+  /* Colours, from light to dark */
+  --va-sand: #f5d3ab;
+  --va-apricot: #fcbb87;            /* "on", filled part of a track */
+  --va-rose: #dd9072;
+  --va-terracotta: #cc7250;         /* decoration only: no text on it */
+  --va-cocoa: #804f3a;
+  --va-chocolate: #6b3d2d;          /* main action, empty part of a track */
+
+  /* Meaning. Always used together with a shape: square, circle, triangle, hexagon */
+  --va-info: #c4a188;
+  --va-success: #b0af72;
+  --va-warning: #efbe55;
+  --va-error: #a5452a;
+
+  /* Text and lines */
+  --va-ink: #4a271b;                /* on cream, bar, sand, apricot, rose and the meaning colours except error */
+  --va-ink-soft: #704c3b;           /* on cream and the wall only */
+  --va-on-dark: #fcf3e2;            /* on cocoa, chocolate and error */
+  --va-line: #a07a5f;               /* edge of a field: 3:1 on cream */
+  --va-focus: #a5452a;              /* keyboard focus ring */
+
+  /* Type */
+  --va-font: "Avenir Next", "Century Gothic", "URW Gothic", Futura, system-ui, sans-serif;
+  --va-size: 15px;
+  --va-size-small: 13px;
+  --va-size-title: 20px;
+  --va-size-display: 38px;
+
+  /* Shape and space */
+  --va-control: 46px;               /* height of a control */
+  --va-radius-slab: 28px;
+  --va-radius-key: 14px;
+  --va-radius-pill: 999px;
+  --va-gap: 30px;                   /* between slabs */
+  --va-pad: 30px;                   /* inside a slab */
+  --va-ring: 3px;                   /* focus ring */
+  --va-speed: .18s;
+
+  /* Light. The two shadow colours are "r g b" */
+  --va-shade: 146 98 44;            /* cast on the wall */
+  --va-shade-near: 112 62 28;       /* cast on a slab, and the turned-away edge */
+  --va-edge-slab: inset 2px 3px 1.5px var(--va-lip), inset -2.5px -3.5px 3px rgb(var(--va-shade) / .4);
+  --va-cast-slab: 1px 2px 3px rgb(var(--va-shade) / .7), 5px 8px 12px rgb(var(--va-shade) / .5), 15px 19px 34px rgb(var(--va-shade) / .36);
+  --va-edge: inset 0 0 0 .75px rgb(var(--va-shade-near) / .22), inset 1.5px 2px 1px rgb(255 250 236 / .5), inset -2px -2.5px 1.5px rgb(var(--va-shade-near) / .46);
+  --va-edge-dark: inset 0 0 0 .75px rgb(38 10 2 / .5), inset 1.5px 2px 1.5px rgb(255 206 172 / .32), inset -2px -3px 2px rgb(32 8 0 / .6);
+  --va-cast: 1px 1.5px 1.5px rgb(var(--va-shade-near) / .6), 3px 5px 8px rgb(var(--va-shade-near) / .32);
+  --va-cast-up: 1px 2px 2px rgb(var(--va-shade-near) / .5), 5px 9px 15px rgb(var(--va-shade-near) / .32);
+  --va-cast-down: 0 1px 1px rgb(var(--va-shade-near) / .5);
+  --va-edge-down: inset 2px 3px 5px rgb(var(--va-shade-near) / .45), inset -1px -1px 1px rgb(255 250 236 / .25);
+  --va-groove: inset 1px 2px 1.5px rgb(40 10 2 / .72), inset 2px 5px 6px rgb(40 10 2 / .3), inset -1px -1px 1px rgb(40 10 2 / .25), .5px 1.5px 0 var(--va-lip), -1px -1px 1px rgb(255 250 238 / .7);
+  --va-dent: inset 1.5px 2.5px 4px rgb(var(--va-shade-near) / .26), 1px 1.5px 0 var(--va-lip);
+  --va-inlay: inset 0 0 0 2.5px var(--va-chocolate), inset 0 0 0 4px var(--va-lip), 0 0 0 1.5px var(--va-lip);
+}
+
+/* ---- Page ---- */
+.va {
+  margin: 0; min-height: 100vh; color: var(--va-ink);
+  background: linear-gradient(125deg, var(--va-wall), var(--va-wall-far)) var(--va-wall-far);
+  font: 500 var(--va-size)/1.5 var(--va-font); -webkit-font-smoothing: antialiased; accent-color: var(--va-chocolate);
+}
+.va *, .va *::before, .va *::after { box-sizing: border-box; }
+.va :where(h1, h2, h3, p, ul, ol, fieldset, legend, hr) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.va :where(ul, ol) { list-style: none; }
+.va :where(button, input, select, textarea) { font: inherit; color: inherit; margin: 0; }
+.va [hidden] { display: none !important; }
+.va-page { max-width: 1200px; margin: 0 auto; padding: 36px 40px 56px; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--va-gap); }
+
+/* Slabs sit on the wall in full-width strips and in halves */
+.va-slab { position: relative; padding: var(--va-pad); border-radius: var(--va-radius-slab); background: var(--va-cream); box-shadow: var(--va-edge-slab), var(--va-cast-slab); }
+.va-slab--strip { padding: 18px 24px; }
+.va-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--va-min, 440px)), 1fr)); gap: var(--va-gap); }
+.va-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-content: start; }
+.va-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+
+.va-display { font-size: var(--va-size-display); font-weight: 700; line-height: 1.1; letter-spacing: -.02em; }
+.va-title { font-size: var(--va-size-title); font-weight: 700; line-height: 1.25; letter-spacing: -.01em; }
+.va-soft { color: var(--va-ink-soft); }
+.va-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.va-link { color: var(--va-ink); border-radius: 6px; padding: 2px 3px; text-decoration: underline; text-decoration-color: var(--va-terracotta); text-decoration-thickness: 2px; text-underline-offset: 4px; transition: background-color var(--va-speed); }
+.va-link:hover { background: rgb(var(--va-shade) / .16); text-decoration-color: var(--va-ink); }
+.va-link:active { background: rgb(var(--va-shade) / .32); }
+.va-divider { height: 3px; margin: 6px 10px; border-radius: 3px; box-shadow: var(--va-dent); background: rgb(var(--va-shade) / .3); }
+
+/* ---- Focus: one ring, with a gap, on everything but text fields ---- */
+.va :focus-visible, .va .is-focus { outline: var(--va-ring) solid var(--va-focus); outline-offset: 3px; }
+
+/* ---- Raised things: buttons, keys, chips, badges ----
+   --c is the face, --ink the text on it. Add a colour class to any of them, or to a cap */
+:where(.va-btn) { --c: var(--va-cream); --ink: var(--va-ink); }
+:where(.va-chip, .va-badge) { --c: var(--va-sand); --ink: var(--va-ink); }
+:where(.va-key__cap) { --c: var(--va-rose); --ink: var(--va-ink); }
+.va-sand { --c: var(--va-sand); }
+.va-apricot { --c: var(--va-apricot); }
+.va-rose { --c: var(--va-rose); }
+.va-terracotta { --c: var(--va-terracotta); }
+.va-cocoa { --c: var(--va-cocoa); --ink: var(--va-on-dark); --va-edge: var(--va-edge-dark); }
+.va-chocolate, .va-btn--primary { --c: var(--va-chocolate); --ink: var(--va-on-dark); --va-edge: var(--va-edge-dark); }
+.va-btn--danger { --c: var(--va-error); --ink: var(--va-on-dark); --va-edge: var(--va-edge-dark); }
+
+.va-btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: var(--va-control); padding: 8px 24px;
+  border: 0; border-radius: var(--va-radius-pill); background: var(--c); color: var(--ink); font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer;
+  box-shadow: var(--va-edge), var(--va-cast);
+  transition: box-shadow var(--va-speed), translate var(--va-speed), background-color var(--va-speed);
+}
+.va-btn > .va-icon:first-child { margin-left: -6px; --va-icon: 22px; }
+.va-btn:hover, .va-btn.is-hover { background: color-mix(in srgb, var(--c), #fff 9%); box-shadow: var(--va-edge), var(--va-cast-up); translate: 0 -1px; }
+.va-btn:active, .va-btn.is-active { background: color-mix(in srgb, var(--c), rgb(var(--va-shade-near)) 9%); box-shadow: var(--va-edge-down), var(--va-cast-down); translate: 0 1px; }
+/* Icon only: a rounded square tile */
+.va-btn--icon { width: var(--va-control); padding: 0; border-radius: var(--va-radius-key); }
+.va-btn--icon > .va-icon:first-child { margin: 0; }
+.va-btn--small { min-height: 34px; padding: 4px 16px; font-size: var(--va-size-small); }
+.va-btn--text { background: none; box-shadow: none; padding: 8px 14px; text-decoration: underline; text-decoration-color: var(--va-terracotta); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.va-btn--text:hover { background: rgb(var(--va-shade) / .16); box-shadow: none; translate: 0; }
+.va-btn--text:active { background: rgb(var(--va-shade) / .28); box-shadow: var(--va-dent); }
+.va-btn:disabled { background: color-mix(in srgb, var(--va-bar), var(--va-cream) 35%); color: #86644f; box-shadow: var(--va-dent); translate: 0; cursor: not-allowed; }
+.va-btn[aria-busy="true"] { pointer-events: none; }
+/* Four dots, like the dots glyph, turning in steps */
+.va-spinner { width: 18px; height: 18px; margin-left: -5px; border-radius: 4px; background: radial-gradient(circle 3.6px at 4px 4px, var(--va-apricot) 92%, transparent), radial-gradient(circle 3.6px at 14px 4px, rgb(252 243 226 / .75) 92%, transparent), radial-gradient(circle 3.6px at 14px 14px, rgb(252 243 226 / .5) 92%, transparent), radial-gradient(circle 3.6px at 4px 14px, rgb(252 243 226 / .3) 92%, transparent); animation: va-turn 1.2s steps(4) infinite; }
+@keyframes va-turn { to { rotate: 1turn; } }
+
+/* Two-part key: a coloured cap with a glyph, and a cream body. The same split is used by alerts, field ends,
+   segmented controls and accordion heads */
+.va-key {
+  display: inline-flex; align-items: stretch; min-height: var(--va-control); padding: 0; border: 0; border-radius: var(--va-radius-key);
+  background: var(--va-cream); color: var(--va-ink); font-weight: 600; text-align: left; box-shadow: var(--va-cast); position: relative; transition: box-shadow var(--va-speed), translate var(--va-speed), background-color var(--va-speed);
+}
+.va-key::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--va-edge); pointer-events: none; }
+.va-key__cap { --va-icon: 24px; flex: none; display: grid; place-items: center; width: 50px; border-radius: var(--va-radius-key) 0 0 var(--va-radius-key); background: var(--c); color: var(--ink); transition: background-color var(--va-speed); }
+.va-key__body { display: inline-flex; align-items: center; gap: 10px; padding: 8px 18px; }
+button.va-key, a.va-key { cursor: pointer; text-decoration: none; }
+button.va-key:hover, a.va-key:hover { background: #f9f3e6; box-shadow: var(--va-cast-up); translate: 0 -1px; }
+button.va-key:active, a.va-key:active { background: #eee3cf; box-shadow: var(--va-cast-down); translate: 0 1px; }
+button.va-key:active::after, a.va-key:active::after { box-shadow: var(--va-edge-down); }
+
+/* Round chip with a glyph */
+.va-chip { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--c); color: var(--ink); box-shadow: var(--va-edge), var(--va-cast); }
+.va-chip--small { width: 30px; height: 30px; --va-icon: 16px; }
+
+/* ---- Places: navigation, tabs and pages. The current one has a chocolate line inlaid at its edge ---- */
+.va-place {
+  --va-edge: inset 1px 1.5px 1.5px var(--va-lip), inset -1.5px -2px 2px rgb(var(--va-shade-near) / .26);
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px; min-height: 42px; min-width: 42px; padding: 6px 18px; border: 0; border-radius: var(--va-radius-pill);
+  background: var(--va-cream); color: var(--va-ink-soft); font-weight: 600; line-height: 1.2; text-decoration: none; cursor: pointer; box-shadow: var(--va-edge), var(--va-cast);
+  transition: box-shadow var(--va-speed), translate var(--va-speed), background-color var(--va-speed), color var(--va-speed);
+}
+.va-place:hover { color: var(--va-ink); background: #f9f3e6; box-shadow: var(--va-edge), var(--va-cast-up); translate: 0 -1px; }
+.va-place:active { color: var(--va-ink); background: #ece0cb; box-shadow: var(--va-edge-down), var(--va-cast-down); translate: 0 1px; }
+.va-place:is([aria-current], [aria-selected="true"]) { color: var(--va-ink); background: var(--va-cream); box-shadow: var(--va-inlay); translate: 0; }
+.va-place:is([aria-current], [aria-selected="true"]):hover { background: #fcf6ea; }
+.va-place:is([aria-current], [aria-selected="true"]):active { background: #ece0cb; }
+.va-place:is(:disabled, [aria-disabled="true"]) { color: #86644f; background: color-mix(in srgb, var(--va-bar), var(--va-cream) 55%); box-shadow: var(--va-dent); translate: 0; cursor: not-allowed; }
+.va-places { display: flex; flex-wrap: wrap; gap: 12px; }
+
+.va-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.va-brand { display: flex; align-items: center; gap: 12px; font-size: 17px; font-weight: 700; letter-spacing: -.01em; }
+.va-breadcrumb { padding-left: 24px; }
+.va-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }
+.va-breadcrumb li + li::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 12px; border-radius: 50%; background: var(--va-terracotta); vertical-align: 2px; }
+.va-breadcrumb [aria-current] { font-weight: 700; }
+
+/* Avatar: a round hollow */
+.va-avatar { --d: 44px; flex: none; position: relative; display: inline-grid; place-items: center; width: var(--d); height: var(--d); border-radius: 50%; background: var(--va-bar); color: var(--va-ink); font-weight: 700; font-size: calc(var(--d) * .34); letter-spacing: .02em; box-shadow: var(--va-groove); }
+.va-avatar--large { --d: 132px; }
+
+/* Badges: a flat pill with a shape, so that colour is not the only sign */
+.va-badge { --va-icon: 13px; display: inline-flex; align-items: center; gap: 7px; min-height: 28px; padding: 3px 13px 3px 10px; border-radius: var(--va-radius-pill); background: var(--c); color: var(--ink); font-size: var(--va-size-small); font-weight: 600; line-height: 1.2; white-space: nowrap; box-shadow: inset 1px 1px 1px rgb(255 250 236 / .4), inset -1px -1.5px 1.5px rgb(var(--va-shade-near) / .36), 1px 1.5px 2px rgb(var(--va-shade-near) / .32); }
+.va-badge--success { --c: var(--va-success); }
+.va-badge--quiet { --c: var(--va-bar); }
+
+/* Progress: the slider's track without its knob */
+.va-progress { display: grid; gap: 14px; }
+.va-progress__track { height: 18px; border-radius: 9px; box-shadow: var(--va-groove); background: linear-gradient(90deg, var(--va-apricot) var(--va-value, 0%), var(--va-chocolate) 0); }
+
+/* ---- Fields: a pill pressed into the slab. With focus it gets the chocolate outline ---- */
+.va-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 18px; align-items: start; }
+.va-field { display: grid; gap: 7px; min-width: 0; }
+.va-field--wide { grid-column: 1 / -1; }
+.va-label { display: flex; justify-content: space-between; gap: 8px; font-size: 14px; font-weight: 600; line-height: 1.35; padding: 0 6px; }
+.va-legend { margin-bottom: 14px; font-size: 16px; font-weight: 700; }
+.va-label output, .va-note { color: var(--va-ink-soft); font-variant-numeric: tabular-nums; }
+.va-required { color: var(--va-error); }
+.va-help, .va-error { font-size: var(--va-size-small); padding: 0 6px; color: var(--va-ink-soft); }
+.va-error { display: flex; align-items: flex-start; gap: 7px; color: var(--va-error); font-weight: 600; --va-icon: 17px; line-height: 1.4; }
+.va-input, .va-box {
+  width: 100%; min-width: 0; height: var(--va-control); border: 1.5px solid var(--va-line); border-radius: 23px; background: #f3ead8; box-shadow: var(--va-dent); color: var(--va-ink);
+  transition: background-color var(--va-speed), border-color var(--va-speed), box-shadow var(--va-speed);
+}
+.va-input { padding: 0 18px; appearance: none; }
+textarea.va-input { display: block; height: auto; min-height: 112px; padding: 13px 18px; line-height: 1.5; resize: vertical; }
+.va-box { position: relative; display: flex; align-items: stretch; }
+.va-box > input:not(.va-swatch) { flex: 1; width: 0; min-width: 0; padding: 0 8px 0 18px; border: 0; background: none; outline: none !important; appearance: none; border-radius: 22px; }
+.va-input::placeholder, .va-box input::placeholder { color: var(--va-ink-soft); opacity: 1; }
+.va-input:hover, .va-input.is-hover, .va-box:hover { background: #fbf5e9; border-color: var(--va-cocoa); }
+.va-input:active, .va-input.is-active, .va-box:has(> input:active) { background: #e9dcc5; border-color: var(--va-cocoa); }
+.va-input:focus, .va-input.is-focus, .va-box:has(> input:not(.va-swatch):focus-within) { background: #faf4e7; border-color: var(--va-chocolate); outline: 2.5px solid var(--va-chocolate); outline-offset: 0; box-shadow: inset 0 0 0 1.5px var(--va-lip), 0 0 0 4px var(--va-lip); }
+.va-input[aria-invalid="true"], .va-box:has(> [aria-invalid="true"]) { border: 2.5px solid var(--va-error); }
+.va-input:read-only:not(select, :disabled, :focus) { background: color-mix(in srgb, var(--va-bar), var(--va-cream) 55%); border-color: transparent; }
+.va-input:read-only:not(select, :disabled, :focus):hover { background: color-mix(in srgb, var(--va-bar), var(--va-cream) 35%); }
+.va-input:read-only:not(select, :disabled):active { background: var(--va-bar); }
+.va-input:disabled, .va-input:disabled:hover { background: color-mix(in srgb, var(--va-bar), var(--va-cream) 72%); border: 1.5px dashed #c3a78e; color: #86644f; -webkit-text-fill-color: #86644f; opacity: 1; box-shadow: none; cursor: not-allowed; }
+.va input[type="number"]::-webkit-inner-spin-button { display: none; }
+.va input[type="number"] { appearance: textfield; font-variant-numeric: tabular-nums; }
+.va input[type="search"]::-webkit-search-cancel-button { display: none; }
+
+/* The coloured end of a field, like the cap of a two-part key. A button, or a <span> that only shows an icon */
+.va-end { flex: none; display: grid; place-items: center; width: 46px; padding: 0; border: 0; background: var(--va-sand); color: var(--va-ink); border-radius: 0 21px 21px 0; box-shadow: inset 1px 1.5px 1px rgb(255 250 236 / .6), inset -1.5px -2.5px 2px rgb(var(--va-shade-near) / .3), -1.5px 0 2px rgb(var(--va-shade-near) / .22); transition: background-color var(--va-speed), box-shadow var(--va-speed); }
+.va-end:first-child { border-radius: 21px 0 0 21px; box-shadow: inset 1.5px 1.5px 1px rgb(255 250 236 / .6), inset -1px -2.5px 2px rgb(var(--va-shade-near) / .3), 1.5px 1px 2px rgb(var(--va-shade-near) / .22); }
+button.va-end { cursor: pointer; }
+button.va-end:hover { background: var(--va-apricot); }
+button.va-end[aria-pressed="true"] { background: var(--va-apricot); box-shadow: inset 2px 3px 5px rgb(var(--va-shade-near) / .5); }
+button.va-end:active { background: var(--va-rose); box-shadow: inset 2px 3px 5px rgb(var(--va-shade-near) / .5); }
+.va button.va-end:focus-visible { outline-offset: -4px; }
+.va-box:has(> .va-end:first-child) > input { text-align: center; padding: 0 6px; }
+.va-select { position: relative; display: block; }
+.va-select > .va-input { padding-right: 56px; cursor: pointer; text-overflow: ellipsis; }
+.va-select > .va-end { position: absolute; inset: 1.5px 1.5px 1.5px auto; pointer-events: none; }
+.va-select:hover > .va-end { background: var(--va-apricot); }
+.va-box input::-webkit-calendar-picker-indicator { position: absolute; inset: 0 0 0 auto; width: 46px; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.va-search > .va-icon { align-self: center; margin-left: 16px; }
+.va-box.va-search > input { padding-left: 10px; }
+
+.va-listbox { position: absolute; z-index: 5; inset: calc(100% + 9px) 0 auto; max-height: 232px; overflow: auto; padding: 8px; border-radius: 20px; background: var(--va-cream); box-shadow: var(--va-edge-slab), var(--va-cast-slab); }
+.va-listbox [role="option"] { padding: 9px 14px; border-radius: 13px; cursor: pointer; }
+.va-listbox [role="option"]:is(:hover, [aria-selected="true"]) { background: var(--va-sand); }
+
+.va-box.va-tags { height: auto; min-height: var(--va-control); flex-wrap: wrap; gap: 7px; padding: 6px; align-items: center; }
+.va-box.va-tags > input { min-width: 96px; height: 32px; padding: 0 8px; }
+.va-tag { display: inline-flex; align-items: stretch; height: 32px; padding-left: 14px; gap: 9px; border-radius: 16px; line-height: 32px; background: #f8f1e3; font-size: 14px; font-weight: 600; box-shadow: 1px 1.5px 2px rgb(var(--va-shade-near) / .5), 2px 3px 5px rgb(var(--va-shade-near) / .2); }
+.va-tag > .va-end { width: 32px; --va-icon: 13px; background: var(--va-rose); border-radius: 0 16px 16px 0; }
+.va .va-tag > button.va-end:focus-visible { outline-color: var(--va-ink); outline-offset: 0; }
+.va-tag > button.va-end:hover { background: #eeb098; }
+.va-tag > button.va-end:active { background: var(--va-terracotta); }
+
+/* Slider: a slot cut into the slab, apricot up to the knob and chocolate after it */
+.va-range {
+  --va-track: linear-gradient(90deg, var(--va-apricot) var(--va-value, 50%), var(--va-chocolate) 0);
+  --va-knob: inset 1.5px 2px 1.5px var(--va-lip), inset -2px -3px 2.5px rgb(var(--va-shade-near) / .3), 1px 2px 2px rgb(74 30 8 / .6), 5px 8px 11px rgb(var(--va-shade-near) / .42);
+  display: block; width: 100%; height: var(--va-control); margin: 0; padding: 0; border-radius: 23px; appearance: none; background: none; cursor: pointer;
+}
+.va-range::-webkit-slider-runnable-track { height: 15px; border-radius: 8px; background: var(--va-track); box-shadow: var(--va-groove); }
+.va-range::-moz-range-track { height: 15px; border-radius: 8px; background: var(--va-track); box-shadow: var(--va-groove); }
+.va-range::-webkit-slider-thumb { appearance: none; width: 38px; height: 38px; margin-top: -11.5px; border: 0; border-radius: 50%; background: var(--va-cream); box-shadow: var(--va-knob); transition: box-shadow var(--va-speed), background-color var(--va-speed); }
+.va-range::-moz-range-thumb { width: 38px; height: 38px; border: 0; border-radius: 50%; background: var(--va-cream); box-shadow: var(--va-knob); }
+.va-range:hover { --va-knob: inset 1.5px 2px 1.5px var(--va-lip), inset -2px -3px 2.5px rgb(var(--va-shade-near) / .24), 1px 2px 3px rgb(74 30 8 / .55), 7px 11px 16px rgb(var(--va-shade-near) / .46); }
+.va-range:hover::-webkit-slider-thumb { background: #fdf8ed; }
+.va-range:hover::-moz-range-thumb { background: #fdf8ed; }
+.va-range:active { --va-knob: inset 1.5px 2px 1.5px var(--va-lip), inset -2px -3px 2.5px rgb(var(--va-shade-near) / .4), 1px 1px 2px rgb(74 30 8 / .7), 2px 3px 5px rgb(var(--va-shade-near) / .4); }
+.va-range:active::-webkit-slider-thumb { background: var(--va-sand); }
+.va-range:active::-moz-range-thumb { background: var(--va-sand); }
+.va .va-range:focus-visible { outline-offset: 1px; }
+
+/* Colour well */
+.va-swatch { appearance: none; flex: none; width: 32px; height: 32px; margin: 5.5px 0 0 7px; padding: 0; border: 0; border-radius: 50%; background: var(--va-cream); cursor: pointer; box-shadow: var(--va-cast); transition: scale var(--va-speed), box-shadow var(--va-speed); }
+.va-swatch::-webkit-color-swatch-wrapper { padding: 0; }
+.va-swatch::-webkit-color-swatch { border: 0; border-radius: 50%; box-shadow: var(--va-edge); }
+.va-swatch::-moz-color-swatch { border: 0; border-radius: 50%; }
+.va-swatch:hover { box-shadow: var(--va-cast-up); scale: 1.06; }
+.va-swatch:active { box-shadow: var(--va-cast-down); scale: .94; }
+.va-box > output { align-self: center; padding: 0 12px; font-variant-numeric: tabular-nums; }
+
+.va-drop { position: relative; display: flex; align-items: center; gap: 16px; padding: 16px 20px; min-height: 84px; border: 1.5px dashed var(--va-line); border-radius: 23px; background: #f1e6d2; box-shadow: var(--va-dent); cursor: pointer; transition: background-color var(--va-speed), border-color var(--va-speed); }
+.va-drop b { font-weight: 700; text-decoration: underline; text-decoration-color: var(--va-terracotta); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.va-drop:hover, .va-drop.is-dragover { background: #fbf3e2; border-color: var(--va-chocolate); }
+.va-drop.is-dragover { border-style: solid; }
+.va-drop:active { background: var(--va-sand); }
+.va-drop:has(:focus-visible) { outline: var(--va-ring) solid var(--va-focus); outline-offset: 3px; }
+
+/* ---- Choices ---- */
+.va-choices { display: grid; gap: 12px; justify-items: start; align-content: start; }
+.va-choice { display: inline-flex; vertical-align: middle; align-items: center; gap: 12px; min-height: 30px; cursor: pointer; }
+.va-choice:has(:disabled) { color: #86644f; cursor: not-allowed; }
+.va-check, .va-radio { appearance: none; flex: none; position: relative; width: 26px; height: 26px; margin: 0; border: 2px solid var(--va-line); background: #f3ead8; box-shadow: var(--va-dent); cursor: inherit; transition: background-color var(--va-speed), border-color var(--va-speed), box-shadow var(--va-speed); }
+.va-check { border-radius: 8px; }
+.va-radio { border-radius: 50%; border-width: 3px; }
+.va-check::before { content: ""; position: absolute; inset: 0; margin: auto; width: 16px; height: 16px; background: currentColor; mask: var(--i) center / contain no-repeat; scale: 0; transition: scale var(--va-speed); }
+.va-radio::before { content: ""; position: absolute; inset: 4px; border-radius: 50%; background: var(--va-chocolate); scale: 0; transition: scale var(--va-speed); }
+.va-choice:hover > :is(.va-check, .va-radio):enabled { border-color: var(--va-chocolate); background: #fdf8ed; }
+.va-choice:active > :is(.va-check, .va-radio):enabled { background: var(--va-sand); }
+.va-check:is(:checked, :indeterminate) { border: 0; box-shadow: var(--va-edge), var(--va-cast); }
+.va-check:is(:checked, :indeterminate)::before { scale: 1; }
+.va-check:checked { --va-edge: var(--va-edge-dark); background: var(--va-chocolate); color: var(--va-on-dark); }
+.va-check:indeterminate { --va-edge: inset 1px 1.5px 1px rgb(255 250 236 / .55), inset -1.5px -2.5px 2px rgb(var(--va-shade-near) / .42); background: var(--va-rose); color: var(--va-ink); }
+.va-choice:hover > .va-check:checked:enabled { background: #82503d; }
+.va-choice:hover > .va-check:indeterminate:enabled { background: #e9a389; }
+.va-choice:active > .va-check:checked:enabled { background: #552d20; }
+.va-choice:active > .va-check:indeterminate:enabled { background: var(--va-terracotta); }
+.va-radio:checked { border-color: var(--va-chocolate); }
+.va-radio:checked::before { scale: 1; }
+:is(.va-check, .va-radio):disabled { border: 2px dashed #c3a78e; background: color-mix(in srgb, var(--va-bar), var(--va-cream) 60%); box-shadow: none; }
+
+.va-switch { appearance: none; flex: none; position: relative; width: 66px; height: 34px; margin: 0; border: 0; border-radius: 17px; background: #efe4d0; cursor: inherit; box-shadow: inset 0 0 0 1.5px var(--va-line), var(--va-dent); transition: background-color var(--va-speed), box-shadow var(--va-speed); }
+.va-switch::before { content: ""; position: absolute; left: 4px; top: 3.5px; width: 27px; height: 27px; border-radius: 50%; background: var(--va-cream); box-shadow: inset 1px 1.5px 1px var(--va-lip), inset -1.5px -2px 2px rgb(var(--va-shade-near) / .3), 1px 2px 2px rgb(74 30 8 / .5), 3px 5px 7px rgb(var(--va-shade-near) / .4); transition: translate var(--va-speed), background-color var(--va-speed); }
+.va-switch:checked { background: var(--va-apricot); box-shadow: inset 0 0 0 1px rgb(112 50 18 / .55), var(--va-groove); }
+.va-switch:checked::before { translate: 31px 0; }
+.va-choice:hover > .va-switch:enabled::before { background: #fffbf2; }
+.va-choice:hover > .va-switch:enabled { background: #f8efdd; }
+.va-choice:hover > .va-switch:checked:enabled { background: #ffc798; }
+.va-choice:active > .va-switch:enabled::before { background: var(--va-sand); }
+.va-switch:disabled { opacity: .55; }
+
+/* Segmented: a key with more parts. The chosen part is coloured, and its ring has a dot */
+.va-segmented { display: inline-flex; position: relative; max-width: 100%; border-radius: var(--va-radius-key); background: var(--va-cream); box-shadow: var(--va-cast); }
+.va-segmented::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--va-edge); pointer-events: none; }
+.va-segmented label { position: relative; display: inline-flex; align-items: center; gap: 8px; min-height: var(--va-control); padding: 0 16px 0 14px; font-weight: 600; cursor: pointer; transition: background-color var(--va-speed); }
+.va-segmented label:first-child { border-radius: var(--va-radius-key) 0 0 var(--va-radius-key); }
+.va-segmented label:last-child { border-radius: 0 var(--va-radius-key) var(--va-radius-key) 0; }
+.va-segmented label + label { box-shadow: inset 1.5px 0 0 rgb(var(--va-shade-near) / .22); }
+.va-segmented label::before { content: ""; flex: none; width: 17px; height: 17px; border-radius: 50%; border: 2.5px solid currentColor; }
+.va-segmented label:has(:checked)::before { background: radial-gradient(circle, currentColor 3px, transparent 3.7px); }
+.va-segmented label:hover { background: #fdf8ed; }
+.va-segmented label:active { background: var(--va-sand); }
+.va-segmented label:has(:checked) { background: var(--va-rose); box-shadow: none; }
+.va-segmented label:has(:checked):hover { background: #e7a086; }
+.va-segmented label:has(:checked):active { background: #d18263; }
+.va-segmented input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.va-segmented label:has(:focus-visible) { z-index: 1; outline: var(--va-ring) solid var(--va-focus); outline-offset: 3px; }
+
+/* Rating: star tiles. Radios in the order 1 to 5. Each star is the same path twice: its edge, then its face */
+.va-rating { display: inline-flex; gap: 8px; }
+.va-rating label { --c: var(--va-apricot); --side: rgb(var(--va-shade-near)); position: relative; width: 54px; height: 54px; cursor: pointer; border-radius: 14px; }
+.va-rating input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.va-rating svg { display: block; width: 100%; height: 100%; overflow: visible; stroke-width: 6; stroke-linejoin: round; filter: drop-shadow(2px 4px 3px rgb(var(--va-shade-near) / .38)); transition: translate var(--va-speed), scale var(--va-speed); }
+.va-rating path { fill: color-mix(in srgb, var(--c), var(--side) 55%); stroke: color-mix(in srgb, var(--c), var(--side) 55%); transition: fill var(--va-speed), stroke var(--va-speed); }
+.va-rating path + path { fill: var(--c); stroke: var(--c); stroke-width: 3.6; translate: -.5px -.8px; }
+.va-rating label:has(:checked) ~ label { --c: var(--va-chocolate); --side: #2a0b02; }
+.va-rating label:has(:checked) svg { scale: 1.14; }
+.va-rating label:hover { --c: #ffcfa6; }
+.va-rating label:hover svg { translate: 0 -2px; }
+.va-rating label:has(:checked) ~ label:hover { --c: var(--va-cocoa); }
+.va-rating label:active, .va-rating label:has(:checked) ~ label:active { --c: var(--va-rose); }
+.va-rating label:active svg { translate: 0 1px; }
+.va-rating label:has(:focus-visible) { outline: var(--va-ring) solid var(--va-focus); outline-offset: 0; }
+
+/* Colour dots: choose one of a few colours */
+.va-dots { display: flex; flex-wrap: wrap; gap: 20px; }
+:where(.va-dots label) { --c: var(--va-cream); --ink: var(--va-ink); }
+.va-dots label { position: relative; display: block; width: 50px; height: 50px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgb(var(--va-shade-near) / .28), var(--va-edge), var(--va-cast); cursor: pointer; transition: box-shadow var(--va-speed), translate var(--va-speed); }
+.va-dots input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.va-dots label:hover { box-shadow: inset 0 0 0 1px rgb(var(--va-shade-near) / .28), var(--va-edge), var(--va-cast-up); translate: 0 -2px; }
+.va-dots label:active { box-shadow: var(--va-edge-down), var(--va-cast-down); translate: 0 1px; }
+.va-dots label::after { content: ""; position: absolute; inset: 0; margin: auto; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); scale: 0; transition: scale var(--va-speed); }
+.va-dots label:has(:checked)::after { scale: 1; }
+.va-dots label:has(:focus-visible) { outline: var(--va-ring) solid var(--va-focus); outline-offset: 3px; }
+
+/* ---- Table: the head is a flat bar. A selected row has the inlaid line ---- */
+.va-table-wrap { overflow-x: auto; margin: 0 -10px; padding: 4px 10px 8px; border-radius: 20px; }
+.va .va-table-wrap:focus-visible { outline-offset: 0; }
+.va-table { width: 100%; min-width: 860px; border-collapse: separate; border-spacing: 0 5px; text-align: left; font-variant-numeric: tabular-nums; }
+.va-table th, .va-table td { padding: 8px 14px; font-weight: 500; }
+.va-table tbody th { font-weight: 700; }
+.va-table :is(th, td):first-child { border-radius: 23px 0 0 23px; }
+.va-table :is(th, td):last-child { border-radius: 0 23px 23px 0; }
+.va-table thead th { background: linear-gradient(rgb(var(--va-shade-near) / .26), transparent 5px) var(--va-bar); height: 46px; padding-block: 0; font-weight: 700; box-shadow: 0 1.5px 0 var(--va-lip); }
+.va-table tbody :is(th, td) { height: 54px; transition: background-color var(--va-speed); }
+.va-table tbody tr:not(:last-child, :has(.va-check:checked)) :is(th, td) { background-image: linear-gradient(rgb(var(--va-shade) / .34) 0 0); background-size: 100% 1.5px; background-position: bottom; background-repeat: no-repeat; }
+.va-table tbody tr:hover :is(th, td) { background-color: rgb(var(--va-shade) / .1); }
+.va-table tbody tr:has(.va-check:checked) :is(th, td) { --y: inset 0 2.5px var(--va-chocolate), inset 0 -2.5px var(--va-chocolate); box-shadow: var(--y); background: #fbf4e5; }
+.va-table tbody tr:has(.va-check:checked) :is(th, td):first-child { box-shadow: inset 2.5px 0 var(--va-chocolate), var(--y); }
+.va-table tbody tr:has(.va-check:checked) :is(th, td):last-child { box-shadow: inset -2.5px 0 var(--va-chocolate), var(--y); }
+.va-sort { --va-icon: 14px; display: inline-flex; align-items: center; gap: 7px; min-height: 32px; margin-left: -10px; padding: 0 10px; border: 0; border-radius: 16px; background: none; font-weight: 700; cursor: pointer; transition: background-color var(--va-speed); }
+.va-sort:hover { background: rgb(255 250 236 / .5); }
+.va-sort:active { background: var(--va-sand); box-shadow: var(--va-dent); }
+.va-sort .va-icon { opacity: .5; }
+[aria-sort] .va-sort .va-icon { opacity: 1; --i: var(--va-i-down); }
+[aria-sort="ascending"] .va-sort .va-icon { rotate: 180deg; }
+.va .va-sort:focus-visible { outline-offset: 0; }
+
+/* ---- Messages: a two-part key, with a colour and a shape for each meaning ---- */
+.va-alert { --c: var(--va-info); --ink: var(--va-ink); --va-icon: 34px; position: relative; display: flex; min-height: 84px; border-radius: 20px; background: var(--va-cream); box-shadow: var(--va-cast-slab); }
+.va-alert::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--va-edge); pointer-events: none; }
+.va-alert__cap { flex: none; display: grid; place-items: center; width: 84px; border-radius: 20px 0 0 20px; background: var(--c); color: var(--ink); }
+.va-alert p { align-self: center; padding: 14px 22px; }
+.va-alert b { display: block; font-weight: 700; }
+.va-alert--success { --c: var(--va-success); }
+.va-alert--warning { --c: var(--va-warning); }
+.va-alert--error { --c: var(--va-error); --ink: var(--va-on-dark); }
+
+/* ---- Overlays ---- */
+.va-tip { position: relative; display: inline-block; }
+.va-tooltip { position: absolute; left: 50%; bottom: calc(100% + 13px); translate: -50% 0; padding: 8px 16px; border-radius: 12px; background: var(--va-chocolate); color: var(--va-on-dark); font-size: 14px; font-weight: 600; white-space: nowrap; box-shadow: var(--va-edge-dark), var(--va-cast); opacity: 0; visibility: hidden; transition: opacity var(--va-speed), visibility var(--va-speed); }
+.va-tooltip::after { content: ""; position: absolute; left: calc(50% - 8px); top: calc(100% - 1px); border: 8px solid transparent; border-top-color: #57301f; border-bottom: 0; }
+.va-tip:is(:hover, :focus-within, .is-open) > .va-tooltip { opacity: 1; visibility: visible; }
+
+.va-menu { width: 230px; padding: 9px; border-radius: 22px; background: var(--va-cream); box-shadow: var(--va-edge-slab), var(--va-cast-slab); }
+.va-menu [role="menuitem"] { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 46px; padding: 6px 10px; border: 0; border-radius: 15px; background: none; font-weight: 600; text-align: left; cursor: pointer; transition: background-color var(--va-speed); }
+.va-menu [role="menuitem"]:hover { background: rgb(var(--va-shade) / .17); }
+.va-menu [role="menuitem"]:active { background: var(--va-sand); box-shadow: var(--va-dent); }
+.va .va-menu [role="menuitem"]:focus-visible { outline-offset: -2px; }
+.va-menu__danger { color: var(--va-error); }
+.va-menu__danger .va-chip { --c: var(--va-error); --ink: var(--va-on-dark); --va-edge: var(--va-edge-dark); }
+
+.va-dialog { width: min(100%, 460px); padding: 28px; border: 0; border-radius: var(--va-radius-slab); background: var(--va-cream); color: var(--va-ink); box-shadow: var(--va-edge-slab), var(--va-cast-slab); }
+.va-dialog__main { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 2px 18px; align-items: center; }
+.va-dialog__main > .va-chip { grid-row: span 2; width: 56px; height: 56px; --va-icon: 26px; --c: var(--va-error); --ink: var(--va-on-dark); --va-edge: var(--va-edge-dark); }
+.va-dialog__main > .va-row { grid-column: 1 / -1; justify-content: flex-end; margin-top: 22px; }
+dialog.va-dialog { width: min(calc(100% - 32px), 460px); margin: auto; }
+dialog.va-dialog::backdrop { background: rgb(74 39 27 / .5); }
+
+.va-accordion { display: grid; gap: 14px; }
+.va-accordion__item { position: relative; border-radius: 18px; background: var(--va-cream); box-shadow: var(--va-cast); }
+.va-accordion__item::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: var(--va-edge); pointer-events: none; }
+.va-accordion__head { display: flex; align-items: stretch; min-height: 54px; border-radius: 18px; font-weight: 700; cursor: pointer; list-style: none; transition: background-color var(--va-speed); }
+.va-accordion__head::-webkit-details-marker { display: none; }
+.va-accordion__head > .va-key__cap { --c: var(--va-sand); width: 56px; border-radius: 18px 0 0 18px; }
+.va-accordion__head > .va-key__body { padding: 10px 20px; }
+.va-accordion__item[open] .va-key__cap { --c: var(--va-chocolate); --ink: var(--va-on-dark); border-bottom-left-radius: 0; }
+.va-accordion__item[open] .va-accordion__head { border-radius: 18px 18px 0 0; }
+.va-accordion__head:hover { background: #fdf8ed; }
+.va-accordion__head:active { background: #ece0cb; }
+.va-accordion__head .va-icon { transition: rotate var(--va-speed); }
+.va-accordion__item[open] .va-accordion__head .va-icon { rotate: 180deg; }
+.va-accordion__body { padding: 16px 20px 20px; border-top: 1.5px solid rgb(var(--va-shade-near) / .2); }
+
+.va-empty { display: grid; justify-items: center; align-content: center; gap: 18px; text-align: center; }
+
+/* Placeholder lines */
+.va-skeleton { display: block; height: 15px; border-radius: 8px; background: var(--va-bar); box-shadow: inset 1px 1.5px 1.5px rgb(var(--va-shade-near) / .3), 0 1.5px 0 var(--va-lip); }
+
+.va-footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 24px; }
+.va-footer > :first-child { margin-right: auto; }
+
+/* ---- Icons: geometric, in the text colour. <span class="va-icon va-icon--home"></span> ---- */
+.va-icon { flex: none; display: inline-block; width: var(--va-icon, 20px); height: var(--va-icon, 20px); background: currentColor; mask: var(--i) center / contain no-repeat; }
+.va { --va-i-check: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m4.4 12.6 5 5L19.6 6.8" fill="none" stroke="%23000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); --va-i-minus: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M5 12h14" fill="none" stroke="%23000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); --va-i-down: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M4 7.5h16L12 18.5Z" stroke="%23000" stroke-width="2" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-check { --i: var(--va-i-check); }
+.va-check:indeterminate { --i: var(--va-i-minus); }
+.va-icon--home { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M12 2.6 22 11.5H2Z" stroke="%23000" stroke-width="1.6" stroke-linejoin="round"/%3E%3Cpath d="M5 13.5h5.4V21H5zM13.6 13.5H19V21h-5.4z"/%3E%3C/svg%3E'); }
+.va-icon--dots { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Ccircle cx="6.6" cy="6.6" r="4"/%3E%3Ccircle cx="17.4" cy="6.6" r="4"/%3E%3Ccircle cx="6.6" cy="17.4" r="4"/%3E%3Ccircle cx="17.4" cy="17.4" r="4"/%3E%3C/svg%3E'); }
+.va-icon--user { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Ccircle cx="12" cy="7.2" r="4.8"/%3E%3Cpath d="M2.8 21.5c0-4.6 4-7.5 9.2-7.5s9.2 2.9 9.2 7.5z"/%3E%3C/svg%3E'); }
+.va-icon--help { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cg fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Ccircle cx="12" cy="12" r="9.6"/%3E%3Cpath d="M9.3 9.6a2.8 2.8 0 1 1 4 2.6c-.9.4-1.3.9-1.3 1.7"/%3E%3C/g%3E%3Ccircle cx="12" cy="17" r="1.5"/%3E%3C/svg%3E'); }
+.va-icon--search { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cg fill="none" stroke="%23000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"%3E%3Ccircle cx="10.4" cy="10.4" r="7"/%3E%3Cpath d="m15.8 15.8 5.4 5.4"/%3E%3C/g%3E%3C/svg%3E'); }
+.va-icon--eye { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M1.8 12C4 7.6 7.6 5.2 12 5.2S20 7.6 22.2 12C20 16.4 16.4 18.8 12 18.8S4 16.4 1.8 12Z" fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3Ccircle cx="12" cy="12" r="3.6"/%3E%3C/svg%3E'); }
+.va-icon--eye-off { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M1.8 12C4 7.6 7.6 5.2 12 5.2S20 7.6 22.2 12C20 16.4 16.4 18.8 12 18.8S4 16.4 1.8 12ZM4 20.5 20 3.5" fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--calendar { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Crect x="3" y="4.6" width="18" height="16.4" rx="3" fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3Cpath d="M3 5h18v5.4H3z"/%3E%3Cpath d="M7.6 2.4v3M16.4 2.4v3" fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3Ccircle cx="15.6" cy="15.6" r="2"/%3E%3C/svg%3E'); }
+.va-icon--clock { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cg fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Ccircle cx="12" cy="12" r="9.4"/%3E%3Cpath d="M12 6.6V12l3.8 2.4"/%3E%3C/g%3E%3C/svg%3E'); }
+.va-icon--chevron { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m5 8.6 7 7 7-7" fill="none" stroke="%23000" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--down { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M4 7.5h16L12 18.5Z" stroke="%23000" stroke-width="2" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--sort { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M6 9.4h12L12 2.8ZM6 14.6h12l-6 6.6Z" stroke="%23000" stroke-width="1.4" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--minus { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M5 12h14" fill="none" stroke="%23000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--plus { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M5 12h14M12 5v14" fill="none" stroke="%23000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--close { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m5.5 5.5 13 13M18.5 5.5l-13 13" fill="none" stroke="%23000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--check { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m4.4 12.6 5 5L19.6 6.8" fill="none" stroke="%23000" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--edit { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M3 21v-5L14.2 4.8l5 5L8 21ZM15.8 3.2l1-1a2 2 0 0 1 2.8 0l2.2 2.2a2 2 0 0 1 0 2.8l-1 1Z"/%3E%3C/svg%3E'); }
+.va-icon--copy { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Crect x="2.6" y="2.6" width="13" height="13" rx="3"/%3E%3Cpath d="M18.6 8.4h.4a2.4 2.4 0 0 1 2.4 2.4V19a2.4 2.4 0 0 1-2.4 2.4h-8.2A2.4 2.4 0 0 1 8.4 19v-.4" fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--trash { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M9 2h6l1 2.4h4.6v3H3.4v-3H8ZM5 9.4h14l-1.2 11a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8Z"/%3E%3C/svg%3E'); }
+.va-icon--upload { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M12 2.4 19.4 11H4.6Z" stroke="%23000" stroke-width="1.6" stroke-linejoin="round"/%3E%3Cpath d="M9.6 11h4.8v5.4H9.6z"/%3E%3Crect x="3" y="18.6" width="18" height="3.2" rx="1.6"/%3E%3C/svg%3E'); }
+.va-icon--sliders { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cg fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"%3E%3Cpath d="M1.6 7h4.2M12 7h10.4M1.6 17H12M18.2 17h4.2"/%3E%3Ccircle cx="8.9" cy="7" r="3.1"/%3E%3Ccircle cx="15.1" cy="17" r="3.1"/%3E%3C/g%3E%3C/svg%3E'); }
+.va-icon--circle { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Ccircle cx="12" cy="12" r="9.4"/%3E%3C/svg%3E'); }
+.va-icon--half { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Ccircle cx="12" cy="12" r="8.6" fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3Cpath d="M12 3.4a8.6 8.6 0 0 1 0 17.2Z"/%3E%3C/svg%3E'); }
+.va-icon--ring { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Ccircle cx="12" cy="12" r="8.4" fill="none" stroke="%23000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--target { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Ccircle cx="12" cy="12" r="8.8" fill="none" stroke="%23000" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/%3E%3Ccircle cx="12" cy="12" r="4.2"/%3E%3C/svg%3E'); }
+.va-icon--square { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Crect x="3.4" y="3.4" width="17.2" height="17.2" rx="1.6"/%3E%3C/svg%3E'); }
+.va-icon--triangle { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M12 4 21 19.6H3Z" stroke="%23000" stroke-width="2" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--hexagon { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m12 2.4 8.4 4.8v9.6L12 21.6l-8.4-4.8V7.2Z" fill="none" stroke="%23000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--cube { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m12 2.4 8.4 4.8v9.6L12 21.6l-8.4-4.8V7.2Z" fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3Cpath d="m12 12 8.4-4.8v9.6L12 21.6Z"/%3E%3Cpath d="M3.6 7.2 12 12v9.6" fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--pie { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M10.6 4.2v9.2h9.2A9.2 9.2 0 1 1 10.6 4.2Z"/%3E%3Cpath d="M13.4 1.8a8.8 8.8 0 0 1 8.8 8.8h-8.8Z"/%3E%3C/svg%3E'); }
+.va-icon--corner { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M4.4 3H20a1.4 1.4 0 0 1 1.4 1.4V20Z" stroke="%23000" stroke-width="1" stroke-linejoin="round"/%3E%3Ccircle cx="6.8" cy="17.2" r="4.4"/%3E%3C/svg%3E'); }
+.va-icon--star { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m12 3 2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.5l-5.7 3.1 1.2-6.4L2.8 9.7l6.4-.8Z" stroke="%23000" stroke-width="2" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--info { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Crect x="2.6" y="2.6" width="18.8" height="18.8" rx="3.4" fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3Ccircle cx="12" cy="7.6" r="1.5"/%3E%3Cpath d="M12 11.6v5.6" fill="none" stroke="%23000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--success { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Ccircle cx="12" cy="12" r="9.8" fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3Cpath d="m7.6 12.4 3 3 5.8-6.2" fill="none" stroke="%23000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+.va-icon--warning { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M12 2.6 22.4 20.8H1.6Z" fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3Cpath d="M12 9.4v4.6" fill="none" stroke="%23000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/%3E%3Ccircle cx="12" cy="17.4" r="1.4"/%3E%3C/svg%3E'); }
+.va-icon--error { --i: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="m12 1.8 8.9 5.1v10.2L12 22.2l-8.9-5.1V6.9Z" fill="none" stroke="%23000" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/%3E%3Cpath d="m9 9 6 6M15 9l-6 6" fill="none" stroke="%23000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/%3E%3C/svg%3E'); }
+
+/* ---- Narrow ---- */
+@media (max-width: 720px) {
+  :root { --va-gap: 22px; --va-pad: 22px; --va-radius-slab: 24px; --va-size-display: 32px; }
+  .va-page { padding: 20px 16px 40px; }
+  .va-slab--strip { padding: 16px 18px; }
+  .va-breadcrumb { padding-left: 8px; }
+  .va-avatar--large { --d: 104px; }
+  .va-places { gap: 10px; }
+  .va-place { padding-inline: 15px; }
+}
+@media (max-width: 480px) {
+  .va-form { grid-template-columns: minmax(0, 1fr); }
+  .va-segmented { display: flex; }
+  .va-segmented label { flex: 1; justify-content: center; padding: 0 8px; }
+  .va-alert__cap { width: 64px; }
+  /* Four short tabs, or five page buttons, stay on one line at 390px */
+  .va-slab--strip[role="tablist"] { padding-inline: 12px; }
+  .va-places:is([role="tablist"], [data-va-pages]) { gap: 6px; }
+  .va-places:is([role="tablist"], [data-va-pages]) > .va-place { padding-inline: 9px; }
+  .va-places[role="tablist"] > .va-place { flex: 1 0 auto; justify-content: center; font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .va *, .va *::before, .va *::after, .va *::-webkit-slider-thumb { transition: none !important; }
+  .va-spinner { animation: none; }
+}
+@media (forced-colors: active) {
+  .va :is(.va-slab, .va-btn, .va-key, .va-place, .va-segmented, .va-alert, .va-menu, .va-dialog, .va-listbox, .va-accordion__item, .va-badge, .va-switch) { border: 1px solid; }
+  .va .va-icon, .va .va-check::before, .va .va-radio::before, .va .va-switch::before { forced-color-adjust: none; background: CanvasText; }
+  .va :is([aria-current], [aria-selected="true"]), .va-segmented label:has(:checked) { outline: 2px solid Highlight; }
+}

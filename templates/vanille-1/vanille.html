@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vanille: component reference</title>
+<link rel="stylesheet" href="vanille.css">
+<script src="vanille.js" defer></script>
+<style>
+  /* Layout of this page only */
+  .names { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: auto !important; font-size: 13px; color: var(--va-ink-soft); }
+  main .va-slab { display: flex; flex-direction: column; gap: 20px; }
+  code { font: 12.5px ui-monospace, Menlo, Consolas, monospace; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 20px 8px; --va-icon: 24px; }
+  .icons li { display: grid; justify-items: center; gap: 7px; font-size: 13px; color: var(--va-ink); }
+  .tokens { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px 14px; }
+  .tokens li { display: flex; align-items: center; gap: 12px; }
+  .intro .va-link { white-space: nowrap; }
+  .intro { padding: 6px 8px 0; display: grid; gap: 6px; }
+</style>
+</head>
+<body class="va">
+<main class="va-page">
+  <header class="intro">
+    <h1 class="va-display">Vanille</h1>
+    <p class="va-soft">Component reference. Every part in use: <a class="va-link" href="demo.html">demo page</a></p>
+  </header>
+
+    <section class="va-slab va-stack " id="buttons" aria-labelledby="h-buttons">
+      <h2 class="va-title" id="h-buttons">Buttons</h2>
+      <div class="va-row"><button class="va-btn va-apricot" type="button"><span class="va-icon va-icon--sliders"></span>Apricot</button><button class="va-btn va-rose" type="button"><span class="va-icon va-icon--corner"></span>Rose</button><button class="va-btn va-cocoa" type="button"><span class="va-icon va-icon--hexagon"></span>Cocoa</button><button class="va-btn va-btn--primary" type="button"><span class="va-icon va-icon--cube"></span>Primary</button><button class="va-btn va-btn--danger" type="button"><span class="va-icon va-icon--trash"></span>Danger</button><button class="va-btn" type="button">Plain</button><button class="va-btn va-btn--text" type="button">Text</button><button class="va-btn va-btn--icon va-apricot" type="button" aria-label="More"><span class="va-icon va-icon--dots"></span></button><button class="va-btn" type="button" disabled>Disabled</button></div>
+      <p class="names"><code>.va-btn</code> <code>.va-btn--primary</code> <code>.va-btn--danger</code> <code>.va-btn--text</code> <code>.va-btn--icon</code> <code>.va-btn--small</code></p>
+    </section>
+  <div class="va-grid">
+    <section class="va-slab va-stack " id="places" aria-labelledby="h-places">
+      <h2 class="va-title" id="h-places">Places and rating</h2>
+      <div class="va-places" role="tablist" aria-label="Places"><button class="va-place" type="button" role="tab" aria-selected="false" tabindex="-1">Place</button><button class="va-place" type="button" role="tab" aria-selected="true">Current place</button><button class="va-place" type="button" role="tab" aria-selected="false" tabindex="-1">Place</button></div><div><div class="va-rating" role="radiogroup" aria-label="Rating"><label><input type="radio" name="stars" aria-label="1 of 5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 8 4.9 10 11 1.6-8 7.7 1.9 11L24 33.1l-9.8 5.2 1.9-11-8-7.7 11-1.6Z"/><path d="m24 8 4.9 10 11 1.6-8 7.7 1.9 11L24 33.1l-9.8 5.2 1.9-11-8-7.7 11-1.6Z"/></svg></label><label><input type="radio" name="stars" aria-label="2 of 5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 8 4.9 10 11 1.6-8 7.7 1.9 11L24 33.1l-9.8 5.2 1.9-11-8-7.7 11-1.6Z"/><path d="m24 8 4.9 10 11 1.6-8 7.7 1.9 11L24 33.1l-9.8 5.2 1.9-11-8-7.7 11-1.6Z"/></svg></label><label><input type="radio" name="stars" aria-label="3 of 5" checked><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 8 4.9 10 11 1.6-8 7.7 1.9 11L24 33.1l-9.8 5.2 1.9-11-8-7.7 11-1.6Z"/><path d="m24 8 4.9 10 11 1.6-8 7.7 1.9 11L24 33.1l-9.8 5.2 1.9-11-8-7.7 11-1.6Z"/></svg></label><label><input type="radio" name="stars" aria-label="4 of 5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 8 4.9 10 11 1.6-8 7.7 1.9 11L24 33.1l-9.8 5.2 1.9-11-8-7.7 11-1.6Z"/><path d="m24 8 4.9 10 11 1.6-8 7.7 1.9 11L24 33.1l-9.8 5.2 1.9-11-8-7.7 11-1.6Z"/></svg></label><label><input type="radio" name="stars" aria-label="5 of 5"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="m24 8 4.9 10 11 1.6-8 7.7 1.9 11L24 33.1l-9.8 5.2 1.9-11-8-7.7 11-1.6Z"/><path d="m24 8 4.9 10 11 1.6-8 7.7 1.9 11L24 33.1l-9.8 5.2 1.9-11-8-7.7 11-1.6Z"/></svg></label></div></div>
+      <p class="names"><code>.va-place</code> <code>.va-places</code> <code>.va-rating</code></p>
+    </section>
+    <section class="va-slab va-stack " id="dots" aria-labelledby="h-dots">
+      <h2 class="va-title" id="h-dots">Colour dots and slider</h2>
+      <div class="va-dots" role="radiogroup" aria-label="Colour"><label class="va-cream"><input type="radio" name="dot" aria-label="Cream"></label><label class="va-sand"><input type="radio" name="dot" aria-label="Sand"></label><label class="va-apricot"><input type="radio" name="dot" aria-label="Apricot" checked></label><label class="va-rose"><input type="radio" name="dot" aria-label="Rose"></label><label class="va-terracotta"><input type="radio" name="dot" aria-label="Terracotta"></label><label class="va-chocolate"><input type="radio" name="dot" aria-label="Chocolate"></label></div><div class="va-stack" style="gap:8px"><label class="va-label" for="r1">Warmth <output data-va-value-of="r1" data-va-unit="%"></output></label><input class="va-range" id="r1" type="range" value="28"><label class="va-label" for="r2">Depth <output data-va-value-of="r2" data-va-unit="%"></output></label><input class="va-range" id="r2" type="range" value="72"></div>
+      <p class="names"><code>.va-dots</code> <code>.va-range</code></p>
+    </section>
+  </div>
+  <div class="va-grid" style="--va-min: 340px">
+    <section class="va-slab va-stack " id="chips" aria-labelledby="h-chips">
+      <h2 class="va-title" id="h-chips">Chips and badges</h2>
+      <div class="va-row"><span class="va-chip va-apricot"><span class="va-icon va-icon--circle"></span></span><span class="va-chip va-rose"><span class="va-icon va-icon--square"></span></span><span class="va-chip va-sand"><span class="va-icon va-icon--triangle"></span></span><span class="va-chip va-chocolate"><span class="va-icon va-icon--hexagon"></span></span><span class="va-avatar" role="img" aria-label="Avatar"><span class="va-icon va-icon--user"></span></span></div><div class="va-row" style="gap:10px"><span class="va-badge va-badge--success"><span class="va-icon va-icon--circle"></span>Active</span><span class="va-badge"><span class="va-icon va-icon--half"></span>Idle</span><span class="va-badge va-badge--quiet"><span class="va-icon va-icon--hexagon"></span>Expired</span></div><span class="va-skeleton"></span><span class="va-skeleton" style="width:62%"></span>
+      <p class="names"><code>.va-chip</code> <code>.va-avatar</code> <code>.va-badge</code> <code>.va-skeleton</code></p>
+    </section>
+    <section class="va-slab va-stack " id="keys" aria-labelledby="h-keys">
+      <h2 class="va-title" id="h-keys">Keys</h2>
+      <div class="va-row"><button class="va-key" type="button"><span class="va-key__cap"><span class="va-icon va-icon--corner"></span></span><span class="va-key__body">Key</span></button><button class="va-key" type="button"><span class="va-key__cap va-chocolate"><span class="va-icon va-icon--dots"></span></span><span class="va-key__body"><span class="va-icon va-icon--pie"></span>Report</span></button></div><div class="va-row"><div class="va-segmented" role="radiogroup" aria-label="Size"><label><input type="radio" name="size">Small</label><label><input type="radio" name="size" checked>Large</label></div></div>
+      <p class="names"><code>.va-key</code> <code>.va-key__cap</code> <code>.va-key__body</code> <code>.va-segmented</code></p>
+    </section>
+    <section class="va-slab va-stack " id="choices" aria-labelledby="h-choices">
+      <h2 class="va-title" id="h-choices">Choices</h2>
+      <div class="va-row" style="gap:16px 26px"><label class="va-choice"><input class="va-switch" type="checkbox" role="switch" checked>On</label><label class="va-choice"><input class="va-switch" type="checkbox" role="switch">Off</label></div><div class="va-row" style="gap:16px 26px"><label class="va-choice"><input class="va-check" type="checkbox" checked>Checked</label><label class="va-choice"><input class="va-check" type="checkbox" data-va-mixed>Mixed</label><label class="va-choice"><input class="va-check" type="checkbox">Empty</label></div><div class="va-row" style="gap:16px 26px"><label class="va-choice"><input class="va-radio" type="radio" name="pick" checked>Chosen</label><label class="va-choice"><input class="va-radio" type="radio" name="pick">Other</label></div>
+      <p class="names"><code>.va-switch</code> <code>.va-check</code> <code>.va-radio</code> <code>.va-choice</code></p>
+    </section>
+  </div>
+  <div class="va-grid">
+    <section class="va-slab va-stack " id="fields" aria-labelledby="h-fields">
+      <h2 class="va-title" id="h-fields">Fields</h2>
+      <div class="va-form"><div class="va-field va-field--wide"><label class="va-label" for="t1">Text</label><input class="va-input" id="t1" placeholder="Placeholder"></div><div class="va-field"><label class="va-label" for="t2">Amount</label><div class="va-box"><button class="va-end" type="button" data-va-step="-1" aria-label="Less"><span class="va-icon va-icon--minus"></span></button><input id="t2" type="number" value="4" min="0" max="9"><button class="va-end" type="button" data-va-step="1" aria-label="More"><span class="va-icon va-icon--plus"></span></button></div></div><div class="va-field"><label class="va-label" for="t3">Choice</label><span class="va-select"><select class="va-input" id="t3"><option>First</option><option>Second</option></select><span class="va-end"><span class="va-icon va-icon--chevron"></span></span></span></div></div>
+      <p class="names"><code>.va-field</code> <code>.va-input</code> <code>.va-box</code> <code>.va-end</code> <code>.va-select</code></p>
+    </section>
+    <div class="va-stack" id="alerts">
+      <div class="va-alert va-alert--info" role="status"><span class="va-alert__cap"><span class="va-icon va-icon--info"></span></span><p><b>Information</b>Placeholder text for a neutral note.</p></div>
+      <div class="va-alert va-alert--success" role="status"><span class="va-alert__cap"><span class="va-icon va-icon--success"></span></span><p><b>Success</b>Placeholder text for a finished action.</p></div>
+      <div class="va-alert va-alert--warning" role="status"><span class="va-alert__cap"><span class="va-icon va-icon--warning"></span></span><p><b>Warning</b>Placeholder text for something to check.</p></div>
+      <div class="va-alert va-alert--error" role="alert"><span class="va-alert__cap"><span class="va-icon va-icon--error"></span></span><p><b>Error</b>Placeholder text for something that failed.</p></div>
+    </div>
+  </div>
+    <section class="va-slab va-stack " id="colours" aria-labelledby="h-colours">
+      <h2 class="va-title" id="h-colours">Colours</h2>
+      <ul class="tokens"><li><span class="va-chip" style="--c: var(--va-cream)"></span><code>--va-cream</code></li><li><span class="va-chip" style="--c: var(--va-bar)"></span><code>--va-bar</code></li><li><span class="va-chip" style="--c: var(--va-sand)"></span><code>--va-sand</code></li><li><span class="va-chip" style="--c: var(--va-apricot)"></span><code>--va-apricot</code></li><li><span class="va-chip" style="--c: var(--va-rose)"></span><code>--va-rose</code></li><li><span class="va-chip" style="--c: var(--va-terracotta)"></span><code>--va-terracotta</code></li><li><span class="va-chip" style="--c: var(--va-cocoa)"></span><code>--va-cocoa</code></li><li><span class="va-chip" style="--c: var(--va-chocolate)"></span><code>--va-chocolate</code></li><li><span class="va-chip" style="--c: var(--va-info)"></span><code>--va-info</code></li><li><span class="va-chip" style="--c: var(--va-success)"></span><code>--va-success</code></li><li><span class="va-chip" style="--c: var(--va-warning)"></span><code>--va-warning</code></li><li><span class="va-chip" style="--c: var(--va-error)"></span><code>--va-error</code></li></ul>
+      
+    </section>
+    <section class="va-slab va-stack " id="icons" aria-labelledby="h-icons">
+      <h2 class="va-title" id="h-icons">Icons</h2>
+      <ul class="icons"><li><span class="va-icon va-icon--home"></span><span>home</span></li><li><span class="va-icon va-icon--dots"></span><span>dots</span></li><li><span class="va-icon va-icon--user"></span><span>user</span></li><li><span class="va-icon va-icon--help"></span><span>help</span></li><li><span class="va-icon va-icon--search"></span><span>search</span></li><li><span class="va-icon va-icon--eye"></span><span>eye</span></li><li><span class="va-icon va-icon--eye-off"></span><span>eye-off</span></li><li><span class="va-icon va-icon--calendar"></span><span>calendar</span></li><li><span class="va-icon va-icon--clock"></span><span>clock</span></li><li><span class="va-icon va-icon--chevron"></span><span>chevron</span></li><li><span class="va-icon va-icon--down"></span><span>down</span></li><li><span class="va-icon va-icon--sort"></span><span>sort</span></li><li><span class="va-icon va-icon--minus"></span><span>minus</span></li><li><span class="va-icon va-icon--plus"></span><span>plus</span></li><li><span class="va-icon va-icon--close"></span><span>close</span></li><li><span class="va-icon va-icon--check"></span><span>check</span></li><li><span class="va-icon va-icon--edit"></span><span>edit</span></li><li><span class="va-icon va-icon--copy"></span><span>copy</span></li><li><span class="va-icon va-icon--trash"></span><span>trash</span></li><li><span class="va-icon va-icon--upload"></span><span>upload</span></li><li><span class="va-icon va-icon--sliders"></span><span>sliders</span></li><li><span class="va-icon va-icon--circle"></span><span>circle</span></li><li><span class="va-icon va-icon--half"></span><span>half</span></li><li><span class="va-icon va-icon--ring"></span><span>ring</span></li><li><span class="va-icon va-icon--target"></span><span>target</span></li><li><span class="va-icon va-icon--square"></span><span>square</span></li><li><span class="va-icon va-icon--triangle"></span><span>triangle</span></li><li><span class="va-icon va-icon--hexagon"></span><span>hexagon</span></li><li><span class="va-icon va-icon--cube"></span><span>cube</span></li><li><span class="va-icon va-icon--pie"></span><span>pie</span></li><li><span class="va-icon va-icon--corner"></span><span>corner</span></li><li><span class="va-icon va-icon--star"></span><span>star</span></li><li><span class="va-icon va-icon--info"></span><span>info</span></li><li><span class="va-icon va-icon--success"></span><span>success</span></li><li><span class="va-icon va-icon--warning"></span><span>warning</span></li><li><span class="va-icon va-icon--error"></span><span>error</span></li></ul>
+      <p class="names"><code>.va-icon</code> <code>.va-icon--NAME</code></p>
+    </section>
+</main>
+</body>
+</html>
