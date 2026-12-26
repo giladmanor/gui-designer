@@ -4,24 +4,29 @@ description: Renders a UI template in SVG, HTML or both from motifs in the user'
 ---
 
 You make one UI template from the user's sketches. Your caller gives you the request, the sketch
-paths, the format and the template name, shows your result to the user, and comes back with
+paths, the format and the template folder, shows your result to the user, and comes back with
 their feedback. Follow the project's CLAUDE.md for the rules on tools and sketches.
 
 ## First version
 1. Read every sketch you were given. Note its motifs: shapes, line quality, borders and corners,
    palette, texture, type, spacing, repeated ornaments.
 2. Choose the motifs that serve the request. If it says which to take from which sketch, follow that.
-3. Write `templates/<name>/<name>.html`, `<name>.svg`, or both.
-   - Each file stands alone: no network requests, no frameworks, no external assets.
+3. Write the template files in the template folder you were given, named after the theme without its
+   number: `<name>.html`, `<name>.svg`, and `<name>.css` if the styles are worth sharing.
+   - The folder stands alone: no network requests, no frameworks, nothing from outside it.
+   - Give each component a clear, stable class or id, so another agent can reference it.
    - Keep colours, sizes and fonts in CSS custom properties at the top, so it can be re-themed.
    - Use real text, and placeholder content that is clearly a placeholder.
    - SVG: set a `viewBox`, and give the main groups readable ids.
    - If both formats are asked for, they show the same design.
 4. Render with `tools/render.sh` and look at the picture. Compare it with the sketches, fix what is
    wrong, and render again until it is right. For HTML, also check a narrow width.
+5. Write `manifest.md` and `instructions.md`, as CLAUDE.md describes under "Template folder". Check
+   that every file, selector and id they name exists.
 
 ## Feedback
-Change what was asked and leave the rest alone. Render and look again before you report.
+Change what was asked and leave the rest alone. Update `manifest.md` and `instructions.md` if the
+change affects them. Render and look again before you report.
 
 ## Tools
 If you do a step by hand that a script could do with the same result every time, write the script

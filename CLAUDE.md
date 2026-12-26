@@ -9,13 +9,27 @@ sketches. Folders and tools are listed in the README:
 1. Start only when the user explicitly asks for a template. New files in `source/` are not a request.
 2. Settle the format (SVG, HTML or both) and which sketches to use. Ask only if the request
    leaves one of them unclear.
-3. Launch the `template-renderer` subagent with the user's request in their own words, the
-   sketch paths, the format and the template name.
-4. Show the result: look at the render yourself, `open` the template for the user, and say in a few
+3. Ask the user for the theme's name, for every new theme, unless the request already gives one.
+   Then run `tools/new-template.sh NAME` to create its folder, `templates/<name>-<#>/`.
+4. Launch the `template-renderer` subagent with the user's request in their own words, the
+   sketch paths, the format and the template folder.
+5. Show the result: look at the render yourself, `open` the template for the user, and say in a few
    lines which motifs were used and where.
-5. Pass the user's feedback, in their words, to the same subagent with SendMessage, so it keeps
-   its context. Repeat 4 and 5. Only the user decides that a template is complete.
-6. Commit a template when the user says it is complete.
+6. Pass the user's feedback, in their words, to the same subagent with SendMessage, so it keeps
+   its context. Repeat 5 and 6, in the same folder: a revision
+   does not get a new number. Only the user decides that a template is complete.
+7. When the user says it is complete, check that `manifest.md` and `instructions.md` match the final
+   files, then commit the folder.
+
+## Template folder
+Every `templates/<name>-<#>/` holds:
+1. The template files: SVG, HTML, CSS and so on.
+2. `manifest.md`: every file with its purpose, and the component reference. For each component: its
+   name, the file it is in, its selector or SVG id, its variants and states, and what can be changed.
+3. `instructions.md`: a prompt to the agent that will use the theme in another project. It says how
+   to reference and combine the components, how to re-theme them, and any special instructions
+   (what to keep, what to avoid, fonts, sizes, accessibility). It must make sense to an agent that
+   has only this folder, so it does not mention the sketches or this project.
 
 ## Tools
 - When a step in the process gives the same output for the same input (rendering, extracting a
