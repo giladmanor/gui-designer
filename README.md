@@ -83,7 +83,7 @@ Working by hand? Open `demo.html` or `demo.svg` to copy markup, and look up the 
 | `templates/<name>-<#>/` | one folder for each theme, numbered from 1: `night-panel-1`, then `night-panel-2` |
 | `tools/` | scripts for the steps that can be automated |
 | `demo-structure.md` | what the demo page contains, for every theme |
-| `docs/` | the thumbnails on this page |
+| `docs/` | the thumbnails on this page, and the social share image with its HTML source |
 | `renders/` | pictures of the templates, for checking, not in git |
 
 ## What is in a template folder
@@ -110,3 +110,7 @@ Working by hand? Open `demo.html` or `demo.svg` to copy markup, and look up the 
 | `tools/palette.py FILE [X,Y ...]` | Lists the most common colours of a picture, or the colours at the given points. |
 
 Needs macOS and Google Chrome. Set `CHROME` to use another Chromium browser.
+
+## License
+
+[MIT](LICENSE)

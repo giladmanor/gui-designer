@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>gui-designer social share image, 1280x640</title>
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { width: 1280px; height: 640px; overflow: hidden; position: relative; background: #f3e9e1;
+    font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; color: #3d3743; }
+  .wave { position: absolute; inset: 0; }
+  .text { position: absolute; left: 72px; top: 158px; width: 440px; }
+  h1 { font-size: 66px; line-height: 1; letter-spacing: -2px; font-weight: 700; }
+  p { margin-top: 26px; font-size: 32px; line-height: 1.3; font-weight: 500; }
+  .kinds { margin-top: 36px; display: flex; gap: 12px; }
+  .kinds span { padding: 9px 22px 10px; border-radius: 99px; font-size: 22px; font-weight: 600;
+    background: linear-gradient(#fbd0ab, #f0b286); box-shadow: -3px 7px 14px #6b45382e, inset 0 1.5px 1px #fff9; }
+  .kinds span + span { background: linear-gradient(#cfe0ee, #abc7dd); }
+  .kinds span:last-child { background: linear-gradient(#fffdf9, #f1e7df); }
+  .shot { position: absolute; overflow: hidden; border-radius: 22px; border: 6px solid #fffdf9;
+    box-shadow: -14px 28px 54px #3a2c3a59, -3px 6px 12px #3a2c3a33; }
+  .shot iframe { display: block; border: 0; width: 1280px; height: 1000px; transform-origin: 0 0; }
+  .back { left: 690px; top: 48px; width: 540px; height: 380px; }
+  .back iframe { transform: scale(.4125); }
+  .front { left: 566px; top: 224px; width: 560px; height: 368px; }
+  .front iframe { transform: scale(.4282); }
+</style>
+<svg class="wave" viewBox="0 0 1280 640" aria-hidden="true">
+  <defs><filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="-8" dy="6" stdDeviation="16" flood-color="#5a4350" flood-opacity=".28"/></filter></defs>
+  <path filter="url(#s)" fill="#bcd0ab" d="M700-40C560 90 690 210 600 350S430 560 520 700H1340V-40z"/>
+  <path filter="url(#s)" fill="#8fafc6" d="M960-40C800 120 900 250 790 390S640 600 700 700H1340V-40z"/>
+</svg>
+<div class="text">
+  <h1>gui-designer</h1>
+  <p>Turn sketches into UI themes with Claude Code</p>
+  <div class="kinds"><span>HTML</span><span>SVG</span><span>MIT License</span></div>
+</div>
+<div class="shot back"><iframe src="../templates/cozy-gray-1/demo.html" title="Cozy Gray"></iframe></div>
+<div class="shot front"><iframe src="../templates/maternal-ui-html-1/demo.html" title="Maternal UI"></iframe></div>
+</html>
