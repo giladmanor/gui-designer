@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maternal UI: component reference</title>
+<link rel="stylesheet" href="maternal-ui.css">
+<script src="maternal-ui.js" defer></script>
+<style>
+  /* Layout of this page only. Every component comes from maternal-ui.css. */
+  .board { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: var(--mu-gap); align-items: stretch; }
+  .board > * { grid-column: span 12; min-width: 0; }
+  .col > * { min-width: 0; }
+  @media (min-width: 901px) { .w4 { grid-column: span 4; } .w5 { grid-column: span 5; } .w6 { grid-column: span 6; } .w7 { grid-column: span 7; } .w8 { grid-column: span 8; } }
+  .col { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: var(--mu-gap); }
+  .intro { min-height: 236px; display: grid; align-content: center; gap: 8px; padding-left: 60px; }
+  .intro p { max-width: 380px; }
+  .names { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 16px 8px; }
+  .names > span { display: grid; justify-items: center; gap: 7px; }
+  .spec { display: grid; gap: 9px; margin-bottom: 18px; }
+  .spec:last-child { margin-bottom: 0; }
+  .two { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 18px 24px; }
+  .stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  .empty { min-height: 262px; }
+  .tip { padding: 48px 34px 0 0; }
+</style>
+</head>
+<body class="mu">
+<!-- Light and shade for waves, the large avatar and the dial. Once in a page, not hidden with display: none -->
+<svg class="mu-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="mu-swell" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" values="1.152 -0.389 -0.039 0 0  -0.109 0.825 -0.037 0 0  -0.105 -0.352 1.112 0 0  0 0 0 1 0" result="deep"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="11" result="around"/><feOffset in="SourceAlpha" dx="-12" dy="16"/><feGaussianBlur stdDeviation="15" result="below"/>
+      <feFlood flood-color="#6a474b" flood-opacity=".34"/><feComposite in2="around" operator="in" result="cast1"/><feFlood flood-color="#6a474b" flood-opacity=".34"/><feComposite in2="below" operator="in" result="cast2"/>
+      <feOffset in="SourceAlpha" dx="16" dy="-20"/><feGaussianBlur stdDeviation="17" result="i1"/><feComposite in="deep" in2="i1" operator="out"/><feComponentTransfer result="shade1"><feFuncA type="linear" slope=".62"/></feComponentTransfer>
+      <feOffset in="SourceAlpha" dx="4" dy="-5"/><feGaussianBlur stdDeviation="4" result="i2"/><feComposite in="deep" in2="i2" operator="out"/><feComponentTransfer result="shade2"><feFuncA type="linear" slope=".34"/></feComponentTransfer>
+      <feOffset in="SourceAlpha" dx="-13" dy="17"/><feGaussianBlur stdDeviation="14" result="i3"/><feFlood flood-color="#fff" flood-opacity=".46"/><feComposite in2="i3" operator="out"/><feComposite in2="SourceAlpha" operator="in" result="light1"/>
+      <feOffset in="SourceAlpha" dx="-2" dy="3"/><feGaussianBlur stdDeviation="1.4" result="i4"/><feFlood flood-color="#fff" flood-opacity=".7"/><feComposite in2="i4" operator="out"/><feComposite in2="SourceAlpha" operator="in" result="light2"/>
+      <feMerge><feMergeNode in="cast1"/><feMergeNode in="cast2"/><feMergeNode in="SourceGraphic"/><feMergeNode in="light1"/><feMergeNode in="shade1"/><feMergeNode in="shade2"/><feMergeNode in="light2"/></feMerge>
+    </filter>
+    <filter id="mu-swell-s" x="-10%" y="-20%" width="120%" height="140%" color-interpolation-filters="sRGB">
+      <feColorMatrix in="SourceGraphic" values="1.152 -0.389 -0.039 0 0  -0.109 0.825 -0.037 0 0  -0.105 -0.352 1.112 0 0  0 0 0 1 0" result="deep"/>
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="around"/><feOffset in="SourceAlpha" dx="-5.4" dy="7.2"/><feGaussianBlur stdDeviation="6.8" result="below"/>
+      <feFlood flood-color="#6a474b" flood-opacity=".34"/><feComposite in2="around" operator="in" result="cast1"/><feFlood flood-color="#6a474b" flood-opacity=".34"/><feComposite in2="below" operator="in" result="cast2"/>
+      <feOffset in="SourceAlpha" dx="7.2" dy="-9"/><feGaussianBlur stdDeviation="7.7" result="i1"/><feComposite in="deep" in2="i1" operator="out"/><feComponentTransfer result="shade1"><feFuncA type="linear" slope=".62"/></feComponentTransfer>
+      <feOffset in="SourceAlpha" dx="1.8" dy="-2.2"/><feGaussianBlur stdDeviation="1.8" result="i2"/><feComposite in="deep" in2="i2" operator="out"/><feComponentTransfer result="shade2"><feFuncA type="linear" slope=".34"/></feComponentTransfer>
+      <feOffset in="SourceAlpha" dx="-5.9" dy="7.7"/><feGaussianBlur stdDeviation="6.3" result="i3"/><feFlood flood-color="#fff" flood-opacity=".46"/><feComposite in2="i3" operator="out"/><feComposite in2="SourceAlpha" operator="in" result="light1"/>
+      <feOffset in="SourceAlpha" dx="-2" dy="3"/><feGaussianBlur stdDeviation="1.4" result="i4"/><feFlood flood-color="#fff" flood-opacity=".7"/><feComposite in2="i4" operator="out"/><feComposite in2="SourceAlpha" operator="in" result="light2"/>
+      <feMerge><feMergeNode in="cast1"/><feMergeNode in="cast2"/><feMergeNode in="SourceGraphic"/><feMergeNode in="light1"/><feMergeNode in="shade1"/><feMergeNode in="shade2"/><feMergeNode in="light2"/></feMerge>
+    </filter>
+    <!-- Ring of the large avatar: a rounded tube, seen from above, and the ball in it -->
+    <radialGradient id="mu-tube" gradientUnits="userSpaceOnUse" cx="74" cy="74" r="74"><stop offset=".6" stop-color="#6b3d33" stop-opacity=".5"/><stop offset=".72" stop-color="#6b3d33" stop-opacity=".08"/><stop offset=".84" stop-color="#fff" stop-opacity=".3"/><stop offset=".94" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#6b3d33" stop-opacity=".26"/></radialGradient>
+    <linearGradient id="mu-slope" x1=".78" y1=".08" x2=".22" y2=".92"><stop stop-color="#fff" stop-opacity=".5"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#6b3d33" stop-opacity=".3"/></linearGradient>
+    <radialGradient id="mu-ball" cx=".66" cy=".22" r=".95"><stop stop-color="#fff" stop-opacity=".8"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#6b3f45" stop-opacity=".46"/></radialGradient>
+  </defs>
+</svg>
+<svg class="mu-waves mu-backdrop" viewBox="0 0 1280 760" preserveAspectRatio="none" aria-hidden="true"><path class="mu-wave mu-wave--sky" d="M-10 180C220 120 330 300 420 420S640 700 700 770H-10Z"/><path class="mu-wave mu-wave--sage" d="M1290 60C1090 130 1060 320 900 420S690 640 620 770H1290Z"/></svg>
+<main class="mu-page board">
+  <section class="mu-slab intro w8" id="ref-waves">
+    <svg class="mu-waves" viewBox="0 0 1200 240" preserveAspectRatio="none" aria-hidden="true"><path class="mu-wave mu-wave--mint" d="M-80 -80H560V130C480 190 430 230 380 320H-80Z"/><path class="mu-wave mu-wave--sage" d="M470 -80C455 -45 445 -30 430 -10C350 60 420 190 300 250L230 320H400L440 250C520 180 560 196 700 158C840 120 790 40 900 -10L960 -80Z"/><path class="mu-wave mu-wave--sky" d="M-80 150L-10 118C110 60 250 100 300 250L320 320H-80Z"/></svg>
+    <h1 class="mu-display">Maternal UI</h1>
+    <p>Component reference. Each sample is named with the class that makes it.</p>
+  </section>
+  <section class="mu-slab w4" id="ref-colours"><h2 class="mu-title">Colours</h2><div class="names"><span><span class="mu-knob mu-knob--peach"></span><span class="mu-help">peach</span></span><span><span class="mu-knob mu-knob--blush"></span><span class="mu-help">blush</span></span><span><span class="mu-knob mu-knob--butter"></span><span class="mu-help">butter</span></span><span><span class="mu-knob mu-knob--sage"></span><span class="mu-help">sage</span></span><span><span class="mu-knob mu-knob--mint"></span><span class="mu-help">mint</span></span><span><span class="mu-knob mu-knob--sky"></span><span class="mu-help">sky</span></span><span><span class="mu-knob mu-knob--mist"></span><span class="mu-help">mist</span></span><span><span class="mu-knob mu-knob--lavender"></span><span class="mu-help">lavender</span></span></div></section>
+
+  <div class="w7 col">
+  <section class="mu-slab" id="ref-buttons"><h2 class="mu-title">Buttons</h2>
+    <div class="spec"><span class="mu-help">.mu-btn--primary, with a .mu-knob, busy, disabled</span><div class="mu-row"><button class="mu-btn mu-btn--primary" type="button">Primary</button><button class="mu-btn mu-btn--primary" type="button">With knob<span class="mu-knob"><span class="mu-icon mu-icon--arrow"></span></span></button><button class="mu-btn mu-btn--primary" type="button" aria-busy="true"><span class="mu-spinner"></span>Busy</button><button class="mu-btn mu-btn--primary" type="button" disabled>Disabled</button></div></div>
+    <div class="spec"><span class="mu-help">.mu-btn, --small, --icon, --text, --danger</span><div class="mu-row"><button class="mu-btn" type="button">Secondary</button><button class="mu-btn mu-btn--small" type="button">Small</button><button class="mu-btn mu-btn--icon" type="button" aria-label="Edit"><span class="mu-icon mu-icon--edit"></span></button><button class="mu-btn mu-btn--text" type="button">Text</button><button class="mu-btn mu-btn--danger" type="button">Danger</button></div></div>
+    <div class="spec"><span class="mu-help">.mu-pagination, .mu-page-btn</span><nav class="mu-pagination" aria-label="Pages" style="justify-content:flex-start"><button class="mu-page-btn" type="button" data-mu-move="-1" disabled>Previous</button><button class="mu-page-btn" type="button" aria-current="page">1</button><button class="mu-page-btn" type="button">2</button><button class="mu-page-btn" type="button" data-mu-move="1">Next</button></nav></div>
+  </section>
+  <section class="mu-slab" id="ref-fields"><h2 class="mu-title">Fields</h2>
+    <div class="mu-form">
+      <div class="mu-field"><label class="mu-label" for="a">.mu-input</label><input class="mu-input" id="a" value="Text" autocomplete="off"><p class="mu-help">.mu-help</p></div>
+      <div class="mu-field"><label class="mu-label" for="b">aria-invalid="true"</label><input class="mu-input" id="b" value="Text" aria-invalid="true" autocomplete="off"><p class="mu-error"><span class="mu-icon mu-icon--alert"></span>.mu-error</p></div>
+      <div class="mu-field"><label class="mu-label" for="c">readonly</label><input class="mu-input" id="c" value="Text" readonly></div>
+      <div class="mu-field"><label class="mu-label" for="d">disabled</label><input class="mu-input" id="d" value="Text" disabled></div>
+      <div class="mu-field"><label class="mu-label" for="e">.mu-select</label><span class="mu-select"><select class="mu-input" id="e"><option>First option</option><option>Second option</option></select><span class="mu-knob mu-knob--small"><span class="mu-icon mu-icon--chevron"></span></span></span></div>
+      <div class="mu-field"><label class="mu-label" for="f">.mu-box with .mu-inset</label><div class="mu-box"><button class="mu-inset" type="button" data-mu-step="-1" aria-label="Less"><span class="mu-icon mu-icon--minus"></span></button><input id="f" type="number" value="8"><button class="mu-inset" type="button" data-mu-step="1" aria-label="More"><span class="mu-icon mu-icon--plus"></span></button></div></div>
+      <div class="mu-field"><label class="mu-label" for="g">.mu-tags</label><div class="mu-box mu-tags"><span class="mu-tag">Tag<button class="mu-inset" type="button" aria-label="Remove Tag"><span class="mu-icon mu-icon--close"></span></button></span><input id="g" placeholder="Add" autocomplete="off"></div></div>
+      <div class="mu-field"><label class="mu-label" for="h">.mu-range <output data-mu-value-of="h"></output></label><input class="mu-range" id="h" type="range" value="40"></div>
+    </div>
+  </section>
+  <div>
+  <div class="mu-tabset" id="ref-tabs">
+    <div class="mu-tabs" role="tablist" aria-label="Sample tabs"><button class="mu-tab" type="button" role="tab" id="t1" aria-controls="p1" aria-selected="true">.mu-tab</button><button class="mu-tab" type="button" role="tab" id="t2" aria-controls="p2" aria-selected="false" tabindex="-1">Second</button><button class="mu-tab" type="button" role="tab" id="t3" aria-selected="false" aria-disabled="true" tabindex="-1">Disabled</button></div>
+    <div class="mu-slab mu-panel" role="tabpanel" id="p1" aria-labelledby="t1" tabindex="0">The tab flows into its .mu-panel.</div>
+    <div class="mu-slab mu-panel" role="tabpanel" id="p2" aria-labelledby="t2" tabindex="0" hidden>Second panel.</div>
+  </div>
+  <div class="mu-plate" id="ref-table" style="margin-top:28px"><section class="mu-slab mu-slab--blush"><h2 class="mu-title" style="margin-bottom:8px">.mu-table on a .mu-plate</h2>
+    <div class="mu-table-wrap" tabindex="0" role="region" aria-label="Sample table"><table class="mu-table"><thead class="mu-table__head"><tr><th scope="col">Select</th><th scope="col" aria-sort="ascending"><button class="mu-sort" type="button">Name<span class="mu-icon mu-icon--sort"></span></button></th><th scope="col">Status</th></tr></thead><tbody>
+      <tr class="mu-line-row"><td><label class="mu-choice"><input class="mu-check" type="checkbox" aria-label="Select Example one"></label></td><th scope="row">Example one</th><td><span class="mu-badge mu-badge--sage">Active</span></td></tr>
+      <tr class="mu-line-row"><td><label class="mu-choice"><input class="mu-check" type="checkbox" aria-label="Select Example two" checked></label></td><th scope="row">Example two</th><td><span class="mu-badge mu-badge--lavender">Idle</span></td></tr>
+    </tbody></table></div>
+  </section></div>
+  </div>
+  <section class="mu-slab" id="ref-icons"><h2 class="mu-title">Icons and .mu-knob</h2><div class="names"><span><span class="mu-knob"><span class="mu-icon mu-icon--home"></span></span><span class="mu-help">home</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--folder"></span></span><span class="mu-help">folder</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--user"></span></span><span class="mu-help">user</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--help"></span></span><span class="mu-help">help</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--search"></span></span><span class="mu-help">search</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--eye"></span></span><span class="mu-help">eye</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--eye-off"></span></span><span class="mu-help">eye-off</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--alert"></span></span><span class="mu-help">alert</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--chevron"></span></span><span class="mu-help">chevron</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--close"></span></span><span class="mu-help">close</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--minus"></span></span><span class="mu-help">minus</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--plus"></span></span><span class="mu-help">plus</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--upload"></span></span><span class="mu-help">upload</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--edit"></span></span><span class="mu-help">edit</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--copy"></span></span><span class="mu-help">copy</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--trash"></span></span><span class="mu-help">trash</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--sort"></span></span><span class="mu-help">sort</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--info"></span></span><span class="mu-help">info</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--check"></span></span><span class="mu-help">check</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--calendar"></span></span><span class="mu-help">calendar</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--clock"></span></span><span class="mu-help">clock</span></span><span><span class="mu-knob"><span class="mu-icon mu-icon--arrow"></span></span><span class="mu-help">arrow</span></span></div></section>
+  <div class="mu-dialog" id="ref-dialog" role="dialog" aria-labelledby="dt"><span class="mu-dialog__side"><span class="mu-knob"><span class="mu-icon mu-icon--trash"></span></span></span><div class="mu-dialog__main"><h2 class="mu-title" id="dt">.mu-dialog</h2><p>Placeholder text.</p><div class="mu-row"><button class="mu-btn" type="button">Cancel</button><button class="mu-btn mu-btn--danger" type="button">Delete</button></div></div></div>
+  </div>
+  <div class="w5 col">
+  <section class="mu-slab mu-slab--mist" id="ref-choices"><h2 class="mu-title">Choices</h2>
+    <div class="two" style="margin-bottom:18px">
+      <div class="spec"><span class="mu-help">.mu-check</span><div class="mu-choices"><label class="mu-choice"><input class="mu-check" type="checkbox" checked>Checked</label><label class="mu-choice"><input class="mu-check" type="checkbox">Not checked</label><label class="mu-choice"><input class="mu-check" type="checkbox" data-mu-mixed>Partly</label><label class="mu-choice"><input class="mu-check" type="checkbox" disabled>Disabled</label></div></div>
+      <div class="spec"><span class="mu-help">.mu-radio, .mu-switch</span><div class="mu-choices"><label class="mu-choice"><input class="mu-radio" type="radio" name="r" checked>Chosen</label><label class="mu-choice"><input class="mu-radio" type="radio" name="r">Other</label><label class="mu-choice"><input class="mu-switch" type="checkbox" role="switch" checked>On</label><label class="mu-choice"><input class="mu-switch" type="checkbox" role="switch">Off</label></div></div>
+    </div>
+    <div class="spec"><span class="mu-help">.mu-segmented</span><div class="mu-segmented" role="group" aria-label="View"><label><input type="radio" name="s" checked>Day</label><label><input type="radio" name="s">Week</label><label><input type="radio" name="s">Month</label></div></div>
+  </section>
+  <div class="col">
+    <section class="mu-slab mu-slab--lavender" id="ref-pieces"><h2 class="mu-title">Small pieces</h2>
+      <div class="spec"><span class="mu-help">.mu-nav</span><nav class="mu-nav" aria-label="Main">
+      <ul>
+        
+        
+        <li><a class="mu-nav__link" href="#" aria-current="page"><span class="mu-knob mu-knob--small"><span class="mu-icon mu-icon--user"></span></span><span class="mu-nav__text">Profile</span></a></li>
+        <li><a class="mu-nav__link" href="#"><span class="mu-knob mu-knob--small"><span class="mu-icon mu-icon--help"></span></span><span class="mu-nav__text">Help</span></a></li>
+      </ul>
+    </nav></div>
+      <div class="spec"><span class="mu-help">.mu-badge</span><div class="mu-row" style="gap:8px"><span class="mu-badge mu-badge--peach">peach</span><span class="mu-badge mu-badge--butter">butter</span><span class="mu-badge mu-badge--sage">sage</span><span class="mu-badge mu-badge--sky">sky</span></div></div>
+      <div class="mu-row" style="justify-content:space-between"><span class="mu-avatar mu-avatar--large" role="img" aria-label="Picture placeholder"><svg viewBox="0 0 148 148" aria-hidden="true"><circle class="mu-ring-b" cx="74" cy="74" r="73.6"/><path class="mu-ring-a" d="M94 2.8C60 14 78 40 44 74C78 104 28 124 56 145.8A74 74 0 0 1 94 2.8Z"/><circle class="mu-ring-tube" cx="74" cy="74" r="74"/><circle class="mu-ring-slope" cx="74" cy="74" r="74"/><circle class="mu-egg" cx="74" cy="74" r="46"/><circle class="mu-egg-dome" cx="74" cy="74" r="46"/></svg>AB</span><span class="spec tip"><span class="mu-tip is-open"><button class="mu-btn mu-btn--icon" type="button" aria-label="Copy" aria-describedby="tip"><span class="mu-icon mu-icon--copy"></span></button><span class="mu-tooltip" role="tooltip" id="tip">.mu-tooltip</span></span></span></div>
+    </section>
+    <section class="mu-slab mu-slab--peach" id="ref-tubes" style="padding-bottom:26px"><h2 class="mu-title" style="margin-bottom:6px">.mu-tubes</h2>
+      <div class="mu-tubes" role="img" aria-label="Placeholder values: 55, 80, 100, 65, 85"><span class="mu-tube mu-tube--butter" style="--mu-value:55%"></span><span class="mu-tube mu-tube--lavender" style="--mu-value:80%"></span><span class="mu-tube mu-tube--blush" style="--mu-value:100%"></span><span class="mu-tube mu-tube--mist" style="--mu-value:65%"></span><span class="mu-tube mu-tube--sky" style="--mu-value:85%"></span></div>
+    </section>
+  </div>
+  <div class="stack" id="ref-messages">
+    <div class="mu-alert mu-alert--info" role="status"><span class="mu-alert__cap"><span class="mu-knob"><span class="mu-icon mu-icon--info"></span></span></span><p><b>.mu-alert--info</b>Also --success, --warning, --error.</p></div>
+    <div class="mu-alert mu-alert--warning" role="status"><span class="mu-alert__cap"><span class="mu-knob"><span class="mu-icon mu-icon--alert"></span></span></span><p><b>.mu-alert--warning</b>Placeholder text.</p></div>
+    <div class="mu-accordion"><details class="mu-accordion__item" open><summary class="mu-accordion__head">.mu-accordion<span class="mu-knob mu-knob--small mu-knob--sky"><span class="mu-icon mu-icon--chevron"></span></span></summary><div class="mu-soft">Placeholder text.</div></details></div>
+    <div class="mu-menu" id="menu" role="menu" aria-label="Project actions">
+              <button type="button" role="menuitem"><span class="mu-knob mu-knob--small mu-knob--sky"><span class="mu-icon mu-icon--edit"></span></span>Edit</button>
+              <button type="button" role="menuitem"><span class="mu-knob mu-knob--small mu-knob--butter"><span class="mu-icon mu-icon--copy"></span></span>Duplicate</button>
+              <hr class="mu-divider">
+              <button class="mu-menu__danger" type="button" role="menuitem"><span class="mu-knob mu-knob--small mu-knob--blush"><span class="mu-icon mu-icon--trash"></span></span>Delete</button>
+            </div>
+  </div>
+  <div class="col">
+    <section class="mu-slab mu-empty" id="ref-empty"><svg class="mu-waves" viewBox="0 0 460 300" preserveAspectRatio="none" aria-hidden="true"><path class="mu-wave mu-wave--blush" d="M-80 128L-10 100C60 60 130 130 210 96S380 40 470 90L540 130V380H-80Z"/><path class="mu-wave mu-wave--sky" d="M-80 230L-10 190C80 110 150 150 230 190S370 200 470 130L540 80V380H-80Z"/><path class="mu-wave mu-wave--dusty" d="M-80 270L-10 235C70 200 140 240 220 250S380 280 470 215L540 170V380H-80Z"/></svg><span class="mu-knob mu-knob--butter"><span class="mu-icon mu-icon--folder"></span></span><h2 class="mu-title">.mu-empty</h2><button class="mu-btn mu-btn--primary" type="button">Create<span class="mu-knob"><span class="mu-icon mu-icon--plus"></span></span></button></section>
+  </div>
+  </div>
+</main>
+</body>
+</html>
