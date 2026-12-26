@@ -46,5 +46,7 @@ Nothing is generated until you ask.
 | `tools/new-template.sh NAME` | Creates `templates/<name>-<#>/` with the next free number and prints its path. |
 | `tools/render.sh FILE [WIDTHxHEIGHT] [OUT.png]` | Takes a picture of an HTML or SVG file with headless Chrome. Default 1280x800, into `renders/`. |
 | `tools/check-demo.sh FILE [STRUCTURE.md]` | Checks that a demo has every part listed in `demo-structure.md`. |
+| `tools/check-ui.mjs FILE.html [WIDTHxHEIGHT] [--verbose]` | Uses a page with a real mouse and Tab key in headless Chrome, and fails if a control does not show hover, press, focus or its changed state, if text contrast is too low, if the page scrolls sideways, loads something from outside its folder, or ignores reduced motion. Needs Node 22 or later. |
+| `tools/palette.py FILE [X,Y ...]` | Lists the most common colours of a picture, or the colours at the given points. |
 
 Needs macOS and Google Chrome. Set `CHROME` to use another Chromium browser.
