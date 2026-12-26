@@ -1,0 +1,12 @@
+# The user's sketches: never in git
+/source/
+# Pictures made by tools/render.sh
+/renders/
+
+.DS_Store
+*.swp
+*~
+*.log
+__pycache__/
+node_modules/
+.claude/settings.local.json
