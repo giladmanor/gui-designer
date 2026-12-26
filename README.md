@@ -13,17 +13,21 @@ Generates UI templates in SVG and HTML (other formats later) from sketches of UI
    > colours from `source/night.jpg`
 
 3. Give the theme a name when asked.
-4. A subagent renders it and you see the result. Give feedback until you say it is done.
+4. A subagent renders it, and you see the theme on a demo: a user profile page with all types of
+   fields, buttons, tabs, a table and so on. Give feedback until you say it is done.
+
+The demo page is the same for every theme. To change what is on it, edit `demo-structure.md` or ask.
 
 Nothing is generated until you ask.
 
-## Folders
+## Files and folders
 
 | | |
 |---|---|
 | `source/` | your sketches, not in git |
 | `templates/<name>-<#>/` | one folder for each theme, numbered from 1: `night-panel-1`, then `night-panel-2` |
 | `tools/` | scripts for the steps that can be automated |
+| `demo-structure.md` | what the demo page contains, for every theme |
 | `renders/` | pictures of the templates, for checking, not in git |
 
 ## What is in a template folder
@@ -31,6 +35,7 @@ Nothing is generated until you ask.
 | | |
 |---|---|
 | `<name>.html`, `.svg`, `.css`, ... | the template files |
+| `demo.html` or `demo.svg` | the demo page in this theme |
 | `manifest.md` | the list of files, and a reference of the components in them |
 | `instructions.md` | a prompt for the agent that will use the theme: how to reference the components, and special instructions |
 
@@ -40,5 +45,6 @@ Nothing is generated until you ask.
 |---|---|
 | `tools/new-template.sh NAME` | Creates `templates/<name>-<#>/` with the next free number and prints its path. |
 | `tools/render.sh FILE [WIDTHxHEIGHT] [OUT.png]` | Takes a picture of an HTML or SVG file with headless Chrome. Default 1280x800, into `renders/`. |
+| `tools/check-demo.sh FILE [STRUCTURE.md]` | Checks that a demo has every part listed in `demo-structure.md`. |
 
 Needs macOS and Google Chrome. Set `CHROME` to use another Chromium browser.

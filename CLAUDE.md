@@ -13,17 +13,28 @@ sketches. Folders and tools are listed in the README:
    Then run `tools/new-template.sh NAME` to create its folder, `templates/<name>-<#>/`.
 4. Launch the `template-renderer` subagent with the user's request in their own words, the
    sketch paths, the format and the template folder.
-5. Show the result: look at the render yourself, `open` the template for the user, and say in a few
-   lines which motifs were used and where.
+5. Show the result on the demo page (see "Demo"): look at its render yourself, `open` the demo for the
+   user, and say in a few lines which motifs were used and where.
 6. Pass the user's feedback, in their words, to the same subagent with SendMessage, so it keeps
    its context. Repeat 5 and 6, in the same folder: a revision
    does not get a new number. Only the user decides that a template is complete.
 7. When the user says it is complete, check that `manifest.md` and `instructions.md` match the final
    files, then commit the folder.
 
+## Demo
+- Every theme gets a demo: the user profile page defined in `demo-structure.md`, rendered in the theme.
+  It is how the user sees the theme, in the first version and after every revision.
+- It is `demo.html` in the template folder, or `demo.svg` if the theme is SVG only. It uses the
+  theme's own components and styles, and `tools/check-demo.sh` must pass on it.
+- The user may adjust the structure, by editing the file or by asking. When they ask, change
+  `demo-structure.md`, not only the demo, unless they say it is for one theme only (then note the
+  difference in that theme's `manifest.md`). Update the demo of the theme in progress. Leave
+  completed themes alone unless the user asks.
+- Do not change the structure on your own to suit a theme.
+
 ## Template folder
 Every `templates/<name>-<#>/` holds:
-1. The template files: SVG, HTML, CSS and so on.
+1. The template files: SVG, HTML, CSS and so on, and the demo.
 2. `manifest.md`: every file with its purpose, and the component reference. For each component: its
    name, the file it is in, its selector or SVG id, its variants and states, and what can be changed.
 3. `instructions.md`: a prompt to the agent that will use the theme in another project. It says how
