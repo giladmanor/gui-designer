@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cozy Gray: components</title>
+<link rel="stylesheet" href="cozy-gray.css">
+<script src="cozy-gray.js" defer></script>
+<style>
+  /* Layout of this reference page only. Do not copy it. */
+  .page { display: grid; gap: var(--cg-gap); max-width: 1160px; margin: auto; padding: var(--cg-gap); }
+  .cap { margin: 0 0 8px; } .cap:not(:first-child) { margin-top: 18px; }
+  code { font: .8125rem/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--cg-ink-soft); }
+  .cg-hero code { color: var(--cg-on-dark-soft); }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cg-gap); }
+  .stack { display: grid; gap: 12px; }
+  .flow { columns: 2 380px; column-gap: var(--cg-gap); }
+  .flow > * { break-inside: avoid; margin-bottom: var(--cg-gap); }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(112px, 1fr)); gap: 12px; }
+  .icons > span { display: flex; align-items: center; gap: 8px; }
+  .page .cg-rail { position: static; height: auto; }
+</style>
+</head>
+<body class="cg">
+<main class="page">
+  <header class="cg-hero">
+    <span class="cg-avatar cg-avatar--large" aria-hidden="true">CG</span>
+    <div><h1 class="cg-hero__title">Cozy Gray</h1><p class="cg-hero__sub">Component reference. Each example is named with its class.</p><code>.cg-hero .cg-avatar--large</code></div>
+  </header>
+
+  <section aria-label="Cards" class="stats">
+<div class="cg-slab cg-stat cg-slab--mint"><span class="cg-tile cg-tile--teal"><span class="cg-icon cg-icon--folder cg-icon--silver"></span></span><b>Label</b><strong>1,234</strong><span class="cg-soft">Placeholder note</span></div>
+<div class="cg-slab cg-stat"><span class="cg-tile"><span class="cg-icon cg-icon--heart cg-icon--silver"></span></span><b>Label</b><strong>56</strong><span class="cg-soft">Placeholder note</span></div>
+<div class="cg-slab cg-stat cg-slab--ice"><span class="cg-tile"><span class="cg-icon cg-icon--clock cg-icon--silver"></span></span><b>Label</b><strong>7.8</strong><span class="cg-soft">Placeholder note</span></div>
+<div class="cg-slab cg-stat cg-slab--violet"><span class="cg-tile cg-tile--violet"><span class="cg-icon cg-icon--user cg-icon--silver"></span></span><b>Label</b><strong>9</strong><span class="cg-soft">Placeholder note</span></div>
+  </section>
+
+  <div class="flow">
+    <section class="cg-slab"><h2 class="cg-title">Buttons</h2>
+      <p class="cap"><code>.cg-btn --primary --text --danger --icon</code></p>
+      <div class="cg-row">
+        <button class="cg-btn cg-btn--primary" type="button">Primary</button>
+        <button class="cg-btn" type="button">Secondary</button>
+        <button class="cg-btn cg-btn--text" type="button">Text</button>
+        <button class="cg-btn cg-btn--danger" type="button">Remove</button>
+        <button class="cg-btn cg-btn--icon" type="button" aria-label="Edit"><span class="cg-icon cg-icon--edit"></span></button>
+        <button class="cg-btn cg-btn--primary" type="button" disabled>Disabled</button>
+        <button class="cg-btn cg-btn--primary" type="button" aria-busy="true"><span class="cg-spinner"></span>Loading</button>
+      </div>
+      <p class="cap"><code>.cg-btn--small</code></p>
+      <div class="cg-row"><button class="cg-btn cg-btn--small" type="button">Small</button><button class="cg-btn cg-btn--small cg-btn--primary" type="button">Small</button><button class="cg-btn cg-btn--small cg-btn--icon" type="button" aria-label="More"><span class="cg-icon cg-icon--more"></span></button><a class="cg-link" href="#">.cg-link</a></div>
+    </section>
+
+    <section class="cg-slab"><h2 class="cg-title">Fields</h2>
+      <div class="cg-form">
+        <div class="cg-field"><label class="cg-label" for="r-text">.cg-input</label><input class="cg-input" id="r-text" placeholder="Placeholder"></div>
+        <div class="cg-field"><label class="cg-label" for="r-bad">aria-invalid</label><input class="cg-input" id="r-bad" value="Wrong" aria-invalid="true" aria-describedby="r-bad-m"><p class="cg-error" id="r-bad-m">.cg-error</p></div>
+        <div class="cg-field"><label class="cg-label" for="r-sel">.cg-select</label><span class="cg-select"><select class="cg-input" id="r-sel"><option>Option one</option><option>Option two</option></select><span class="cg-icon cg-icon--chevron"></span></span></div>
+        <div class="cg-field"><label class="cg-label" for="r-num">.cg-box</label><div class="cg-box"><button class="cg-inset" type="button" data-cg-step="-1" aria-label="Less"><span class="cg-icon cg-icon--minus"></span></button><input id="r-num" type="number" value="5" min="0" max="10"><button class="cg-inset" type="button" data-cg-step="1" aria-label="More"><span class="cg-icon cg-icon--plus"></span></button></div></div>
+        <div class="cg-field cg-field--wide"><label class="cg-label" for="r-range">.cg-range <output data-cg-value-of="r-range"></output></label><input class="cg-range" id="r-range" type="range" value="40"></div>
+      </div>
+    </section>
+
+    <section class="cg-slab"><h2 class="cg-title">Choices</h2>
+      <div class="cg-row" style="gap:6px 20px">
+        <label class="cg-choice"><input class="cg-check" type="checkbox" checked>.cg-check</label>
+        <label class="cg-choice"><input class="cg-radio" type="radio" name="r-r" checked>.cg-radio</label>
+        <label class="cg-choice"><input class="cg-radio" type="radio" name="r-r">.cg-radio</label>
+        <label class="cg-choice"><input class="cg-switch" type="checkbox" role="switch" checked>.cg-switch</label>
+      </div>
+      <p class="cap"><code>.cg-segmented</code></p>
+      <div class="cg-segmented" role="radiogroup" aria-label="Example"><label><input type="radio" name="r-s" checked>One</label><label><input type="radio" name="r-s">Two</label><label><input type="radio" name="r-s">Three</label></div>
+      <p class="cap"><code>.cg-tabs .cg-tab</code></p>
+      <div class="cg-tabs" role="tablist" aria-label="Example"><button class="cg-tab" role="tab" aria-selected="true">First</button><button class="cg-tab" role="tab" aria-selected="false" tabindex="-1">Second</button></div>
+      <p class="cap"><code>.cg-pagination .cg-page</code></p>
+      <nav class="cg-pagination" aria-label="Example pages"><button class="cg-page" type="button" aria-current="page">1</button><button class="cg-page" type="button">2</button><button class="cg-page" type="button">3</button></nav>
+    </section>
+
+    <section class="cg-slab"><h2 class="cg-title">Messages</h2>
+      <p class="cap"><code>.cg-alert --info --success --warning --error</code></p>
+      <div class="stack">
+<div class="cg-alert cg-alert--info"><span class="cg-tile cg-tile--small"><span class="cg-icon cg-icon--info cg-icon--silver"></span></span><p><b>Info</b>Placeholder message.</p></div>
+<div class="cg-alert cg-alert--success"><span class="cg-tile cg-tile--small"><span class="cg-icon cg-icon--check cg-icon--silver"></span></span><p><b>Success</b>Placeholder message.</p></div>
+<div class="cg-alert cg-alert--warning"><span class="cg-tile cg-tile--small"><span class="cg-icon cg-icon--alert cg-icon--silver"></span></span><p><b>Warning</b>Placeholder message.</p></div>
+<div class="cg-alert cg-alert--error"><span class="cg-tile cg-tile--small"><span class="cg-icon cg-icon--close cg-icon--silver"></span></span><p><b>Error</b>Placeholder message.</p></div>
+      </div>
+      <p class="cap"><code>.cg-badge --mint --violet --sand --teal</code></p>
+      <div class="cg-row" style="gap:8px"><span class="cg-badge">Plain</span><span class="cg-badge cg-badge--mint">Mint</span><span class="cg-badge cg-badge--violet">Violet</span><span class="cg-badge cg-badge--sand">Sand</span><span class="cg-badge cg-badge--teal">Teal</span></div>
+    </section>
+
+    <section class="cg-slab"><h2 class="cg-title">Navigation</h2>
+      <p class="cap"><code>.cg-rail .cg-nav</code></p>
+      <div class="cg-rail"><nav class="cg-nav" aria-label="Example"><ul><li><a href="#" aria-current="page"><span class="cg-icon cg-icon--home cg-icon--silver"></span>Current</a></li><li><a href="#"><span class="cg-icon cg-icon--folder cg-icon--silver"></span>Other</a></li></ul></nav></div>
+    </section>
+
+    <section class="cg-slab"><h2 class="cg-title">Overlays</h2>
+      <p class="cap"><code>.cg-menu, .cg-tip .cg-tooltip</code></p>
+      <div class="cg-row" style="align-items:flex-start;gap:20px 40px"><div class="cg-menu" role="group" aria-label="Example menu"><button type="button"><span class="cg-icon cg-icon--edit"></span>Item</button><hr class="cg-divider"><button class="cg-menu__danger" type="button"><span class="cg-icon cg-icon--trash"></span>Danger item</button></div>
+      <span class="cg-tip" style="margin-top:44px"><button class="cg-btn" type="button" aria-describedby="r-tip">Point here</button><span class="cg-tooltip" role="tooltip" id="r-tip">Tooltip</span></span></div>
+    </section>
+  </div>
+
+  <section class="cg-slab"><h2 class="cg-title">Icons</h2>
+    <p class="cap"><code>.cg-icon .cg-icon--NAME, with .cg-icon--silver for the raised metal look</code></p>
+    <div class="icons">
+<span><span class="cg-icon cg-icon--home"></span><code>home</code></span>
+<span><span class="cg-icon cg-icon--folder"></span><code>folder</code></span>
+<span><span class="cg-icon cg-icon--user"></span><code>user</code></span>
+<span><span class="cg-icon cg-icon--help"></span><code>help</code></span>
+<span><span class="cg-icon cg-icon--search"></span><code>search</code></span>
+<span><span class="cg-icon cg-icon--check"></span><code>check</code></span>
+<span><span class="cg-icon cg-icon--minus"></span><code>minus</code></span>
+<span><span class="cg-icon cg-icon--plus"></span><code>plus</code></span>
+<span><span class="cg-icon cg-icon--close"></span><code>close</code></span>
+<span><span class="cg-icon cg-icon--chevron"></span><code>chevron</code></span>
+<span><span class="cg-icon cg-icon--sort"></span><code>sort</code></span>
+<span><span class="cg-icon cg-icon--eye"></span><code>eye</code></span>
+<span><span class="cg-icon cg-icon--eye-off"></span><code>eye-off</code></span>
+<span><span class="cg-icon cg-icon--calendar"></span><code>calendar</code></span>
+<span><span class="cg-icon cg-icon--clock"></span><code>clock</code></span>
+<span><span class="cg-icon cg-icon--upload"></span><code>upload</code></span>
+<span><span class="cg-icon cg-icon--info"></span><code>info</code></span>
+<span><span class="cg-icon cg-icon--alert"></span><code>alert</code></span>
+<span><span class="cg-icon cg-icon--copy"></span><code>copy</code></span>
+<span><span class="cg-icon cg-icon--edit"></span><code>edit</code></span>
+<span><span class="cg-icon cg-icon--trash"></span><code>trash</code></span>
+<span><span class="cg-icon cg-icon--more"></span><code>more</code></span>
+<span><span class="cg-icon cg-icon--sign-out"></span><code>sign-out</code></span>
+<span><span class="cg-icon cg-icon--heart"></span><code>heart</code></span>
+    </div>
+  </section>
+  <p>The whole set, in use on one page: <a class="cg-link" href="demo.html">demo.html</a></p>
+</main>
+</body>
+</html>
