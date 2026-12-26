@@ -46,7 +46,10 @@ Nothing is generated until you ask.
 | `tools/new-template.sh NAME` | Creates `templates/<name>-<#>/` with the next free number and prints its path. |
 | `tools/render.sh FILE [WIDTHxHEIGHT] [OUT.png]` | Takes a picture of an HTML or SVG file with headless Chrome. Default 1280x800, into `renders/`. |
 | `tools/check-demo.sh FILE [STRUCTURE.md]` | Checks that a demo has every part listed in `demo-structure.md`. |
-| `tools/check-ui.mjs FILE.html [WIDTHxHEIGHT] [--verbose]` | Uses a page with a real mouse and Tab key in headless Chrome, and fails if a control does not show hover, press, focus or its changed state, if text contrast is too low, if the page scrolls sideways, loads something from outside its folder, or ignores reduced motion. Needs Node 22 or later. |
+| `tools/check-ui.mjs FILE [WIDTHxHEIGHT] [--verbose]` | For HTML and SVG. Uses a page with a real mouse and Tab key in headless Chrome, and fails if a control does not show hover, press, focus or its changed state, if text contrast is too low, if the page scrolls sideways, loads something from outside its folder, or ignores reduced motion. For SVG it does not try clicks. Needs Node 22 or later. |
+| `tools/check-svg.py FILE.svg ...` | Checks that SVG files are well-formed and self-contained: `viewBox`, title, unique ids, every reference found, no bitmaps or `foreignObject`. Several files of one theme must share the same styles and definitions. |
+| `tools/check-docs.py FOLDER` | Checks that the files, classes, ids and properties named in `manifest.md` and `instructions.md` exist in the folder. |
+| `tools/html-to-svg.mjs PAGE.html THEME.svg OUT.svg [WIDTH]` | Lays out a themed HTML page and writes it as real SVG (groups, shapes, text, symbols), with the `<style>` and `<defs>` of THEME.svg. For themes made in both formats. |
 | `tools/palette.py FILE [X,Y ...]` | Lists the most common colours of a picture, or the colours at the given points. |
 
 Needs macOS and Google Chrome. Set `CHROME` to use another Chromium browser.

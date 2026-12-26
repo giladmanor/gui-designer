@@ -1,74 +1,34 @@
 #!/usr/bin/env node
 // Use a page the way a person would, in headless Chrome, and measure what a still picture cannot show.
-// Usage: tools/check-ui.mjs FILE.html [WIDTHxHEIGHT] [--verbose]
+// Usage: tools/check-ui.mjs FILE.html|FILE.svg [WIDTHxHEIGHT] [--verbose]
 //
 // For every control: does it look different with the mouse over it, while pressed, and with keyboard focus
 // (WCAG 2.4.13: at least a 2 px outline's worth of pixels change by 3:1)? Does a click change
 // a control that has a state? For the page: contrast of all text against the pixels behind it, sideways
 // overflow, requests outside the folder, script errors, and movement when reduced motion is asked for.
+// An SVG is opened at the width of its viewBox, and needs width and height attributes, so that it scrolls. Its controls are the focusable groups with a role; clicks are not tried.
 // Hover and press are not expected of busy buttons and scroll areas. Leaves out disabled controls, and controls in [data-demo="states"], which are fixed in one state.
-import { spawn } from "node:child_process";
-import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
-import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+import { existsSync, readFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { inflateSync } from "node:zlib";
+import { openChrome } from "./lib/chrome.mjs";
 
 const args = process.argv.slice(2);
 const verbose = args.includes("--verbose");
 const [file, size = "1280x800"] = args.filter((a) => a !== "--verbose");
 const stop = (msg) => { console.error(`check-ui: ${msg}`); process.exit(1); };
-if (!file) stop("usage: check-ui.mjs FILE.html [WIDTHxHEIGHT] [--verbose]");
+if (!file) stop("usage: check-ui.mjs FILE.html|FILE.svg [WIDTHxHEIGHT] [--verbose]");
 if (!existsSync(file)) stop(`no such file: ${file}`);
 if (!/^[1-9]\d*x[1-9]\d*$/.test(size)) stop(`bad size: ${size} (want e.g. 1280x800)`);
-const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-if (!existsSync(chrome)) stop(`Chrome not found: ${chrome} (set CHROME)`);
-const [width, height] = size.split("x").map(Number);
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-
-/* Chrome over the DevTools protocol */
-const profile = mkdtempSync(join(tmpdir(), "check-ui-"));
-const child = spawn(chrome, ["--headless", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--remote-debugging-port=0",
-  `--user-data-dir=${profile}`, `--window-size=${width},${height}`, "about:blank"], { stdio: "ignore" });
-const exited = new Promise((r) => child.once("exit", r));
-const failures = [], requests = [], errors = [];
-let ws, nextId = 0;
-const waiting = new Map(), listeners = new Map();
-const send = (method, params = {}) => new Promise((ok, bad) => {
-  const id = ++nextId;
-  const timer = setTimeout(() => { waiting.delete(id); bad(new Error(`${method}: no answer in 20 s`)); }, 20000);
-  waiting.set(id, { ok: (v) => { clearTimeout(timer); ok(v); }, bad: (e) => { clearTimeout(timer); bad(new Error(`${method}: ${e.message}`)); } });
-  ws.send(JSON.stringify({ id, method, params }));
-});
-async function connect() {
-  const portFile = join(profile, "DevToolsActivePort");
-  for (let i = 0; i < 100 && !(existsSync(portFile) && readFileSync(portFile, "utf8").includes("\n")); i++) await sleep(100);
-  if (!existsSync(portFile)) throw new Error("Chrome did not start");
-  const port = readFileSync(portFile, "utf8").split("\n")[0];
-  const page = (await (await fetch(`http://127.0.0.1:${port}/json`)).json()).find((t) => t.type === "page");
-  ws = new WebSocket(page.webSocketDebuggerUrl);
-  await new Promise((ok, bad) => { ws.onopen = ok; ws.onerror = bad; });
-  ws.onmessage = ({ data }) => {
-    const m = JSON.parse(data);
-    if (m.id) { const w = waiting.get(m.id); waiting.delete(m.id); if (w) m.error ? w.bad(m.error) : w.ok(m.result); }
-    else {
-      if (m.method === "Network.requestWillBeSent") requests.push(m.params.request.url);
-      if (m.method === "Runtime.exceptionThrown") errors.push(m.params.exceptionDetails.exception?.description || m.params.exceptionDetails.text);
-      listeners.get(m.method)?.();
-    }
-  };
-}
-async function js(expression) {
-  const r = await send("Runtime.evaluate", { expression, returnByValue: true, awaitPromise: true });
-  if (r.exceptionDetails) throw new Error(r.exceptionDetails.exception?.description || r.exceptionDetails.text);
-  return r.result.value;
-}
-async function load() {
-  const done = new Promise((r) => listeners.set("Page.loadEventFired", r));
-  await send("Page.navigate", { url: pathToFileURL(resolve(file)).href });
-  await done;
-  await js(HELPERS);
-}
+const isSvg = /\.svg$/i.test(file);
+const box = isSvg && readFileSync(file, "utf8").match(/<svg[^>]*?viewBox="([^"]+)"/)?.[1].trim().split(/[\s,]+/).map(Number);
+if (isSvg && !box) stop("the SVG has no viewBox");
+const [wide, height] = size.split("x").map(Number);
+const width = isSvg ? Math.ceil(box[2]) : wide;
+const failures = [];
+let chrome, send, js;
+async function load() { await chrome.load(file); await js(HELPERS); }
 
 /* Pictures */
 function decode(base64) {
@@ -105,37 +65,41 @@ function compare(a, b) {
 
 /* In the page */
 const HELPERS = `(() => {
-  const T = window.__ui = {};
-  const visible = (e) => { const r = e.getClientRects()[0]; return r && r.width > 0 && getComputedStyle(e).visibility !== "hidden"; };
+  const T = window.__ui = {}, root = document.body || document.documentElement;
+  const drawn = (e) => e instanceof SVGElement;
+  T.style = (css) => { const s = document.createElementNS(root.namespaceURI, "style"); s.textContent = css; (document.head || root).append(s); };
+  const visible = (e) => { if (e.checkVisibility && !e.checkVisibility()) return false; const r = e.getClientRects()[0]; return r && r.width > 0 && getComputedStyle(e).visibility !== "hidden"; };
   T.off = (e) => !!e.closest(":disabled, [aria-disabled=true]") || (e.matches("label") && e.control?.disabled);
   T.list = [...document.querySelectorAll('a[href], button, input, select, textarea, summary, [tabindex]')]
     .filter((e) => visible(e) && !T.off(e) && !e.closest("[data-demo=states]"));
   // A hidden or transparent input is shown by its label, and one without a surface by the frame around it
-  T.face = (e) => { const s = getComputedStyle(e);
+  T.face = (e) => { if (drawn(e) && !e.querySelector(":scope > :is(rect, path, use)")) return e.parentElement; const s = getComputedStyle(e);
     if (e.matches("input:not([type=range])") && s.opacity !== "0" && s.borderTopWidth === "0px" && s.backgroundColor === "rgba(0, 0, 0, 0)" && s.backgroundImage === "none") return e.parentElement;
     return (s.opacity === "0" || s.clipPath !== "none" || e.offsetWidth < 4) && e.closest("label") || e; };
   T.name = (e) => (e.getAttribute("aria-label") || e.labels?.[0]?.textContent || e.textContent || e.placeholder || "").trim().replace(/\\s+/g, " ").slice(0, 28);
   T.info = T.list.map((e) => ({ what: e.tagName.toLowerCase() + (e.type && e.tagName === "INPUT" ? ":" + e.type : "") + (e.classList[0] ? "." + e.classList[0] : ""),
-    name: T.name(e), still: e.getAttribute('aria-busy') === 'true' || e.matches("[tabindex]:not(a, button, input, select, textarea)"),
-    state: e.matches("input[type=checkbox], input[type=radio], summary, [role=tab], [aria-expanded]:not(input), [aria-pressed]") }));
+    name: T.name(e), still: e.getAttribute('aria-busy') === 'true' || e.matches("[tabindex]:not(a, button, input, select, textarea, svg [role]:not([role=tabpanel], [role=region]))"),
+    state: !drawn(e) && e.matches("input[type=checkbox], input[type=radio], summary, [role=tab], [aria-expanded]:not(input), [aria-pressed]") }));
   T.box = (i) => { const e = T.face(T.list[i]); e.scrollIntoView({ block: "center", inline: "center", behavior: "instant" });
     const r = e.getBoundingClientRect(), l = e.matches("label") ? null : T.list[i].closest("label")?.getBoundingClientRect();
-    const corner = Math.min(parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0, r.width / 2, r.height / 2);
+    const corner = Math.min(parseFloat(drawn(e) ? e.querySelector("rect")?.getAttribute("rx") : getComputedStyle(e).borderTopLeftRadius) || 0, r.width / 2, r.height / 2);
     return { round: 2 * (r.width + r.height) - (8 - 2 * Math.PI) * corner, x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height, cx: r.x + Math.min(r.width / 2, innerWidth - r.x - 2), cy: r.y + Math.min(r.height, innerHeight - r.y) / 2, label: !!l }; };
-  T.still = () => { const s = document.createElement("style"); s.textContent = "*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}"; document.head.append(s); };
+  T.still = () => { T.style("*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}"); };
   T.status = (e) => [e.checked, e.indeterminate, e.getAttribute("aria-expanded"), e.getAttribute("aria-selected"), e.getAttribute("aria-pressed"), e.parentElement.open].join();
   T.texts = () => {
     const found = [], add = (e, style, rects, text) => {
       let opacity = 1; for (let p = e; p; p = p.parentElement) opacity *= getComputedStyle(p).opacity;
       if (!opacity || T.off(e) || e.closest("label:has(:disabled)") || !visible(e)) return;
       const px = parseFloat(style.fontSize);
-      found.push({ text: text.trim().replace(/\\s+/g, " ").slice(0, 30), color: style.color, opacity, large: px >= 24 || (px >= 18.66 && style.fontWeight >= 700),
+      found.push({ text: text.trim().replace(/\\s+/g, " ").slice(0, 30), color: drawn(e) ? style.fill : style.color, opacity, large: px >= 24 || (px >= 18.66 && style.fontWeight >= 700),
         rects: [...rects].map((r) => ({ x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height })) });
     };
-    const walk = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
       const n = walk.currentNode, e = n.parentElement;
-      if (!n.data.trim() || e.closest("script, style, option, select, textarea, .cg-hidden")) continue;
+      if (!n.data.trim() || e.closest("script, style, title, desc, option, select, textarea")) continue;
+      let clipped = false; for (let p = e; p; p = p.parentElement) clipped ||= getComputedStyle(p).clipPath === "inset(50%)";
+      if (clipped) continue;                                       // there for screen readers only
       const range = document.createRange(); range.selectNodeContents(n);
       add(e, getComputedStyle(e), range.getClientRects(), n.data);
     }
@@ -153,18 +117,18 @@ const away = () => mouse("mouseMoved", 1, 1);
 const paint = () => js("new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)))");
 
 async function main() {
-  await connect();
-  for (const domain of ["Page", "Runtime", "Network"]) await send(`${domain}.enable`);
-  await send("Emulation.setDeviceMetricsOverride", { width, height, deviceScaleFactor: 1, mobile: false });
+  chrome = await openChrome(width, height);
+  ({ send, js } = chrome);
+  const { requests, errors } = chrome;
 
   /* 1. The page */
   await load();
-  const wide = await js("document.documentElement.scrollWidth");
-  if (wide > width) failures.push(`page is ${wide} px wide in a ${width} px window`);
-  const full = await js("Math.ceil(document.documentElement.scrollHeight)");
+  const across = await js("document.documentElement.scrollWidth");
+  if (across > width) failures.push(`page is ${across} px wide in a ${width} px window`);
+  const full = isSvg ? Math.ceil(box[3]) : await js("Math.ceil(document.documentElement.scrollHeight)");
   await js("__ui.still()");
   const texts = await js("__ui.texts()");
-  await js(`(() => { const s = document.createElement("style"); s.textContent = "*,*::before,*::after,*::placeholder{color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;-webkit-text-fill-color:transparent!important}"; document.head.append(s); })()`);
+  await js(`__ui.style("*,*::before,*::after,*::placeholder{color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;-webkit-text-fill-color:transparent!important}text,tspan{fill:transparent!important}")`);
   const back = await shot({ x: 0, y: 0, width, height: full });
   let lowest = { ratio: 99 };
   for (const t of texts) {
@@ -251,7 +215,7 @@ async function main() {
   const reached = new Set();
   for (let n = 0; n < controls.length + 40; n++) {
     for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
-    const now = await js("({ i: __ui.list.indexOf(document.activeElement), ring: document.activeElement.matches(':focus-visible') || getComputedStyle(document.activeElement).outlineStyle !== 'none' })");
+    const now = await js("({ i: __ui.list.indexOf(document.activeElement), ring: document.activeElement.matches(':focus-visible') || [document.activeElement, __ui.face(document.activeElement)].some((e) => { const s = getComputedStyle(e); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0; }) })");
     if (now.i >= 0) { reached.add(now.i); if (!now.ring) failures.push(`${controls[now.i].what} "${controls[now.i].name}": Tab does not show focus`); }
   }
   const groups = await js("__ui.list.map((e) => e.type === 'radio' || e.tabIndex < 0)");
@@ -278,10 +242,7 @@ async function main() {
 
 let crash;
 try { await main(); } catch (e) { crash = e; }
-ws?.close();
-child.kill();
-await exited;
-rmSync(profile, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+await chrome?.close();
 if (crash) stop(crash.message);
 failures.forEach((f) => console.error(`FAIL ${f}`));
 if (failures.length) stop(`${failures.length} problems`);
