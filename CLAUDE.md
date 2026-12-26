@@ -19,7 +19,9 @@ sketches. Folders and tools are listed in the README:
    its context. Repeat 5 and 6, in the same folder: a revision
    does not get a new number. Only the user decides that a template is complete.
 7. When the user says it is complete, check that `manifest.md` and `instructions.md` match the final
-   files, then commit the folder.
+   files. Run `tools/gallery.py templates/<name>-<#>` to add its thumbnail to the README's gallery, and
+   look at the thumbnail. Then commit the folder, the thumbnail and the README together. Do the same
+   after a change to a completed theme.
 
 ## Demo
 - Every theme gets a demo: the user profile page defined in `demo-structure.md`, rendered in the theme.

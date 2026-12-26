@@ -2,23 +2,78 @@
 
 Generates UI templates in SVG and HTML (other formats later) from sketches of UI themes.
 
-## How it works
+## Templates
 
-1. Drop sketches into `source/`. The folder is ignored by git, so sketches stay on your machine.
-   After a fresh clone, create it with `mkdir source`.
-2. In Claude Code, ask for a template: say what it is, the format (SVG, HTML or both) and which
-   sketch or sketches to take motifs from. For example:
+<!-- gallery:start -->
+<table>
+<tr>
+<td width="33%" valign="top"><a href="templates/cozy-gray-1/"><img src="docs/thumbnails/cozy-gray-1.png" alt="Demo page of Cozy Gray (HTML)"></a><br><b>Cozy Gray (HTML)</b><br><code>cozy-gray-1</code></td>
+<td width="33%" valign="top"><a href="templates/maternal-ui-html-1/"><img src="docs/thumbnails/maternal-ui-html-1.png" alt="Demo page of Maternal UI (HTML)"></a><br><b>Maternal UI (HTML)</b><br><code>maternal-ui-html-1</code></td>
+<td width="33%" valign="top"><a href="templates/maternal-ui-svg-1/"><img src="docs/thumbnails/maternal-ui-svg-1.png" alt="Demo page of Maternal UI (SVG)"></a><br><b>Maternal UI (SVG)</b><br><code>maternal-ui-svg-1</code></td>
+</tr>
+</table>
+<!-- gallery:end -->
 
-   > Make a settings panel in HTML and SVG, using the borders from `source/panel.png` and the
-   > colours from `source/night.jpg`
+Every theme is shown on the same demo page. To try one, clone the repo and open its `demo.html` or
+`demo.svg` in a browser.
 
-3. Give the theme a name when asked.
-4. A subagent renders it, and you see the theme on a demo: a user profile page with all types of
-   fields, buttons, tabs, a table and so on. Give feedback until you say it is done.
+## Installation
 
-The demo page is the same for every theme. To change what is on it, edit `demo-structure.md` or ask.
+You need:
+- macOS, with [Google Chrome](https://www.google.com/chrome/) for the renders and checks
+- [Claude Code](https://code.claude.com/docs/en/setup), signed in to your account
+- Python 3, and [Node.js](https://nodejs.org/) 22 or later, for the tools in `tools/`
 
-Nothing is generated until you ask.
+Then:
+
+```sh
+git clone https://github.com/giladmanor/gui-designer.git
+cd gui-designer
+mkdir source      # your sketches go here; git ignores it
+claude            # starts the agent in this repo
+```
+
+There is nothing to build and no packages to install. Claude Code reads its instructions for this repo
+from `CLAUDE.md` when it starts.
+
+Only want to use a finished theme? Then you need none of this: see
+[Use a theme in your project](#use-a-theme-in-your-project).
+
+## Work with the agent
+
+1. **Add sketches.** Put pictures of the look you want into `source/`: screenshots, mood boards or
+   drawings. Git ignores the folder, so they are never committed. Claude does read the ones you name.
+2. **Ask for a template.** Nothing is generated until you ask. Say which sketches to use, the format
+   (HTML, SVG or both) and a name. For example:
+
+   > Create a template named night-panel in HTML, inspired by source/night.jpg
+
+   You can also be specific: "use the borders from `source/panel.png` and the colours from
+   `source/night.jpg`". The agent asks if the name or something else is missing.
+3. **Look at the demo.** A subagent makes the theme, which can take half an hour. Then the demo opens in
+   your browser: a user profile page with all types of fields, buttons, tabs, a table and so on. Try
+   the controls with the mouse and the Tab key.
+4. **Give feedback** in your own words, as often as you like. For example:
+
+   > It looks flatter and not as soft as the sketch
+
+5. **Say it is complete.** The agent checks the theme's documents, adds its thumbnail to this page and
+   commits it. Ask it to push when you want the theme on GitHub.
+
+Other things you can ask for:
+- **A different demo page:** "add a date range field to the demo structure". The demo page is defined in
+  `demo-structure.md` and is the same for every theme. You can also edit the file yourself.
+- **A change to a finished theme:** name its folder, such as `cozy-gray-1`.
+
+## Use a theme in your project
+
+Each folder in `templates/` stands alone. Copy the one you want into your project, then tell your coding
+agent there:
+
+> Read instructions.md in the cozy-gray-1 folder and use that theme for the settings page
+
+Working by hand? Open `demo.html` or `demo.svg` to copy markup, and look up the components in
+`manifest.md`.
 
 ## Files and folders
 
@@ -28,6 +83,7 @@ Nothing is generated until you ask.
 | `templates/<name>-<#>/` | one folder for each theme, numbered from 1: `night-panel-1`, then `night-panel-2` |
 | `tools/` | scripts for the steps that can be automated |
 | `demo-structure.md` | what the demo page contains, for every theme |
+| `docs/` | the thumbnails on this page |
 | `renders/` | pictures of the templates, for checking, not in git |
 
 ## What is in a template folder
@@ -50,6 +106,7 @@ Nothing is generated until you ask.
 | `tools/check-svg.py FILE.svg ...` | Checks that SVG files are well-formed and self-contained: `viewBox`, title, unique ids, every reference found, no bitmaps or `foreignObject`. Several files of one theme must share the same styles and definitions. |
 | `tools/check-docs.py FOLDER` | Checks that the files, classes, ids and properties named in `manifest.md` and `instructions.md` exist in the folder. |
 | `tools/html-to-svg.mjs PAGE.html THEME.svg OUT.svg [WIDTH]` | Lays out a themed HTML page and writes it as real SVG (groups, shapes, text, symbols), with the `<style>` and `<defs>` of THEME.svg. For themes made in both formats. |
+| `tools/gallery.py [FOLDER ...]` | Makes the thumbnail of each given template, and of any without one, then rewrites the gallery in this README. |
 | `tools/palette.py FILE [X,Y ...]` | Lists the most common colours of a picture, or the colours at the given points. |
 
 Needs macOS and Google Chrome. Set `CHROME` to use another Chromium browser.
