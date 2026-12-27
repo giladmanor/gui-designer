@@ -8,11 +8,12 @@ import { pathToFileURL } from "node:url";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // Returns { send, js, load, requests, errors, close }. Always call close(), also after a failure.
-export async function openChrome(width, height) {
+// gpu: true draws with the graphics processor, as a normal window does.
+export async function openChrome(width, height, { gpu = false } = {}) {
   const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
   if (!existsSync(chrome)) throw new Error(`Chrome not found: ${chrome} (set CHROME)`);
   const profile = mkdtempSync(join(tmpdir(), "gui-designer-"));
-  const child = spawn(chrome, ["--headless", "--disable-gpu", "--hide-scrollbars", "--no-first-run", "--remote-debugging-port=0",
+  const child = spawn(chrome, ["--headless", ...(gpu ? [] : ["--disable-gpu"]), "--hide-scrollbars", "--no-first-run", "--remote-debugging-port=0",
     `--user-data-dir=${profile}`, `--window-size=${width},${height}`, "about:blank"], { stdio: "ignore" });
   const exited = new Promise((r) => child.once("exit", r));
   const requests = [], errors = [], waiting = new Map(), listeners = new Map();

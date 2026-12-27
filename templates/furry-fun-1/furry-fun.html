@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furry Fun: component reference</title>
+<link rel="stylesheet" href="furry-fun-parts.css">
+<link rel="stylesheet" href="furry-fun.css">
+<script src="furry-fun.js" defer></script>
+<style>
+  /* Layout of this page only */
+  .intro { padding: 40px 0 54px; }
+  .intro .ff-page { padding-block: 0; display: flex; flex-wrap: wrap; gap: 30px; align-items: center; }
+  .intro .ff-slab { flex: 1 1 300px; }
+  .ref { display: grid; gap: 34px; grid-template-columns: repeat(12, minmax(0, 1fr)); padding-top: 44px; }
+  .ref > * { grid-column: span 6; } .ref > .all { grid-column: 1 / -1; }
+  .ref h2 { margin-bottom: 18px; }
+  .shelf { display: flex; flex-wrap: wrap; gap: 28px 30px; justify-content: space-between; }
+  .kinds { display: grid; gap: 34px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); }
+  .kinds > * { min-height: 190px; display: grid; align-content: end; gap: 6px; }
+  .kinds .ff-note { justify-self: start; }
+  .player { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 26px; align-items: center; }
+  .player .ff-shag { height: 190px; }
+  .player .ff-row { justify-content: center; flex-wrap: nowrap; gap: 14px; }
+  .dyes { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 14px; }
+  .dyes .ff-badge { justify-content: center; padding: 14px 6px; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 18px 8px; font-size: 13px; text-align: center; --ff-icon: 34px; }
+  .icons > span { display: grid; justify-items: center; gap: 5px; }
+  .tight { display: grid; gap: 18px; align-content: start; }
+  @media (max-width: 900px) { .ref { grid-template-columns: minmax(0, 1fr); } .ref > *, .ref > .all { grid-column: auto; } }
+  @media (max-width: 700px) { .shelf { justify-content: center; } .player { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body class="ff">
+
+<header class="ff-shag ff-shag--rug intro">
+  <div class="ff-page">
+    <span class="ff-disc" aria-hidden="true"><span class="ff-splash"></span><span class="ff-icon ff-icon--heart" style="--ff-icon:58px;color:var(--ff-grape)"></span></span>
+    <div class="ff-slab"><h1 class="ff-display ff-satin">Furry Fun</h1><p class="ff-soft">Component reference. Fur for surfaces, felt for reading and typing, thread for signs.</p></div>
+  </div>
+</header>
+
+<main class="ff-page ref">
+  <section class="all" id="tiles" aria-label="Tiles">
+    <div class="shelf">
+      <span class="ff-tile-name"><button class="ff-btn ff-btn--tile ff-pink" type="button" aria-label="Favourites"><span class="ff-applique ff-applique--heart"></span></button>Favourites</span>
+      <span class="ff-tile-name"><button class="ff-btn ff-btn--tile ff-sky" type="button" aria-label="Weather"><span class="ff-applique ff-applique--cloud"></span></button>Weather</span>
+      <span class="ff-tile-name"><button class="ff-btn ff-btn--tile ff-mint" type="button" aria-label="Photos"><span class="ff-applique ff-applique--flower"></span></button>Photos</span>
+      <span class="ff-tile-name"><button class="ff-btn ff-btn--tile ff-butter" type="button" aria-label="Settings"><span class="ff-applique ff-applique--gear"></span></button>Settings</span>
+      <span class="ff-tile-name"><button class="ff-btn ff-btn--tile ff-lilac" type="button" aria-label="Music"><span class="ff-icon ff-icon--note" style="color:var(--ff-white)"></span></button>Music</span>
+      <span class="ff-tile-name"><button class="ff-btn ff-btn--tile ff-coral" type="button" aria-label="Ideas"><span class="ff-applique ff-applique--star"></span></button>Ideas</span>
+      <span class="ff-tile-name"><button class="ff-btn ff-btn--tile ff-apricot" type="button" data-ff-toggle aria-pressed="true" aria-label="Alerts"><span class="ff-icon ff-icon--bell"></span></button>Pressed</span>
+    </div>
+  </section>
+
+  <section class="all kinds" id="materials" aria-label="Materials">
+    <div class="ff-slab"><b class="ff-legend">Pile</b><span><code>.ff-slab</code>: groups, big controls</span></div>
+    <div class="ff-shag"><b class="ff-legend ff-note ff-white">Long fur</b><span class="ff-note ff-white"><code>.ff-shag</code></span></div>
+    <div class="ff-shag ff-shag--plain ff-pink"><b class="ff-legend ff-note ff-white">One dye</b><span class="ff-note ff-white"><code>.ff-shag--plain</code></span></div>
+    <div class="ff-panel ff-sewn ff-lilac"><b class="ff-legend">Felt</b><span><code>.ff-panel</code>, <code>.ff-felt</code></span></div>
+  </section>
+
+  <section class="all shelf" id="cushions" aria-label="Cushions">
+    <button class="ff-disc" type="button" aria-label="Lock"><span class="ff-splash"></span><span class="ff-icon ff-icon--lock"></span></button>
+    <button class="ff-disc" type="button" aria-label="Brightness"><span class="ff-splash" style="rotate:90deg"></span><span class="ff-icon ff-icon--sun"></span></button>
+    <button class="ff-disc" type="button" aria-label="Notifications"><span class="ff-splash" style="rotate:200deg"></span><span class="ff-icon ff-icon--bell"></span></button>
+    <button class="ff-disc" type="button" aria-label="Night mode"><span class="ff-icon ff-icon--moon"></span></button>
+    <button class="ff-disc ff-pink" type="button" aria-label="Search" style="color:var(--ff-ink)"><span class="ff-icon ff-icon--search"></span></button>
+    <button class="ff-disc ff-mint" type="button" aria-label="Timer" style="color:var(--ff-ink)"><span class="ff-icon ff-icon--clock"></span></button>
+  </section>
+
+  <section class="ff-slab" id="player" aria-labelledby="h-player">
+    <div class="player">
+      <div class="ff-shag" aria-hidden="true"></div>
+      <div class="tight">
+        <h2 class="ff-title" style="margin:0" id="h-player">Placeholder song</h2>
+        <input class="ff-range" type="range" value="40" aria-label="Position">
+        <div class="ff-row">
+          <button class="ff-btn ff-btn--icon ff-apricot" type="button" aria-label="Previous"><span class="ff-icon ff-icon--chevron" style="rotate:90deg"></span></button>
+          <button class="ff-btn ff-mint" type="button">Play</button>
+          <button class="ff-btn ff-btn--icon ff-sky" type="button" aria-label="Next"><span class="ff-icon ff-icon--chevron" style="rotate:-90deg"></span></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="ff-slab" id="buttons" aria-labelledby="h-buttons">
+    <h2 class="ff-title" id="h-buttons">Buttons</h2>
+    <div class="ff-row">
+      <button class="ff-btn ff-btn--primary" type="button">Primary</button>
+      <button class="ff-btn" type="button">Default</button>
+      <button class="ff-btn ff-btn--danger" type="button">Danger</button>
+      <button class="ff-btn ff-coral" type="button">Dyed</button>
+      <button class="ff-btn ff-btn--text" type="button">Text</button>
+      <button class="ff-btn ff-btn--small" type="button">Small, in felt</button>
+      <button class="ff-btn" type="button" disabled>Disabled</button>
+      <button class="ff-btn ff-btn--primary" type="button" aria-busy="true"><span class="ff-spinner"></span>Busy</button>
+    </div>
+  </section>
+
+  <section class="ff-slab" id="fields" aria-labelledby="h-fields">
+    <h2 class="ff-title" id="h-fields">Fields</h2>
+    <div class="ff-form">
+      <div class="ff-field"><label class="ff-label" for="r-text">Text</label><input class="ff-input" id="r-text" value="Placeholder"></div>
+      <div class="ff-field"><label class="ff-label" for="r-select">List</label><span class="ff-select"><select class="ff-input" id="r-select"><option>First option</option><option>Second option</option></select><span class="ff-end"><span class="ff-icon ff-icon--chevron"></span></span></span></div>
+      <div class="ff-field"><label class="ff-label" for="r-number">Number</label><div class="ff-box"><button class="ff-end ff-pink" type="button" data-ff-step="-1" aria-label="Less"><span class="ff-icon ff-icon--minus"></span></button><input id="r-number" type="number" value="3"><button class="ff-end ff-mint" type="button" data-ff-step="1" aria-label="More"><span class="ff-icon ff-icon--plus"></span></button></div></div>
+      <div class="ff-field"><label class="ff-label" for="r-error">Error</label><input class="ff-input" id="r-error" value="Wrong" aria-invalid="true" aria-describedby="r-error-text"><p class="ff-error" id="r-error-text"><span class="ff-icon ff-icon--error"></span>Say what to change</p></div>
+    </div>
+  </section>
+
+  <section class="ff-slab ff-lilac tight" id="choices" aria-labelledby="h-choices">
+    <h2 class="ff-title" style="margin:0" id="h-choices">Choices</h2>
+    <div class="ff-row" style="gap:10px 28px">
+      <label class="ff-choice"><input class="ff-check" type="checkbox" checked>Check</label>
+      <label class="ff-choice"><input class="ff-check" type="checkbox" data-ff-mixed>Partly</label>
+      <label class="ff-choice"><input class="ff-radio" type="radio" name="r" checked>One</label>
+      <label class="ff-choice"><input class="ff-radio" type="radio" name="r">Two</label>
+      <label class="ff-choice"><input class="ff-switch" type="checkbox" role="switch" checked>On</label>
+      <label class="ff-choice"><input class="ff-switch" type="checkbox" role="switch">Off</label>
+    </div>
+    <div class="ff-segmented" style="justify-self:start" role="radiogroup" aria-label="Size">
+      <label class="ff-btn"><input class="ff-hidden" type="radio" name="s">Small</label>
+      <label class="ff-btn"><input class="ff-hidden" type="radio" name="s" checked>Medium</label>
+      <label class="ff-btn"><input class="ff-hidden" type="radio" name="s">Large</label>
+    </div>
+    <div class="ff-progress"><span class="ff-label" id="r-progress">60% sewn</span><div class="ff-progress__track" role="progressbar" aria-labelledby="r-progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="60" style="--ff-value:60%"></div></div>
+  </section>
+
+  <section class="all ff-grid" style="--ff-min:240px" id="messages" aria-label="Messages">
+    <div class="ff-alert"><span class="ff-chip"><span class="ff-icon ff-icon--info"></span></span><p><b>Information</b>A neutral note.</p></div>
+    <div class="ff-alert ff-alert--success"><span class="ff-chip"><span class="ff-icon ff-icon--success"></span></span><p><b>Success</b>It is done.</p></div>
+    <div class="ff-alert ff-alert--warning"><span class="ff-chip"><span class="ff-icon ff-icon--warning"></span></span><p><b>Warning</b>Check this.</p></div>
+    <div class="ff-alert ff-alert--error"><span class="ff-chip"><span class="ff-icon ff-icon--error"></span></span><p><b>Error</b>It failed.</p></div>
+  </section>
+
+  <section class="ff-slab" id="dyes" aria-labelledby="h-dyes">
+    <h2 class="ff-title" id="h-dyes">Dyes</h2>
+    <div class="dyes">
+      <span class="ff-badge ff-cream">cream</span><span class="ff-badge ff-white">white</span><span class="ff-badge ff-pink">pink</span><span class="ff-badge ff-coral">coral</span><span class="ff-badge ff-apricot">apricot</span><span class="ff-badge ff-butter">butter</span><span class="ff-badge ff-green">green</span><span class="ff-badge ff-mint">mint</span><span class="ff-badge ff-sky">sky</span><span class="ff-badge ff-lilac">lilac</span><span class="ff-badge ff-grape">grape</span><span class="ff-badge ff-berry">berry</span>
+    </div>
+  </section>
+
+  <section class="ff-panel ff-sewn ff-cream" id="shapes" aria-labelledby="h-shapes">
+    <h2 class="ff-title" id="h-shapes">Stuffed shapes</h2>
+    <div class="shelf" style="--d:66px;gap:18px 26px;justify-content:flex-start" aria-hidden="true">
+      <span class="ff-applique ff-applique--heart"></span><span class="ff-applique ff-applique--star"></span><span class="ff-applique ff-applique--cloud ff-sky"></span><span class="ff-applique ff-applique--flower ff-pink"></span><span class="ff-applique ff-applique--gear"></span><span class="ff-applique ff-applique--squiggle"></span><span class="ff-applique ff-applique--bead ff-green"></span>
+    </div>
+  </section>
+
+  <section class="all ff-slab" id="icons" aria-labelledby="h-icons">
+    <h2 class="ff-title" id="h-icons">Embroidered icons</h2>
+    <div class="icons"><span><span class="ff-icon ff-icon--home"></span>home</span><span><span class="ff-icon ff-icon--folder"></span>folder</span><span><span class="ff-icon ff-icon--user"></span>user</span><span><span class="ff-icon ff-icon--help"></span>help</span><span><span class="ff-icon ff-icon--search"></span>search</span><span><span class="ff-icon ff-icon--eye"></span>eye</span><span><span class="ff-icon ff-icon--eye-off"></span>eye-off</span><span><span class="ff-icon ff-icon--calendar"></span>calendar</span><span><span class="ff-icon ff-icon--clock"></span>clock</span><span><span class="ff-icon ff-icon--chevron"></span>chevron</span><span><span class="ff-icon ff-icon--sort"></span>sort</span><span><span class="ff-icon ff-icon--down"></span>down</span><span><span class="ff-icon ff-icon--minus"></span>minus</span><span><span class="ff-icon ff-icon--plus"></span>plus</span><span><span class="ff-icon ff-icon--close"></span>close</span><span><span class="ff-icon ff-icon--check"></span>check</span><span><span class="ff-icon ff-icon--edit"></span>edit</span><span><span class="ff-icon ff-icon--copy"></span>copy</span><span><span class="ff-icon ff-icon--trash"></span>trash</span><span><span class="ff-icon ff-icon--upload"></span>upload</span><span><span class="ff-icon ff-icon--heart"></span>heart</span><span><span class="ff-icon ff-icon--sun"></span>sun</span><span><span class="ff-icon ff-icon--moon"></span>moon</span><span><span class="ff-icon ff-icon--note"></span>note</span><span><span class="ff-icon ff-icon--bell"></span>bell</span><span><span class="ff-icon ff-icon--lock"></span>lock</span><span><span class="ff-icon ff-icon--star"></span>star</span><span><span class="ff-icon ff-icon--dot"></span>dot</span><span><span class="ff-icon ff-icon--half"></span>half</span><span><span class="ff-icon ff-icon--ring"></span>ring</span><span><span class="ff-icon ff-icon--info"></span>info</span><span><span class="ff-icon ff-icon--success"></span>success</span><span><span class="ff-icon ff-icon--warning"></span>warning</span><span><span class="ff-icon ff-icon--error"></span>error</span></div>
+  </section>
+</main>
+</body>
+</html>

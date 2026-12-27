@@ -86,13 +86,23 @@ const HELPERS = `(() => {
     return { round: 2 * (r.width + r.height) - (8 - 2 * Math.PI) * corner, x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height, cx: r.x + Math.min(r.width / 2, innerWidth - r.x - 2), cy: r.y + Math.min(r.height, innerHeight - r.y) / 2, label: !!l }; };
   T.still = () => { T.style("*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}"); };
   T.status = (e) => [e.checked, e.indeterminate, e.getAttribute("aria-expanded"), e.getAttribute("aria-selected"), e.getAttribute("aria-pressed"), e.parentElement.open].join();
+  // The first element that sticks out sideways, and is not in a scroll container
+  T.outside = () => { for (const e of drawn(root) ? [] : root.querySelectorAll("*")) { const r = e.getBoundingClientRect(); let p = e;
+      if (r.width < 2 || drawn(e) || !visible(e) || (r.right <= innerWidth + 1 && r.left >= -1)) continue;
+      while ((p = p.parentElement) && p !== root && getComputedStyle(p).overflowX === "visible"); if (!p || p === root) return e.tagName.toLowerCase() + (e.className ? "." + e.className : ""); } return ""; };
+  // The part of a text box that its scroll containers do not hide
+  const shown = (e, { x, y, width, height }) => { let r = x + width, b = y + height;
+    for (let p = e; p && p !== root; p = p.parentElement) { const s = getComputedStyle(p), c = p.getBoundingClientRect();
+      if (s.overflowX !== "visible" && s.display !== "inline") { x = Math.max(x, c.left); r = Math.min(r, c.right); }
+      if (s.overflowY !== "visible" && s.display !== "inline") { y = Math.max(y, c.top); b = Math.min(b, c.bottom); } }
+    return { x: x + scrollX, y: y + scrollY, w: r - x, h: b - y }; };
   T.texts = () => {
     const found = [], add = (e, style, rects, text) => {
       let opacity = 1; for (let p = e; p; p = p.parentElement) opacity *= getComputedStyle(p).opacity;
       if (!opacity || T.off(e) || e.closest("label:has(:disabled)") || !visible(e)) return;
       const px = parseFloat(style.fontSize);
       found.push({ text: text.trim().replace(/\\s+/g, " ").slice(0, 30), color: drawn(e) ? style.fill : style.color, opacity, large: px >= 24 || (px >= 18.66 && style.fontWeight >= 700),
-        rects: [...rects].map((r) => ({ x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height })) });
+        rects: [...rects].map((r) => shown(e, r)).filter((r) => r.w > 0 && r.h > 0) });
     };
     const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
@@ -125,10 +135,13 @@ async function main() {
   await load();
   const across = await js("document.documentElement.scrollWidth");
   if (across > width) failures.push(`page is ${across} px wide in a ${width} px window`);
+  const out = await js("__ui.outside()");                          // also when the page clips what sticks out
+  if (out) failures.push(`${out} sticks out of the window at the side`);
   const full = isSvg ? Math.ceil(box[3]) : await js("Math.ceil(document.documentElement.scrollHeight)");
   await js("__ui.still()");
   const texts = await js("__ui.texts()");
   await js(`__ui.style("*,*::before,*::after,*::placeholder{color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;-webkit-text-fill-color:transparent!important}text,tspan{fill:transparent!important}")`);
+  await js(`document.querySelectorAll("*").forEach((e) => { if (getComputedStyle(e).backgroundClip.includes("text")) e.style.background = "none"; })`); // letters painted with a background
   const back = await shot({ x: 0, y: 0, width, height: full });
   let lowest = { ratio: 99 };
   for (const t of texts) {

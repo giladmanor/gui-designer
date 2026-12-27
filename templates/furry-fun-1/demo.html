@@ -1,0 +1,387 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Furry Fun demo: user profile</title>
+<link rel="stylesheet" href="furry-fun-parts.css">
+<link rel="stylesheet" href="furry-fun.css">
+<script src="furry-fun.js" defer></script>
+<style>
+  /* Layout of this page only. Every component comes from the theme. */
+  .rug-page { padding-bottom: 46px; display: grid; gap: 30px; grid-template-columns: minmax(0, 1fr); }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 26px; }
+  .top .ff-search { flex: 1 1 170px; width: auto; }
+  .hero { display: grid; grid-template-columns: auto minmax(0, 1fr) 300px; gap: 30px; align-items: center; }
+  .who { display: grid; gap: 18px; }
+  .meter { align-self: stretch; }
+  .meter .ff-progress { height: 100%; align-content: center; }
+  .main { padding-top: 40px; }
+  .trail { justify-self: start; }
+  .title { display: flex; align-items: center; gap: 14px; margin-bottom: 22px; }
+  .forms { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--ff-gap); align-items: stretch; }
+  .fill { display: grid; grid-template-rows: auto 1fr; }
+  .fill > .ff-form { grid-template-rows: repeat(6, auto) 1fr; }
+  .fill [data-demo="textarea"] { grid-template-rows: auto 1fr; }
+  .side { grid-template-rows: auto 1fr; }
+  .choices { display: grid; grid-template-columns: 1fr 1fr; gap: var(--ff-gap); }
+  .overlays { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 1.1fr); gap: var(--ff-gap); align-items: start; }
+  .tip-spot { margin: 58px auto 0; display: block; width: max-content; }
+  .last { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: var(--ff-gap); }
+  .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; }
+  .states > div { display: grid; gap: 14px; justify-items: start; }
+  .toys > * { position: absolute; }
+  @media (max-width: 1000px) {
+    .hero { grid-template-columns: auto minmax(0, 1fr); } .meter { grid-column: 1 / -1; }
+    .forms, .choices, .overlays, .last { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 700px) { .hero { grid-template-columns: minmax(0, 1fr); justify-items: center; } .who, .meter { width: 100%; } .top nav { order: 3; flex: 1 1 100%; } .top .ff-search { order: 4; flex-basis: 100%; } .ff-places--line { justify-content: space-between; } .toys { zoom: .8; } }
+</style>
+</head>
+<body class="ff">
+
+<div class="ff-shag ff-shag--rug">
+  <div class="ff-page rug-page">
+    <div class="ff-slab ff-slab--strip top">
+      <header class="ff-brand" data-demo="app-bar">
+        <span class="ff-avatar" role="img" aria-label="Alex Sample">AS</span>
+        <span>Placeholder App</span>
+      </header>
+      <nav aria-label="Main" data-demo="nav">
+        <ul class="ff-places ff-places--line">
+          <li><a class="ff-place" href="#">Home</a></li>
+          <li><a class="ff-place" href="#">Projects</a></li>
+          <li><a class="ff-place" href="#" aria-current="page">Profile</a></li>
+          <li><a class="ff-place" href="#">Help</a></li>
+        </ul>
+      </nav>
+      <div class="ff-box ff-search" role="search" data-demo="search">
+        <span class="ff-icon ff-icon--search"></span>
+        <input type="search" placeholder="Search" aria-label="Search">
+      </div>
+    </div>
+
+    <section class="hero" id="summary" aria-labelledby="name">
+      <span class="ff-disc" role="img" aria-label="Picture placeholder" data-demo="avatar"><span class="ff-display ff-satin" aria-hidden="true">AS</span></span>
+      <div class="ff-slab who">
+        <div data-demo="heading">
+          <h1 class="ff-display ff-satin" id="name">Alex Sample</h1>
+          <p class="ff-soft">Product designer, Example City</p>
+        </div>
+        <div class="ff-row" style="gap:12px" data-demo="badges">
+          <span class="ff-badge ff-green"><span class="ff-icon ff-icon--success"></span>Active</span>
+          <span class="ff-badge ff-lilac"><span class="ff-icon ff-icon--star"></span>Pro plan</span>
+          <span class="ff-badge ff-butter"><span class="ff-icon ff-icon--bell"></span>3 new</span>
+        </div>
+      </div>
+      <div class="ff-slab ff-pink meter">
+        <div class="ff-progress" data-demo="progress">
+          <div class="ff-row" style="flex-wrap:nowrap;gap:14px"><span class="ff-applique ff-applique--heart" aria-hidden="true"></span><span class="ff-legend" id="progress-label">Profile 70% complete</span></div>
+          <div class="ff-progress__track" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" style="--ff-value: 70%"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="ff-page main ff-stack">
+  <nav class="ff-breadcrumb ff-note trail" aria-label="Breadcrumb" data-demo="breadcrumb">
+    <ol>
+      <li><a class="ff-link" href="#">Home</a></li>
+      <li><a class="ff-link" href="#">Account</a></li>
+      <li aria-current="page">Profile</li>
+    </ol>
+  </nav>
+
+  <main class="ff-stack">
+    <div class="ff-slab ff-slab--strip ff-mint ff-places ff-places--line" style="--place: var(--ff-white)" role="tablist" aria-label="Account" data-demo="tabs">
+      <button class="ff-place" type="button" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="true">Profile</button>
+      <button class="ff-place" type="button" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" tabindex="-1">Security</button>
+      <button class="ff-place" type="button" role="tab" id="tab-notifications" aria-controls="panel-notifications" aria-selected="false" tabindex="-1">Notifications</button>
+      <button class="ff-place" type="button" role="tab" id="tab-billing" aria-selected="false" aria-disabled="true" tabindex="-1">Billing</button>
+    </div>
+    <div class="ff-slab" role="tabpanel" id="panel-security" aria-labelledby="tab-security" tabindex="0" hidden>Placeholder for the security settings.</div>
+    <div class="ff-slab" role="tabpanel" id="panel-notifications" aria-labelledby="tab-notifications" tabindex="0" hidden>Placeholder for the notification settings.</div>
+
+    <form class="ff-stack" role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" novalidate onsubmit="return false">
+      <div class="forms">
+      <section class="ff-slab fill" id="personal" aria-labelledby="h-personal">
+        <div class="title"><span class="ff-applique ff-applique--flower" aria-hidden="true"></span><h2 class="ff-title" id="h-personal">Personal details</h2></div>
+        <div class="ff-form">
+          <div class="ff-field ff-field--wide" data-demo="text">
+            <label class="ff-label" for="f-name"><span>Full name <span class="ff-required" aria-hidden="true">*</span></span></label>
+            <input class="ff-input" id="f-name" value="Alex Sample" autocomplete="off" required>
+          </div>
+          <div class="ff-field ff-field--wide" data-demo="email">
+            <label class="ff-label" for="f-email">Email</label>
+            <input class="ff-input" id="f-email" type="email" value="alex@example.com" autocomplete="off" aria-describedby="f-email-help">
+            <p class="ff-help" id="f-email-help">We never share it.</p>
+          </div>
+          <div class="ff-field" data-demo="password">
+            <label class="ff-label" for="f-password">Password</label>
+            <div class="ff-box">
+              <input id="f-password" type="password" value="placeholder" autocomplete="off">
+              <button class="ff-end" type="button" data-ff-reveal aria-label="Show password" aria-pressed="false"><span class="ff-icon ff-icon--eye"></span></button>
+            </div>
+          </div>
+          <div class="ff-field" data-demo="tel">
+            <label class="ff-label" for="f-tel">Phone</label>
+            <input class="ff-input" id="f-tel" type="tel" placeholder="000 000 0000" autocomplete="off">
+          </div>
+          <div class="ff-field ff-field--wide" data-demo="url">
+            <label class="ff-label" for="f-url">Website</label>
+            <input class="ff-input" id="f-url" type="url" value="not a link" autocomplete="off" aria-invalid="true" aria-errormessage="f-url-error" data-ff-validate>
+            <p class="ff-error" id="f-url-error"><span class="ff-icon ff-icon--error"></span>Enter a full address, such as https://example.com</p>
+          </div>
+          <div class="ff-field" data-demo="date">
+            <label class="ff-label" for="f-date">Date of birth</label>
+            <div class="ff-box"><input id="f-date" type="date" value="1990-01-01"><span class="ff-end ff-sky"><span class="ff-icon ff-icon--calendar"></span></span></div>
+          </div>
+          <div class="ff-field" data-demo="readonly">
+            <label class="ff-label" for="f-id">Member ID</label>
+            <input class="ff-input" id="f-id" value="000-000" readonly>
+          </div>
+          <div class="ff-field ff-field--wide" data-demo="disabled-field">
+            <label class="ff-label" for="f-company">Company</label>
+            <input class="ff-input" id="f-company" value="Set by your admin" disabled>
+          </div>
+          <div class="ff-field ff-field--wide" data-demo="textarea">
+            <label class="ff-label" for="f-bio">Bio <span class="ff-count" data-ff-count-of="f-bio"></span></label>
+            <textarea class="ff-input" id="f-bio" rows="4" maxlength="160">Placeholder text about Alex. Replace it with a short introduction.</textarea>
+          </div>
+        </div>
+      </section>
+      <div class="ff-stack side">
+      <section class="ff-slab" id="preferences" aria-labelledby="h-preferences">
+        <div class="title"><span class="ff-applique ff-applique--gear" aria-hidden="true"></span><h2 class="ff-title" id="h-preferences">Preferences</h2></div>
+        <div class="ff-form">
+          <div class="ff-field" data-demo="select">
+            <label class="ff-label" for="f-country">Country</label>
+            <span class="ff-select">
+              <select class="ff-input" id="f-country"><option>Example Land</option><option>Sample Island</option><option>Placeholder Republic</option></select>
+              <span class="ff-end"><span class="ff-icon ff-icon--chevron"></span></span>
+            </span>
+          </div>
+          <div class="ff-field" data-demo="combobox">
+            <label class="ff-label" for="f-zone">Time zone</label>
+            <div class="ff-box">
+              <input id="f-zone" role="combobox" aria-controls="f-zone-list" aria-expanded="false" aria-autocomplete="list" autocomplete="off" value="UTC+00:00">
+              <button class="ff-end" type="button" tabindex="-1" aria-label="Show time zones"><span class="ff-icon ff-icon--chevron"></span></button>
+              <div class="ff-listbox" id="f-zone-list" role="listbox" aria-label="Time zones" hidden>
+                <div role="option" id="zone-1">UTC-08:00</div>
+                <div role="option" id="zone-2">UTC-05:00</div>
+                <div role="option" id="zone-3">UTC+00:00</div>
+                <div role="option" id="zone-4">UTC+01:00</div>
+                <div role="option" id="zone-5">UTC+05:30</div>
+                <div role="option" id="zone-6">UTC+09:00</div>
+              </div>
+            </div>
+          </div>
+          <div class="ff-field ff-field--wide" data-demo="multiselect">
+            <label class="ff-label" for="f-skills">Skills</label>
+            <div class="ff-box ff-tags">
+              <span class="ff-tag">Research<button class="ff-end" type="button" aria-label="Remove Research"><span class="ff-icon ff-icon--close"></span></button></span>
+              <span class="ff-tag">Prototyping<button class="ff-end" type="button" aria-label="Remove Prototyping"><span class="ff-icon ff-icon--close"></span></button></span>
+              <span class="ff-tag">Writing<button class="ff-end" type="button" aria-label="Remove Writing"><span class="ff-icon ff-icon--close"></span></button></span>
+              <input id="f-skills" placeholder="Add a skill" autocomplete="off">
+            </div>
+          </div>
+          <div class="ff-field" data-demo="number">
+            <label class="ff-label" for="f-hours">Weekly hours</label>
+            <div class="ff-box">
+              <button class="ff-end ff-pink" type="button" data-ff-step="-1" aria-label="Fewer hours"><span class="ff-icon ff-icon--minus"></span></button>
+              <input id="f-hours" type="number" value="32" min="0" max="60">
+              <button class="ff-end ff-mint" type="button" data-ff-step="1" aria-label="More hours"><span class="ff-icon ff-icon--plus"></span></button>
+            </div>
+          </div>
+          <div class="ff-field" data-demo="range">
+            <label class="ff-label" for="f-size">Text size <output data-ff-value-of="f-size" data-ff-unit=" px"></output></label>
+            <input class="ff-range" id="f-size" type="range" min="12" max="24" value="16">
+          </div>
+          <div class="ff-field" data-demo="color">
+            <label class="ff-label" for="f-color">Accent colour</label>
+            <div class="ff-box"><input class="ff-swatch" id="f-color" type="color" value="#f08d80"><output for="f-color" data-ff-value-of="f-color"></output></div>
+          </div>
+          <div class="ff-field" data-demo="time">
+            <label class="ff-label" for="f-time">Daily summary at</label>
+            <div class="ff-box"><input id="f-time" type="time" value="09:00"><span class="ff-end ff-butter"><span class="ff-icon ff-icon--clock"></span></span></div>
+          </div>
+          <div class="ff-field ff-field--wide" data-demo="file">
+            <span class="ff-label">Profile picture</span>
+            <label class="ff-drop">
+              <span class="ff-chip ff-sky"><span class="ff-icon ff-icon--upload"></span></span>
+              <span><b>Choose a file</b> or drop it here<br><span class="ff-soft" data-ff-file>No file chosen</span></span>
+              <input class="ff-hidden" type="file" accept="image/*" aria-label="Profile picture">
+            </label>
+          </div>
+        </div>
+      </section>
+        <fieldset class="ff-slab ff-pink" data-demo="radio">
+          <legend class="ff-hidden">Visibility</legend>
+          <p class="ff-legend" aria-hidden="true">Visibility</p>
+          <div class="ff-choices">
+            <label class="ff-choice"><input class="ff-radio" type="radio" name="visibility">Public</label>
+            <label class="ff-choice"><input class="ff-radio" type="radio" name="visibility" checked>Team only</label>
+            <label class="ff-choice"><input class="ff-radio" type="radio" name="visibility">Private</label>
+          </div>
+        </fieldset>
+      </div>
+      </div>
+
+      <div class="choices">
+        <fieldset class="ff-slab ff-sky" data-demo="checkbox">
+          <legend class="ff-hidden">Email me about</legend>
+          <p class="ff-legend" aria-hidden="true">Email me about</p>
+          <div class="ff-choices">
+            <label class="ff-choice"><input class="ff-check" type="checkbox" checked>Comments</label>
+            <label class="ff-choice"><input class="ff-check" type="checkbox">Mentions</label>
+            <label class="ff-choice"><input class="ff-check" type="checkbox" data-ff-mixed>All updates</label>
+            <label class="ff-choice"><input class="ff-check" type="checkbox" disabled>Offers</label>
+          </div>
+        </fieldset>
+        <div class="ff-slab ff-lilac ff-stack" style="gap:22px;align-content:space-between">
+          <div class="ff-choices" style="margin:0" data-demo="switch">
+            <label class="ff-choice"><input class="ff-switch" type="checkbox" role="switch" checked>Two-step sign-in</label>
+            <label class="ff-choice"><input class="ff-switch" type="checkbox" role="switch">Beta features</label>
+          </div>
+          <div role="radiogroup" aria-labelledby="h-theme" data-demo="segmented">
+            <p class="ff-legend" id="h-theme" style="margin-bottom:10px">Theme</p>
+            <div class="ff-segmented">
+              <label class="ff-btn"><input class="ff-hidden" type="radio" name="theme">Light</label>
+              <label class="ff-btn"><input class="ff-hidden" type="radio" name="theme">Dark</label>
+              <label class="ff-btn"><input class="ff-hidden" type="radio" name="theme" checked>Auto</label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <section class="ff-slab" id="buttons" aria-labelledby="h-buttons">
+      <div class="title"><span class="ff-applique ff-applique--star" aria-hidden="true"></span><h2 class="ff-title" id="h-buttons">Buttons</h2></div>
+      <div class="ff-row">
+        <button class="ff-btn ff-btn--primary" type="button" data-demo="button-primary">Save changes</button>
+        <button class="ff-btn ff-pink" type="button" data-demo="button-secondary">Cancel</button>
+        <button class="ff-btn ff-btn--text" type="button" data-demo="button-text">Reset to defaults</button>
+        <button class="ff-btn ff-btn--danger" type="button" data-ff-open="modal" data-demo="button-danger"><span class="ff-icon ff-icon--trash"></span>Delete account</button>
+        <button class="ff-btn ff-btn--icon ff-butter" type="button" aria-label="Edit profile" data-demo="button-icon"><span class="ff-icon ff-icon--edit"></span></button>
+        <button class="ff-btn ff-btn--primary" type="button" disabled data-demo="button-disabled">Publish</button>
+        <button class="ff-btn ff-btn--primary" type="button" aria-busy="true" data-demo="button-loading"><span class="ff-spinner"></span>Saving</button>
+      </div>
+    </section>
+
+    <section class="ff-slab" id="sessions" aria-labelledby="h-sessions">
+      <div class="title"><span class="ff-applique ff-applique--cloud" aria-hidden="true"></span><h2 class="ff-title" id="h-sessions">Recent sessions</h2></div>
+      <div class="ff-table-wrap" tabindex="0" role="region" aria-labelledby="h-sessions">
+        <table class="ff-table" data-demo="table">
+          <thead><tr>
+            <th scope="col"><label class="ff-choice"><input class="ff-check" type="checkbox" data-ff-all aria-label="Select all sessions"><span>Select</span></label></th>
+            <th scope="col"><button class="ff-sort" type="button">Device<span class="ff-icon ff-icon--sort"></span></button></th>
+            <th scope="col"><button class="ff-sort" type="button">Place<span class="ff-icon ff-icon--sort"></span></button></th>
+            <th scope="col" aria-sort="descending"><button class="ff-sort" type="button">Last active<span class="ff-icon ff-icon--sort"></span></button></th>
+            <th scope="col"><button class="ff-sort" type="button">Status<span class="ff-icon ff-icon--sort"></span></button></th>
+            <th scope="col">Actions</th>
+          </tr></thead>
+          <tbody>
+          <tr><td><label class="ff-choice"><input class="ff-check" type="checkbox" aria-label="Select Example laptop"></label></td><th scope="row">Example laptop</th><td>Example City</td><td>2025-01-05 09:30</td><td><span class="ff-badge ff-green"><span class="ff-icon ff-icon--success"></span>Active</span></td><td><button class="ff-btn ff-btn--small" type="button" aria-label="Sign out Example laptop">Sign out</button></td></tr>
+          <tr><td><label class="ff-choice"><input class="ff-check" type="checkbox" aria-label="Select Example phone" checked></label></td><th scope="row">Example phone</th><td>Example City</td><td>2025-01-04 18:12</td><td><span class="ff-badge ff-green"><span class="ff-icon ff-icon--success"></span>Active</span></td><td><button class="ff-btn ff-btn--small" type="button" aria-label="Sign out Example phone">Sign out</button></td></tr>
+          <tr><td><label class="ff-choice"><input class="ff-check" type="checkbox" aria-label="Select Example tablet"></label></td><th scope="row">Example tablet</th><td>Sample Town</td><td>2025-01-03 21:45</td><td><span class="ff-badge ff-lilac"><span class="ff-icon ff-icon--moon"></span>Idle</span></td><td><button class="ff-btn ff-btn--small" type="button" aria-label="Sign out Example tablet">Sign out</button></td></tr>
+          <tr><td><label class="ff-choice"><input class="ff-check" type="checkbox" aria-label="Select Office desktop"></label></td><th scope="row">Office desktop</th><td>Sample Town</td><td>2025-01-02 08:05</td><td><span class="ff-badge ff-lilac"><span class="ff-icon ff-icon--moon"></span>Idle</span></td><td><button class="ff-btn ff-btn--small" type="button" aria-label="Sign out Office desktop">Sign out</button></td></tr>
+          <tr><td><label class="ff-choice"><input class="ff-check" type="checkbox" aria-label="Select Unknown browser"></label></td><th scope="row">Unknown browser</th><td>Placeholder Bay</td><td>2025-01-01 02:20</td><td><span class="ff-badge ff-cream"><span class="ff-icon ff-icon--clock"></span>Expired</span></td><td><button class="ff-btn ff-btn--small" type="button" aria-label="Sign out Unknown browser">Sign out</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <nav class="ff-places ff-places--line" style="margin-top:22px" aria-label="Pages" data-ff-pages data-demo="pagination">
+        <button class="ff-place" type="button" data-ff-move="-1" disabled>Previous</button>
+        <button class="ff-place" type="button" aria-current="page">1</button>
+        <button class="ff-place" type="button">2</button>
+        <button class="ff-place" type="button">3</button>
+        <button class="ff-place" type="button" data-ff-move="1">Next</button>
+      </nav>
+    </section>
+
+    <section aria-label="Messages" class="ff-grid" style="gap:24px var(--ff-gap)" data-demo="alerts">
+      <div class="ff-alert" role="status"><span class="ff-chip"><span class="ff-icon ff-icon--info"></span></span><p><b>Information</b>Placeholder text for a neutral note.</p></div>
+      <div class="ff-alert ff-alert--success" role="status"><span class="ff-chip"><span class="ff-icon ff-icon--success"></span></span><p><b>Success</b>Placeholder text for a finished action.</p></div>
+      <div class="ff-alert ff-alert--warning" role="status"><span class="ff-chip"><span class="ff-icon ff-icon--warning"></span></span><p><b>Warning</b>Placeholder text for something to check.</p></div>
+      <div class="ff-alert ff-alert--error" role="alert"><span class="ff-chip"><span class="ff-icon ff-icon--error"></span></span><p><b>Error</b>Placeholder text for something that failed.</p></div>
+    </section>
+
+    <div class="overlays" id="overlays">
+      <div>
+        <button class="ff-btn ff-sky" type="button" style="margin-bottom:18px" aria-haspopup="menu" aria-expanded="true" aria-controls="menu" data-ff-keep-open>Project actions<span class="ff-icon ff-icon--chevron"></span></button>
+        <div class="ff-menu" id="menu" role="menu" aria-label="Project actions" data-demo="menu">
+          <button type="button" role="menuitem"><span class="ff-chip ff-chip--small ff-butter"><span class="ff-icon ff-icon--edit"></span></span>Edit</button>
+          <button type="button" role="menuitem"><span class="ff-chip ff-chip--small ff-mint"><span class="ff-icon ff-icon--copy"></span></span>Duplicate</button>
+          <hr class="ff-divider">
+          <button class="ff-menu__danger" type="button" role="menuitem"><span class="ff-chip ff-chip--small ff-pink"><span class="ff-icon ff-icon--trash"></span></span>Delete</button>
+        </div>
+        <span class="ff-tip is-open tip-spot" data-demo="tooltip">
+          <button class="ff-btn ff-btn--icon ff-mint" type="button" aria-label="Copy" aria-describedby="tip"><span class="ff-icon ff-icon--copy"></span></button>
+          <span class="ff-tooltip" role="tooltip" id="tip">Copied to clipboard</span>
+        </span>
+      </div>
+      <div class="ff-dialog ff-shag" role="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-text" data-demo="dialog">
+        <div class="ff-dialog__main ff-felt ff-cream">
+          <span class="ff-chip ff-coral"><span class="ff-icon ff-icon--trash"></span></span>
+          <h2 class="ff-title" id="dialog-title">Delete account?</h2>
+          <p id="dialog-text">This removes the placeholder account.</p>
+          <div class="ff-row"><button class="ff-btn ff-white" type="button">Cancel</button><button class="ff-btn ff-btn--danger" type="button">Delete</button></div>
+        </div>
+      </div>
+      <section class="ff-slab ff-apricot" aria-label="Sections">
+        <div class="ff-accordion" data-demo="accordion">
+          <details class="ff-accordion__item" open><summary class="ff-btn ff-accordion__head">First section<span class="ff-icon ff-icon--chevron"></span></summary><div class="ff-felt ff-accordion__body">Placeholder text of the first section. It is open when the page loads.</div></details>
+          <details class="ff-accordion__item"><summary class="ff-btn ff-accordion__head">Second section<span class="ff-icon ff-icon--chevron"></span></summary><div class="ff-felt ff-accordion__body">Placeholder text of the second section.</div></details>
+        </div>
+      </section>
+    </div>
+
+    <section class="ff-panel ff-sewn ff-empty" aria-label="Projects" data-demo="empty-state">
+      <svg class="ff-quilt" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+        <path class="ff-quilt__patch ff-cream" d="M58 0H100V62C88 58 86 30 74 26 62 22 60 12 58 0Z"/>
+        <path class="ff-quilt__patch ff-butter" d="M74 26C86 30 88 58 100 62V100H56C60 84 66 78 72 66 76 56 70 40 74 26Z"/>
+        <path class="ff-quilt__patch ff-pink" d="M0 58C14 56 18 74 30 76 42 78 46 86 46 100H0Z"/>
+        <path class="ff-quilt__fold" d="M58 0C60 12 62 22 74 26 86 30 88 58 100 62M74 26C70 40 76 56 72 66 66 78 60 84 56 100M0 58C14 56 18 74 30 76 42 78 46 86 46 100"/>
+        <path class="ff-quilt__seam" d="M59.5 0C61.5 11 63 20 75 24 87 28 89.5 56 100 59.5M75.5 28C72 40 77.5 57 73.5 67 67.5 79 61.5 86 57.5 100M0 61C13 59 17 77 29 79 40 81 44.5 88 44.5 100"/>
+      </svg>
+      <div class="toys" aria-hidden="true">
+        <span class="ff-applique ff-applique--star" style="--d:56px;left:7%;top:17%"></span>
+        <span class="ff-applique ff-applique--bead" style="--d:30px;left:15%;top:46%"></span>
+        <span class="ff-applique ff-applique--squiggle" style="--d:72px;right:8%;top:12%"></span>
+        <span class="ff-applique ff-applique--bead ff-mint" style="--d:32px;right:5%;bottom:44%"></span>
+        <span class="ff-applique ff-applique--bead ff-coral" style="--d:44px;right:8%;bottom:14%"></span>
+      </div>
+      <span class="ff-applique ff-applique--gear" style="--d:170px" aria-hidden="true"></span>
+      <h2 class="ff-title ff-note ff-white">No projects yet</h2>
+      <button class="ff-btn ff-btn--primary" type="button"><span class="ff-icon ff-icon--plus"></span>Create project</button>
+    </section>
+
+    <section class="ff-slab" id="state-samples" aria-labelledby="h-states">
+      <h2 class="ff-title title" id="h-states">States</h2>
+      <div class="states" data-demo="states">
+        <div><span class="ff-label">Normal</span><input class="ff-input" value="Text" aria-label="Normal field"><button class="ff-btn ff-btn--primary" type="button">Button</button></div>
+        <div><span class="ff-label">Hover</span><input class="ff-input is-hover" value="Text" aria-label="Hover field"><button class="ff-btn ff-btn--primary is-hover" type="button">Button</button></div>
+        <div><span class="ff-label">Focus</span><input class="ff-input is-focus" value="Text" aria-label="Focus field"><button class="ff-btn ff-btn--primary is-focus" type="button">Button</button></div>
+        <div><span class="ff-label">Active</span><input class="ff-input is-active" value="Text" aria-label="Active field"><button class="ff-btn ff-btn--primary is-active" type="button">Button</button></div>
+        <div><span class="ff-label">Disabled</span><input class="ff-input" value="Text" aria-label="Disabled field" disabled><button class="ff-btn ff-btn--primary" type="button" disabled>Button</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ff-slab ff-slab--strip ff-pink ff-footer" data-demo="footer">
+    <span>Placeholder footer</span>
+    <a class="ff-link" href="#">Terms</a>
+    <a class="ff-link" href="#">Privacy</a>
+  </footer>
+</div>
+
+<dialog class="ff-dialog ff-shag" id="modal" aria-labelledby="modal-title" aria-describedby="modal-text">
+  <form method="dialog" class="ff-dialog__main ff-felt ff-cream">
+    <span class="ff-chip ff-coral"><span class="ff-icon ff-icon--trash"></span></span>
+    <h2 class="ff-title" id="modal-title">Delete account?</h2>
+    <p id="modal-text">This removes the placeholder account.</p>
+    <div class="ff-row"><button class="ff-btn ff-white">Cancel</button><button class="ff-btn ff-btn--danger">Delete</button></div>
+  </form>
+</dialog>
+</body>
+</html>
