@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appliance Offwhite demo: user profile</title>
+<link rel="stylesheet" href="appliance-offwhite.css">
+<script src="appliance-offwhite.js" defer></script>
+<style>
+  /* Layout of this page only. Every component comes from appliance-offwhite.css. */
+  .summary { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 34px 64px; padding-right: 34px; }
+  .who { display: grid; gap: 24px; }
+  .person { display: flex; align-items: center; gap: 30px; padding: 28px 32px; }
+  .who .ao-row { padding: 0 8px 2px; }
+  .panels, .stack { display: grid; gap: var(--ao-gap); min-width: 0; }
+  @media (min-width: 981px) { #f-bio { min-height: 252px; } }
+  .pages { margin-top: 26px; }
+  .alerts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 26px var(--ao-gap); }
+  .tip-spot { margin: 50px 0 0 24px; }
+  .states { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 26px; }
+  .states > div { display: grid; gap: 14px; justify-items: start; }
+  @media (max-width: 980px) { .states { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); } .summary { gap: 34px; padding-right: 0; } }
+  @media (max-width: 760px) { .summary, .alerts { grid-template-columns: minmax(0, 1fr); } .summary { justify-items: center; } .who { width: 100%; } }
+  @media (max-width: 560px) {
+    .who { padding: 16px; }
+    .person { padding: 20px; gap: 18px; }
+    .person .ao-avatar { width: 88px; height: 88px; border-radius: 31px; font-size: 2.125rem; }
+    .who .ao-row { gap: 12px; }
+    .tip-spot { margin-left: 56px; }
+  }
+</style>
+</head>
+<body class="ao">
+<div class="ao-shell">
+
+  <header class="ao-card ao-header">
+    <div class="ao-brand" data-demo="app-bar">
+      <span class="ao-avatar" role="img" aria-label="Alex Sample">AS</span>
+      <span>Placeholder App</span>
+    </div>
+    <nav class="ao-nav" aria-label="Main" data-demo="nav">
+      <ul>
+        <li><a href="#"><span class="ao-icon ao-icon--home"></span>Home</a></li>
+        <li><a href="#"><span class="ao-icon ao-icon--folder"></span>Projects</a></li>
+        <li><a href="#" aria-current="page"><span class="ao-icon ao-icon--user"></span>Profile</a></li>
+        <li><a href="#"><span class="ao-icon ao-icon--help"></span>Help</a></li>
+      </ul>
+    </nav>
+    <div class="ao-box ao-search" role="search" data-demo="search">
+      <span class="ao-icon ao-icon--search"></span>
+      <input type="search" placeholder="Search" aria-label="Search">
+    </div>
+  </header>
+
+  <main class="panels">
+    <nav class="ao-breadcrumb" aria-label="Breadcrumb" data-demo="breadcrumb">
+      <ol>
+        <li><a class="ao-link" href="#">Home</a></li>
+        <li><a class="ao-link" href="#">Account</a></li>
+        <li aria-current="page">Profile</li>
+      </ol>
+    </nav>
+
+    <section class="summary" aria-labelledby="name">
+      <div class="ao-tray who">
+        <div class="ao-plate person">
+          <span class="ao-avatar ao-avatar--large" role="img" aria-label="Picture placeholder" data-demo="avatar">AS</span>
+          <div data-demo="heading">
+            <h1 class="ao-display" id="name">Alex Sample</h1>
+            <p class="ao-soft">Product designer, Example City</p>
+          </div>
+        </div>
+        <div class="ao-row" data-demo="badges">
+          <span class="ao-badge"><span class="ao-lamp ao-lamp--on"></span>Active</span>
+          <span class="ao-badge ao-badge--yellow">Pro plan</span>
+          <span class="ao-badge ao-badge--blue">3 new</span>
+        </div>
+      </div>
+      <figure class="ao-readout" data-demo="progress">
+        <div class="ao-dial" style="--ao-value:70" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70">
+          <div class="ao-dial__disc"></div><div class="ao-dial__well"></div>
+          <svg viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="ao-dial__rest" cx="110" cy="110" r="107"/><circle class="ao-dial__done" cx="110" cy="110" r="107" pathLength="100"/>
+            <circle class="ao-dial__tick" cx="110" cy="110" r="78" pathLength="60"/><circle class="ao-dial__tick ao-dial__tick--long" cx="110" cy="110" r="76" pathLength="12"/>
+            <circle class="ao-dial__bead" cx="110" cy="3" r="6"/>
+          </svg>
+          <span class="ao-dial__value">70<small>%</small></span>
+        </div>
+        <figcaption id="progress-label">Profile 70% complete</figcaption>
+      </figure>
+    </section>
+
+    <div class="ao-tabs" role="tablist" aria-label="Account" data-demo="tabs">
+      <button class="ao-tab" role="tab" type="button" id="tab-profile" aria-controls="panel-profile" aria-selected="true">Profile</button>
+      <button class="ao-tab" role="tab" type="button" id="tab-security" aria-controls="panel-security" aria-selected="false" tabindex="-1">Security</button>
+      <button class="ao-tab" role="tab" type="button" id="tab-notifications" aria-controls="panel-notifications" aria-selected="false" tabindex="-1">Notifications</button>
+      <button class="ao-tab" role="tab" type="button" id="tab-billing" aria-selected="false" aria-disabled="true" tabindex="-1">Billing</button>
+    </div>
+    <div class="ao-card" role="tabpanel" id="panel-security" aria-labelledby="tab-security" tabindex="0" hidden>Placeholder for the security settings.</div>
+    <div class="ao-card" role="tabpanel" id="panel-notifications" aria-labelledby="tab-notifications" tabindex="0" hidden>Placeholder for the notification settings.</div>
+
+    <form class="ao-columns" role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" novalidate onsubmit="return false">
+      <section class="ao-card" aria-labelledby="h-personal">
+        <h2 class="ao-title" id="h-personal">Personal details</h2>
+        <div class="ao-form">
+          <div class="ao-field ao-field--wide" data-demo="text">
+            <label class="ao-label" for="f-name"><span>Full name <span class="ao-required" aria-hidden="true">*</span></span></label>
+            <input class="ao-input" id="f-name" value="Alex Sample" autocomplete="off" required>
+          </div>
+          <div class="ao-field ao-field--wide" data-demo="email">
+            <label class="ao-label" for="f-email">Email</label>
+            <input class="ao-input" id="f-email" type="email" value="alex@example.com" autocomplete="off" aria-describedby="f-email-help">
+            <p class="ao-help" id="f-email-help">We never share it.</p>
+          </div>
+          <div class="ao-field" data-demo="password">
+            <label class="ao-label" for="f-password">Password</label>
+            <div class="ao-box">
+              <input id="f-password" type="password" value="placeholder" autocomplete="off">
+              <button class="ao-inset" type="button" data-ao-reveal aria-label="Show password" aria-pressed="false"><span class="ao-icon ao-icon--eye"></span></button>
+            </div>
+          </div>
+          <div class="ao-field" data-demo="tel">
+            <label class="ao-label" for="f-tel">Phone</label>
+            <input class="ao-input" id="f-tel" type="tel" placeholder="000 000 0000" autocomplete="off">
+          </div>
+          <div class="ao-field ao-field--wide" data-demo="url">
+            <label class="ao-label" for="f-url">Website</label>
+            <input class="ao-input" id="f-url" type="url" value="not a link" autocomplete="off" aria-invalid="true" aria-errormessage="f-url-error" data-ao-validate>
+            <p class="ao-error" id="f-url-error"><span class="ao-icon ao-icon--alert"></span>Enter a full address, such as https://example.com</p>
+          </div>
+          <div class="ao-field" data-demo="date">
+            <label class="ao-label" for="f-date">Date of birth</label>
+            <input class="ao-input" id="f-date" type="date" value="1990-01-01">
+          </div>
+          <div class="ao-field" data-demo="readonly">
+            <label class="ao-label" for="f-id">Member ID</label>
+            <input class="ao-input" id="f-id" value="000-000" readonly>
+          </div>
+          <div class="ao-field ao-field--wide" data-demo="disabled-field">
+            <label class="ao-label" for="f-company">Company</label>
+            <input class="ao-input" id="f-company" value="Set by your admin" disabled>
+          </div>
+          <div class="ao-field ao-field--wide" data-demo="textarea">
+            <label class="ao-label" for="f-bio">Bio <span class="ao-note" data-ao-count-of="f-bio"></span></label>
+            <textarea class="ao-input" id="f-bio" rows="4" maxlength="160">Placeholder text about Alex. Replace it with a short introduction.</textarea>
+          </div>
+        </div>
+      </section>
+
+      <section class="ao-card" aria-labelledby="h-preferences">
+        <h2 class="ao-title" id="h-preferences">Preferences</h2>
+        <div class="ao-form">
+          <div class="ao-field" data-demo="select">
+            <label class="ao-label" for="f-country">Country</label>
+            <span class="ao-select">
+              <select class="ao-input" id="f-country"><option>Example Land</option><option>Sample Island</option><option>Placeholder Republic</option></select>
+              <span class="ao-icon ao-icon--chevron"></span>
+            </span>
+          </div>
+          <div class="ao-field" data-demo="combobox">
+            <label class="ao-label" for="f-zone">Time zone</label>
+            <div class="ao-box">
+              <input id="f-zone" role="combobox" aria-controls="f-zone-list" aria-expanded="false" aria-autocomplete="list" autocomplete="off" value="UTC+00:00">
+              <button class="ao-inset" type="button" tabindex="-1" aria-label="Show time zones"><span class="ao-icon ao-icon--chevron"></span></button>
+              <div class="ao-listbox" id="f-zone-list" role="listbox" aria-label="Time zones" hidden>
+                <div role="option" id="zone-1">UTC-08:00</div>
+                <div role="option" id="zone-2">UTC-05:00</div>
+                <div role="option" id="zone-3">UTC+00:00</div>
+                <div role="option" id="zone-4">UTC+01:00</div>
+                <div role="option" id="zone-5">UTC+05:30</div>
+                <div role="option" id="zone-6">UTC+09:00</div>
+              </div>
+            </div>
+          </div>
+          <div class="ao-field ao-field--wide" data-demo="multiselect">
+            <label class="ao-label" for="f-skills">Skills</label>
+            <div class="ao-box ao-tags">
+              <span class="ao-tag">Research<button class="ao-inset" type="button" aria-label="Remove Research"><span class="ao-icon ao-icon--close"></span></button></span>
+              <span class="ao-tag">Prototyping<button class="ao-inset" type="button" aria-label="Remove Prototyping"><span class="ao-icon ao-icon--close"></span></button></span>
+              <span class="ao-tag">Writing<button class="ao-inset" type="button" aria-label="Remove Writing"><span class="ao-icon ao-icon--close"></span></button></span>
+              <input id="f-skills" placeholder="Add a skill" autocomplete="off">
+            </div>
+          </div>
+          <div class="ao-field" data-demo="number">
+            <label class="ao-label" for="f-hours">Weekly hours</label>
+            <div class="ao-box">
+              <button class="ao-inset" type="button" data-ao-step="-1" aria-label="Fewer hours"><span class="ao-icon ao-icon--minus"></span></button>
+              <input id="f-hours" type="number" value="32" min="0" max="60">
+              <button class="ao-inset" type="button" data-ao-step="1" aria-label="More hours"><span class="ao-icon ao-icon--plus"></span></button>
+            </div>
+          </div>
+          <div class="ao-field" data-demo="range">
+            <label class="ao-label" for="f-size">Text size <output data-ao-value-of="f-size" data-ao-unit=" px"></output></label>
+            <input class="ao-range" id="f-size" type="range" min="12" max="24" value="16">
+          </div>
+          <div class="ao-field" data-demo="color">
+            <label class="ao-label" for="f-color">Accent colour <output data-ao-value-of="f-color"></output></label>
+            <input class="ao-input ao-color" id="f-color" type="color" value="#0c1a8a">
+          </div>
+          <div class="ao-field" data-demo="time">
+            <label class="ao-label" for="f-time">Daily summary at</label>
+            <input class="ao-input" id="f-time" type="time" value="09:00">
+          </div>
+          <div class="ao-field ao-field--wide" data-demo="file">
+            <span class="ao-legend">Profile picture</span>
+            <label class="ao-drop">
+              <span class="ao-cap"><span class="ao-icon ao-icon--upload ao-icon--raised"></span></span>
+              <span><b>Choose a file</b> or drop it here<br><span class="ao-soft" data-ao-file>No file chosen</span></span>
+              <input class="ao-hidden" type="file" accept="image/*" aria-label="Profile picture">
+            </label>
+          </div>
+          <fieldset class="ao-choices" data-demo="radio">
+            <legend class="ao-legend">Visibility</legend>
+            <label class="ao-choice"><input class="ao-radio" type="radio" name="visibility">Public</label>
+            <label class="ao-choice"><input class="ao-radio" type="radio" name="visibility" checked>Team only</label>
+            <label class="ao-choice"><input class="ao-radio" type="radio" name="visibility">Private</label>
+          </fieldset>
+          <fieldset class="ao-choices" data-demo="checkbox">
+            <legend class="ao-legend">Email me about</legend>
+            <label class="ao-choice"><input class="ao-check" type="checkbox" checked>Comments</label>
+            <label class="ao-choice"><input class="ao-check" type="checkbox">Mentions</label>
+            <label class="ao-choice"><input class="ao-check" type="checkbox" data-ao-mixed>All updates</label>
+            <label class="ao-choice"><input class="ao-check" type="checkbox" disabled>Offers</label>
+          </fieldset>
+          <div class="ao-field--wide ao-toggles" data-demo="switch">
+            <label class="ao-toggle"><input type="checkbox" role="switch" checked>Two-step sign-in<span class="ao-knob"></span></label>
+            <label class="ao-toggle"><input type="checkbox" role="switch">Beta features<span class="ao-knob"></span></label>
+          </div>
+          <fieldset class="ao-field ao-field--wide" data-demo="segmented">
+            <legend class="ao-legend">Theme</legend>
+            <div class="ao-segmented">
+              <label><input type="radio" name="theme">Light</label>
+              <label><input type="radio" name="theme">Dark</label>
+              <label><input type="radio" name="theme" checked>Auto</label>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+    </form>
+
+    <section class="ao-card" aria-labelledby="h-buttons">
+      <h2 class="ao-title" id="h-buttons">Buttons</h2>
+      <div class="ao-row">
+        <button class="ao-btn ao-btn--primary" type="button" data-demo="button-primary">Save changes</button>
+        <button class="ao-btn" type="button" data-demo="button-secondary">Cancel</button>
+        <button class="ao-btn ao-btn--text" type="button" data-demo="button-text">Reset to defaults</button>
+        <button class="ao-btn ao-btn--danger" type="button" data-ao-open="modal" data-demo="button-danger">Delete account</button>
+        <button class="ao-btn ao-btn--icon" type="button" aria-label="Edit profile" data-demo="button-icon"><span class="ao-icon ao-icon--edit"></span></button>
+        <button class="ao-btn ao-btn--primary" type="button" disabled data-demo="button-disabled">Publish</button>
+        <button class="ao-btn ao-btn--primary" type="button" aria-busy="true" data-demo="button-loading"><span class="ao-spinner"></span>Saving</button>
+      </div>
+    </section>
+
+    <section class="ao-card" aria-labelledby="h-sessions">
+      <h2 class="ao-title" id="h-sessions">Recent sessions</h2>
+      <div class="ao-table-wrap" tabindex="0" role="region" aria-labelledby="h-sessions">
+        <table class="ao-table" data-demo="table">
+          <thead><tr>
+            <th scope="col"><label class="ao-choice"><input class="ao-check" type="checkbox" data-ao-all aria-label="Select all sessions"><span>Select</span></label></th>
+            <th scope="col"><button class="ao-sort" type="button">Device<span class="ao-icon ao-icon--sort"></span></button></th>
+            <th scope="col"><button class="ao-sort" type="button">Place<span class="ao-icon ao-icon--sort"></span></button></th>
+            <th scope="col" aria-sort="descending"><button class="ao-sort" type="button">Last active<span class="ao-icon ao-icon--sort"></span></button></th>
+            <th scope="col"><button class="ao-sort" type="button">Status<span class="ao-icon ao-icon--sort"></span></button></th>
+            <th scope="col">Actions</th>
+          </tr></thead>
+          <tbody>
+            <tr><td><label class="ao-choice"><input class="ao-check" type="checkbox" aria-label="Select Example laptop"></label></td><th scope="row">Example laptop</th><td>Example City</td><td><time>2025-01-05 09:30</time></td><td><span class="ao-status"><span class="ao-lamp ao-lamp--on"></span>Active</span></td><td><button class="ao-btn ao-btn--small" type="button" aria-label="Sign out Example laptop">Sign out</button></td></tr>
+            <tr><td><label class="ao-choice"><input class="ao-check" type="checkbox" aria-label="Select Example phone" checked></label></td><th scope="row">Example phone</th><td>Example City</td><td><time>2025-01-04 18:12</time></td><td><span class="ao-status"><span class="ao-lamp ao-lamp--on"></span>Active</span></td><td><button class="ao-btn ao-btn--small" type="button" aria-label="Sign out Example phone">Sign out</button></td></tr>
+            <tr><td><label class="ao-choice"><input class="ao-check" type="checkbox" aria-label="Select Example tablet"></label></td><th scope="row">Example tablet</th><td>Sample Town</td><td><time>2025-01-03 21:45</time></td><td><span class="ao-status"><span class="ao-lamp"></span>Idle</span></td><td><button class="ao-btn ao-btn--small" type="button" aria-label="Sign out Example tablet">Sign out</button></td></tr>
+            <tr><td><label class="ao-choice"><input class="ao-check" type="checkbox" aria-label="Select Office desktop"></label></td><th scope="row">Office desktop</th><td>Sample Town</td><td><time>2025-01-02 08:05</time></td><td><span class="ao-status"><span class="ao-lamp"></span>Idle</span></td><td><button class="ao-btn ao-btn--small" type="button" aria-label="Sign out Office desktop">Sign out</button></td></tr>
+            <tr><td><label class="ao-choice"><input class="ao-check" type="checkbox" aria-label="Select Unknown browser"></label></td><th scope="row">Unknown browser</th><td>Placeholder Bay</td><td><time>2025-01-01 02:20</time></td><td><span class="ao-status"><span class="ao-lamp ao-lamp--red"></span>Expired</span></td><td><button class="ao-btn ao-btn--small" type="button" aria-label="Sign out Unknown browser">Sign out</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <nav class="ao-pagination pages" aria-label="Pages" data-demo="pagination">
+        <button class="ao-page" type="button" data-ao-move="-1" disabled>Previous</button>
+        <button class="ao-page" type="button" aria-current="page">1</button>
+        <button class="ao-page" type="button">2</button>
+        <button class="ao-page" type="button">3</button>
+        <button class="ao-page" type="button" data-ao-move="1">Next</button>
+      </nav>
+    </section>
+
+    <section aria-label="Messages" class="alerts" data-demo="alerts">
+      <div class="ao-alert ao-alert--info" role="status"><span class="ao-dimple"><span class="ao-icon ao-icon--info"></span></span><p><b>Information</b>Placeholder text for a neutral note.</p></div>
+      <div class="ao-alert ao-alert--success" role="status"><span class="ao-dimple"><span class="ao-icon ao-icon--check"></span></span><p><b>Success</b>Placeholder text for a finished action.</p></div>
+      <div class="ao-alert ao-alert--warning" role="status"><span class="ao-dimple"><span class="ao-icon ao-icon--alert"></span></span><p><b>Warning</b>Placeholder text for something to check.</p></div>
+      <div class="ao-alert ao-alert--error" role="alert"><span class="ao-dimple"><span class="ao-icon ao-icon--close"></span></span><p><b>Error</b>Placeholder text for something that failed.</p></div>
+    </section>
+
+    <div class="ao-columns">
+      <section class="stack" aria-label="Overlays">
+        <div class="ao-row" style="align-items:flex-start;gap:20px 48px">
+          <div>
+            <button class="ao-btn" type="button" aria-haspopup="menu" aria-expanded="true" aria-controls="menu" data-ao-keep-open style="margin-bottom:22px">Project actions<span class="ao-icon ao-icon--chevron"></span></button>
+            <div class="ao-menu" id="menu" role="menu" aria-label="Project actions" data-demo="menu">
+              <button type="button" role="menuitem"><span class="ao-icon ao-icon--edit"></span>Edit</button>
+              <button type="button" role="menuitem"><span class="ao-icon ao-icon--copy"></span>Duplicate</button>
+              <hr class="ao-groove">
+              <button class="ao-menu__danger" type="button" role="menuitem"><span class="ao-icon ao-icon--trash"></span>Delete</button>
+            </div>
+          </div>
+          <span class="ao-tip is-open tip-spot" data-demo="tooltip">
+            <button class="ao-btn ao-btn--icon" type="button" aria-label="Copy" aria-describedby="tip"><span class="ao-icon ao-icon--copy"></span></button>
+            <span class="ao-tooltip" role="tooltip" id="tip">Copied to clipboard</span>
+          </span>
+        </div>
+        <div class="ao-dialog ao-dialog--inline" role="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-text" data-demo="dialog">
+          <h2 class="ao-title" id="dialog-title">Delete account?</h2>
+          <p id="dialog-text">This removes the placeholder account.</p>
+          <div class="ao-row"><button class="ao-btn" type="button">Cancel</button><button class="ao-btn ao-btn--danger" type="button">Delete</button></div>
+        </div>
+      </section>
+
+      <section class="stack" aria-label="Sections and empty state">
+        <div class="ao-accordion" data-demo="accordion">
+          <details open><summary>First section<span class="ao-dimple"><span class="ao-icon ao-icon--chevron"></span></span></summary><div>Placeholder text of the first section. It is open when the page loads.</div></details>
+          <details><summary>Second section<span class="ao-dimple"><span class="ao-icon ao-icon--chevron"></span></span></summary><div>Placeholder text of the second section.</div></details>
+        </div>
+        <div class="ao-card ao-empty" data-demo="empty-state">
+          <span class="ao-cap ao-cap--large"><span class="ao-icon ao-icon--folder ao-icon--raised ao-icon--large"></span></span>
+          <h2 class="ao-title">No projects yet</h2>
+          <button class="ao-btn ao-btn--primary" type="button"><span class="ao-icon ao-icon--plus"></span>Create project</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="ao-card" aria-labelledby="h-states">
+      <h2 class="ao-title" id="h-states">States</h2>
+      <div class="states" data-demo="states">
+        <div><span class="ao-label">Normal</span><input class="ao-input" value="Text" aria-label="Normal field"><button class="ao-btn ao-btn--primary" type="button">Button</button></div>
+        <div><span class="ao-label">Hover</span><input class="ao-input is-hover" value="Text" aria-label="Hover field"><button class="ao-btn ao-btn--primary is-hover" type="button">Button</button></div>
+        <div><span class="ao-label">Focus</span><input class="ao-input is-focus" value="Text" aria-label="Focus field"><button class="ao-btn ao-btn--primary is-focus" type="button">Button</button></div>
+        <div><span class="ao-label">Active</span><input class="ao-input is-active" value="Text" aria-label="Active field"><button class="ao-btn ao-btn--primary is-active" type="button">Button</button></div>
+        <div><span class="ao-label">Disabled</span><input class="ao-input" value="Text" aria-label="Disabled field" disabled><button class="ao-btn ao-btn--primary" type="button" disabled>Button</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="ao-card ao-footer" data-demo="footer">
+    <span>Placeholder footer</span>
+    <a class="ao-link" href="#">Terms</a>
+    <a class="ao-link" href="#">Privacy</a>
+  </footer>
+</div>
+
+<dialog class="ao-dialog" id="modal" aria-labelledby="modal-title">
+  <form method="dialog">
+    <h2 class="ao-title" id="modal-title">Delete account?</h2>
+    <p>This removes the placeholder account.</p>
+    <div class="ao-row"><button class="ao-btn">Cancel</button><button class="ao-btn ao-btn--danger">Delete</button></div>
+  </form>
+</dialog>
+</body>
+</html>

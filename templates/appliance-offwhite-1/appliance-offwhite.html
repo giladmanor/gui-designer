@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appliance Offwhite: component reference</title>
+<link rel="stylesheet" href="appliance-offwhite.css">
+<script src="appliance-offwhite.js" defer></script>
+<style>
+  /* Layout of this page only. Every component comes from appliance-offwhite.css. */
+  .page { max-width: 1240px; }
+  .modules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 42px; align-items: stretch; }
+  .modules > * { display: grid; align-content: center; gap: 20px; }
+  .center { justify-items: center; text-align: center; }
+  .keys { grid-template-columns: repeat(2, auto); justify-content: center; gap: 34px !important; }
+  .weather { display: flex; align-items: center; justify-content: space-between; }
+  .weather .ao-digits { font-size: 3rem; }
+  .player { display: flex; align-items: center; justify-content: space-between; }
+  .song { display: grid; grid-template-columns: auto 1fr; gap: 6px 20px; align-items: center; }
+  .song .ao-icon { grid-row: span 2; width: 62px; height: 62px; }
+  .bar { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 14px; width: 100%; max-width: 230px; }
+  .choices { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px 34px; align-items: center; }
+  .stack { display: grid; gap: 22px; min-width: 0; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 20px 8px; font-size: .8125rem; text-align: center; }
+  .icons div { display: grid; justify-items: center; gap: 8px; }
+  code { font: 500 .8125rem/1.5 ui-monospace, Menlo, Consolas, monospace; color: var(--ao-ink-soft); }
+  @media (max-width: 1080px) { .modules { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 760px) { .modules { grid-template-columns: minmax(0, 1fr); gap: 34px; } }
+</style>
+</head>
+<body class="ao">
+<div class="ao-shell page">
+  <header class="stack" style="gap:6px">
+    <h1 class="ao-display">Appliance Offwhite</h1>
+    <p class="ao-soft">Component reference. The full set in use is in demo.html.</p>
+  </header>
+
+  <main class="stack" style="gap:42px">
+    <div class="modules">
+      <section class="ao-card center" id="ref-readout" aria-label="Readout">
+        <span class="ao-digits">00:00</span>
+        <span class="ao-soft">Placeholder date</span>
+        <div class="bar"><span class="ao-bar" role="progressbar" aria-label="Battery" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><span class="ao-bar__fill" style="--ao-value:40%"></span></span><span>40%</span></div>
+      </section>
+
+      <section class="ao-tray" id="ref-days" aria-label="Tray with a plate and days">
+        <div class="ao-plate weather"><span><span>Sunny</span><br><span class="ao-digits">00</span> °C</span><span class="ao-icon ao-icon--sun ao-icon--raised" style="width:68px;height:68px"></span></div>
+        <div class="ao-days" role="radiogroup" aria-label="Day">
+          <label><input type="radio" name="day" aria-label="Day 21">21</label>
+          <label><input type="radio" name="day" aria-label="Day 22">22</label>
+          <label><input type="radio" name="day" aria-label="Day 23">23</label>
+          <label><input type="radio" name="day" aria-label="Day 24" checked>24</label>
+          <label><input type="radio" name="day" aria-label="Day 25">25</label>
+        </div>
+      </section>
+
+      <section class="ao-card" id="ref-count" aria-label="Countdown">
+        <h2 class="ao-title">Time left</h2>
+        <p class="ao-count"><b>098</b>d <b>02</b>h <b>15</b>m</p>
+      </section>
+
+      <section class="ao-card keys" id="ref-keys" aria-label="Icon keys">
+        <button class="ao-key" type="button" aria-label="Timer"><span class="ao-icon ao-icon--clock ao-icon--raised ao-icon--large"></span></button>
+        <button class="ao-key" type="button" aria-label="Fan"><span class="ao-icon ao-icon--fan ao-icon--raised ao-icon--large"></span></button>
+        <button class="ao-key" type="button" aria-label="Light"><span class="ao-icon ao-icon--lamp ao-icon--raised ao-icon--large"></span></button>
+        <button class="ao-key" type="button" aria-label="Cooking" data-ao-toggle aria-pressed="true"><span class="ao-icon ao-icon--pot ao-icon--raised ao-icon--large"></span></button>
+      </section>
+
+      <section class="center" id="ref-dial" aria-label="Dial">
+        <div class="ao-dial" style="--ao-value:62;width:300px" role="img" aria-label="Clock at ten past ten">
+          <div class="ao-dial__disc"></div><div class="ao-dial__well"></div>
+          <svg viewBox="0 0 220 220" aria-hidden="true">
+            <circle class="ao-dial__rest" cx="110" cy="110" r="107"/><circle class="ao-dial__done" cx="110" cy="110" r="107" pathLength="100"/>
+            <circle class="ao-dial__tick" cx="110" cy="110" r="78" pathLength="60"/><circle class="ao-dial__tick ao-dial__tick--long" cx="110" cy="110" r="76" pathLength="12"/>
+            <circle class="ao-dial__bead" cx="110" cy="3" r="6"/>
+            <path class="ao-dial__hand ao-dial__hand--yellow" style="--ao-turn:200deg" d="M110 110V72"/>
+            <path class="ao-dial__hand" style="--ao-turn:305deg" d="M110 110V78"/>
+            <path class="ao-dial__hand ao-dial__hand--thin" style="--ao-turn:60deg" d="M110 110V48"/>
+            <circle class="ao-dial__pin" cx="110" cy="110" r="5"/>
+          </svg>
+        </div>
+      </section>
+
+      <section class="ao-card" id="ref-levels" aria-label="Levels">
+        <h2 class="ao-title">Levels</h2>
+        <div class="ao-levels" role="img" aria-label="Today 9%, week 44%, month 20%, year 26%">
+          <div class="ao-level"><b>09%</b><span class="ao-level__channel" style="--ao-value:9%"></span>Today</div>
+          <div class="ao-level ao-level--yellow"><b>44%</b><span class="ao-level__channel" style="--ao-value:44%"></span>Week</div>
+          <div class="ao-level"><b>20%</b><span class="ao-level__channel" style="--ao-value:20%"></span>Month</div>
+          <div class="ao-level ao-level--yellow"><b>26%</b><span class="ao-level__channel" style="--ao-value:26%"></span>Year</div>
+        </div>
+      </section>
+
+      <section class="ao-tray" id="ref-player" aria-label="Player">
+        <div class="song"><span class="ao-icon ao-icon--note ao-icon--raised ao-icon--yellow"></span><span class="ao-title">Placeholder song</span>
+          <div class="ao-wave" aria-hidden="true"><i class="is-played" style="--ao-value:30%"></i><i class="is-played" style="--ao-value:42%"></i><i class="is-played" style="--ao-value:66%"></i><i class="is-played" style="--ao-value:95%"></i><i class="is-played" style="--ao-value:72%"></i><i class="is-played" style="--ao-value:38%"></i><i class="is-played" style="--ao-value:28%"></i><i class="is-played" style="--ao-value:60%"></i><i class="is-played" style="--ao-value:88%"></i><i class="is-played" style="--ao-value:80%"></i><i class="is-played" style="--ao-value:58%"></i><i class="is-played" style="--ao-value:74%"></i><i class="is-played" style="--ao-value:40%"></i><i style="--ao-value:26%"></i><i style="--ao-value:34%"></i><i style="--ao-value:58%"></i><i style="--ao-value:92%"></i><i style="--ao-value:70%"></i><i style="--ao-value:50%"></i><i style="--ao-value:30%"></i><i style="--ao-value:62%"></i><i style="--ao-value:84%"></i><i style="--ao-value:54%"></i><i style="--ao-value:30%"></i></div></div>
+        <div class="ao-plate player">
+          <button class="ao-inset" type="button" aria-label="Previous song"><span class="ao-icon ao-icon--back ao-icon--cut"></span></button>
+          <button class="ao-key ao-key--round" type="button" aria-label="Play" data-ao-toggle aria-pressed="false"><span class="ao-icon ao-icon--play"></span></button>
+          <button class="ao-inset" type="button" aria-label="Next song"><span class="ao-icon ao-icon--forward ao-icon--cut"></span></button>
+        </div>
+      </section>
+
+      <section class="ao-toggles" id="ref-toggles" aria-label="Switches">
+        <label class="ao-toggle"><input type="checkbox" role="switch" checked>Good mood<span class="ao-knob"></span></label>
+        <label class="ao-toggle"><input type="checkbox" role="switch">Night mode<span class="ao-knob"></span></label>
+        <div class="ao-row" style="justify-content:center">
+          <label class="ao-choice"><input class="ao-switch" type="checkbox" role="switch" checked>Small</label>
+          <label class="ao-choice"><input class="ao-switch" type="checkbox" role="switch">Off</label>
+        </div>
+      </section>
+
+      <section class="ao-card" id="ref-counter" aria-label="Counter">
+        <h2 class="ao-title">Water today</h2>
+        <div class="ao-counter">
+          <button class="ao-btn ao-btn--icon" type="button" data-ao-step="-1" aria-label="One cup less"><span class="ao-icon ao-icon--minus"></span></button>
+          <div class="ao-counter__cup">
+            <svg viewBox="0 0 118 112" aria-hidden="true"><path d="M12 12h72l-8 82a8 8 0 0 1-8 7H28a8 8 0 0 1-8-7L12 12z"/><path d="M82 32h7a16 16 0 0 1 16 17v7a17 17 0 0 1-17 17h-9"/></svg>
+            <label class="ao-counter__value"><span class="ao-hidden">Cups of water</span><input type="number" min="0" max="8" value="3"><span>/8</span></label>
+          </div>
+          <button class="ao-btn ao-btn--icon" type="button" data-ao-step="1" aria-label="One cup more"><span class="ao-icon ao-icon--plus"></span></button>
+        </div>
+      </section>
+    </div>
+
+    <section class="ao-card" id="ref-buttons" aria-labelledby="t-buttons">
+      <h2 class="ao-title" id="t-buttons">Keys</h2>
+      <div class="ao-row">
+        <button class="ao-btn ao-btn--primary" type="button">Primary</button>
+        <button class="ao-btn" type="button">Secondary</button>
+        <button class="ao-btn ao-btn--danger" type="button">Danger</button>
+        <button class="ao-btn ao-btn--text" type="button">Text</button>
+        <button class="ao-btn ao-btn--small" type="button">Small</button>
+        <button class="ao-btn ao-btn--icon" type="button" aria-label="Edit"><span class="ao-icon ao-icon--edit"></span></button>
+        <button class="ao-btn" type="button" disabled>Disabled</button>
+      </div>
+    </section>
+
+    <section class="ao-card" id="ref-choices" aria-labelledby="t-choices">
+      <h2 class="ao-title" id="t-choices">Choices, slider and lamps</h2>
+      <div class="choices">
+      <div class="ao-row"><label class="ao-choice"><input class="ao-check" type="checkbox" checked>Checked</label><label class="ao-choice"><input class="ao-check" type="checkbox">Empty</label></div>
+      <div class="ao-row"><label class="ao-choice"><input class="ao-radio" type="radio" name="r" checked>Chosen</label><label class="ao-choice"><input class="ao-radio" type="radio" name="r">Other</label></div>
+      <input class="ao-range" type="range" value="45" aria-label="Level">
+      <div class="ao-row"><span class="ao-status"><span class="ao-lamp ao-lamp--on"></span>On</span><span class="ao-status"><span class="ao-lamp"></span>Off</span><span class="ao-status"><span class="ao-lamp ao-lamp--red"></span>Fault</span></div>
+      </div>
+    </section>
+
+    <section class="ao-card" id="ref-icons" aria-labelledby="t-icons">
+      <h2 class="ao-title" id="t-icons">Icons</h2>
+      <div class="icons">
+        <div><span class="ao-icon ao-icon--home ao-icon--raised" style="width:34px;height:34px"></span><code>home</code></div>
+        <div><span class="ao-icon ao-icon--folder ao-icon--raised" style="width:34px;height:34px"></span><code>folder</code></div>
+        <div><span class="ao-icon ao-icon--user ao-icon--raised" style="width:34px;height:34px"></span><code>user</code></div>
+        <div><span class="ao-icon ao-icon--help ao-icon--raised" style="width:34px;height:34px"></span><code>help</code></div>
+        <div><span class="ao-icon ao-icon--search ao-icon--raised" style="width:34px;height:34px"></span><code>search</code></div>
+        <div><span class="ao-icon ao-icon--eye ao-icon--raised" style="width:34px;height:34px"></span><code>eye</code></div>
+        <div><span class="ao-icon ao-icon--eye-off ao-icon--raised" style="width:34px;height:34px"></span><code>eye-off</code></div>
+        <div><span class="ao-icon ao-icon--edit ao-icon--raised" style="width:34px;height:34px"></span><code>edit</code></div>
+        <div><span class="ao-icon ao-icon--copy ao-icon--raised" style="width:34px;height:34px"></span><code>copy</code></div>
+        <div><span class="ao-icon ao-icon--trash ao-icon--raised" style="width:34px;height:34px"></span><code>trash</code></div>
+        <div><span class="ao-icon ao-icon--check ao-icon--raised" style="width:34px;height:34px"></span><code>check</code></div>
+        <div><span class="ao-icon ao-icon--close ao-icon--raised" style="width:34px;height:34px"></span><code>close</code></div>
+        <div><span class="ao-icon ao-icon--minus ao-icon--raised" style="width:34px;height:34px"></span><code>minus</code></div>
+        <div><span class="ao-icon ao-icon--plus ao-icon--raised" style="width:34px;height:34px"></span><code>plus</code></div>
+        <div><span class="ao-icon ao-icon--chevron ao-icon--raised" style="width:34px;height:34px"></span><code>chevron</code></div>
+        <div><span class="ao-icon ao-icon--sort ao-icon--raised" style="width:34px;height:34px"></span><code>sort</code></div>
+        <div><span class="ao-icon ao-icon--info ao-icon--raised" style="width:34px;height:34px"></span><code>info</code></div>
+        <div><span class="ao-icon ao-icon--alert ao-icon--raised" style="width:34px;height:34px"></span><code>alert</code></div>
+        <div><span class="ao-icon ao-icon--calendar ao-icon--raised" style="width:34px;height:34px"></span><code>calendar</code></div>
+        <div><span class="ao-icon ao-icon--clock ao-icon--raised" style="width:34px;height:34px"></span><code>clock</code></div>
+        <div><span class="ao-icon ao-icon--upload ao-icon--raised" style="width:34px;height:34px"></span><code>upload</code></div>
+        <div><span class="ao-icon ao-icon--play ao-icon--raised" style="width:34px;height:34px"></span><code>play</code></div>
+        <div><span class="ao-icon ao-icon--pause ao-icon--raised" style="width:34px;height:34px"></span><code>pause</code></div>
+        <div><span class="ao-icon ao-icon--back ao-icon--raised" style="width:34px;height:34px"></span><code>back</code></div>
+        <div><span class="ao-icon ao-icon--forward ao-icon--raised" style="width:34px;height:34px"></span><code>forward</code></div>
+        <div><span class="ao-icon ao-icon--sun ao-icon--raised" style="width:34px;height:34px"></span><code>sun</code></div>
+        <div><span class="ao-icon ao-icon--fan ao-icon--raised" style="width:34px;height:34px"></span><code>fan</code></div>
+        <div><span class="ao-icon ao-icon--lamp ao-icon--raised" style="width:34px;height:34px"></span><code>lamp</code></div>
+        <div><span class="ao-icon ao-icon--pot ao-icon--raised" style="width:34px;height:34px"></span><code>pot</code></div>
+        <div><span class="ao-icon ao-icon--note ao-icon--raised" style="width:34px;height:34px"></span><code>note</code></div>
+      </div>
+    </section>
+  </main>
+</div>
+</body>
+</html>

@@ -7,11 +7,12 @@ Generates UI templates in SVG and HTML (other formats later) from sketches of UI
 <!-- gallery:start -->
 <table>
 <tr>
+<td width="33%" valign="top"><a href="templates/appliance-offwhite-1/"><img src="docs/thumbnails/appliance-offwhite-1.png" alt="Demo page of Appliance Offwhite (HTML)"></a><br><b>Appliance Offwhite (HTML)</b><br><code>appliance-offwhite-1</code></td>
 <td width="33%" valign="top"><a href="templates/cozy-gray-1/"><img src="docs/thumbnails/cozy-gray-1.png" alt="Demo page of Cozy Gray (HTML)"></a><br><b>Cozy Gray (HTML)</b><br><code>cozy-gray-1</code></td>
 <td width="33%" valign="top"><a href="templates/furry-fun-1/"><img src="docs/thumbnails/furry-fun-1.png" alt="Demo page of Furry Fun (HTML)"></a><br><b>Furry Fun (HTML)</b><br><code>furry-fun-1</code></td>
-<td width="33%" valign="top"><a href="templates/maternal-ui-html-1/"><img src="docs/thumbnails/maternal-ui-html-1.png" alt="Demo page of Maternal UI (HTML)"></a><br><b>Maternal UI (HTML)</b><br><code>maternal-ui-html-1</code></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="templates/maternal-ui-html-1/"><img src="docs/thumbnails/maternal-ui-html-1.png" alt="Demo page of Maternal UI (HTML)"></a><br><b>Maternal UI (HTML)</b><br><code>maternal-ui-html-1</code></td>
 <td width="33%" valign="top"><a href="templates/maternal-ui-svg-1/"><img src="docs/thumbnails/maternal-ui-svg-1.png" alt="Demo page of Maternal UI (SVG)"></a><br><b>Maternal UI (SVG)</b><br><code>maternal-ui-svg-1</code></td>
 <td width="33%" valign="top"><a href="templates/vanille-1/"><img src="docs/thumbnails/vanille-1.png" alt="Demo page of Vanille (HTML)"></a><br><b>Vanille (HTML)</b><br><code>vanille-1</code></td>
 </tr>
