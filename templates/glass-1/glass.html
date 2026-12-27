@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glass: component reference</title>
+<link rel="stylesheet" href="glass.css">
+<script src="glass.js" defer></script>
+<style>
+  /* Layout of this page only. Every component comes from the theme. */
+  .bar { display: flex; flex-wrap: wrap; gap: 12px 40px; align-items: end; justify-content: space-between; margin-bottom: 36px; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: 40px 46px; align-items: start; }
+  h2 { margin-bottom: 22px !important; }
+  .list { display: grid; gap: 20px; } .col { display: grid; gap: 34px; }
+  .feature { display: grid; gap: 14px; justify-items: start; padding: 28px; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 22px 10px; text-align: center; font-size: 14px; list-style: none; }
+  .icons span { display: block; margin: 0 auto 8px; }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
+</style>
+</head>
+<body class="gl">
+<main class="gl-page">
+  <section class="gl-pane" id="overview" aria-labelledby="title">
+    <div class="bar">
+      <div><h1 class="gl-display" id="title">Glass</h1><p class="gl-soft" style="margin-top: 8px">Component reference. The full set in use is in <a class="gl-link" href="demo.html">demo.html</a>.</p></div>
+      <nav aria-label="Sample"><ul class="gl-places"><li><a class="gl-place" href="#overview" aria-current="page">Overview</a></li><li><a class="gl-place" href="#tints">Tints</a></li><li><a class="gl-place" href="#icons">Icons</a></li></ul></nav>
+    </div>
+    <div class="two">
+      <div class="col">
+        <div class="gl-row">
+          <button class="gl-btn gl-violet" type="button"><span class="gl-icon gl-icon--spark"></span>Main action</button>
+          <button class="gl-btn gl-aqua" type="button"><span class="gl-icon gl-icon--layers"></span>Second</button>
+          <button class="gl-btn gl-btn--icon gl-milk" type="button" aria-label="Add"><span class="gl-icon gl-icon--plus"></span></button>
+          <button class="gl-btn gl-btn--ring" type="button" aria-label="Next"><span class="gl-icon gl-icon--next"></span></button>
+        </div>
+        <div class="list" id="items">
+          <label class="gl-item"><input class="gl-check" type="checkbox" checked><span><b>First item</b><span class="gl-soft">Placeholder line</span></span></label>
+          <label class="gl-item"><input class="gl-check" type="checkbox"><span><b>Second item</b><span class="gl-soft">Placeholder line</span></span></label>
+          <label class="gl-item"><span class="gl-chip gl-sky"><span class="gl-icon gl-icon--bell"></span></span><span><b>Third item</b><span class="gl-soft">Placeholder line</span></span><input class="gl-switch" type="checkbox" role="switch" checked></label>
+        </div>
+        <div class="gl-box" id="field"><span class="gl-mark gl-mark--start"><span class="gl-icon gl-icon--search"></span></span><input type="search" placeholder="Search" aria-label="Search"><button class="gl-end gl-end--violet" type="button" aria-label="Start search"><span class="gl-icon gl-icon--arrow"></span></button></div>
+      </div>
+      <div class="col">
+        <div class="gl-card gl-iris gl-iris--cool" id="iris-cool">
+          <div class="gl-progress">
+            <svg class="gl-ring" viewBox="0 0 116 116" aria-hidden="true" style="--gl-part: 70"><circle class="gl-ring__track" cx="58" cy="58" r="48" /><circle class="gl-ring__edge" cx="58" cy="58" r="54.5" /><circle class="gl-ring__edge" cx="58" cy="58" r="41.5" /><circle class="gl-ring__value" cx="58" cy="58" r="48" pathLength="100" /><text x="58" y="67">70%</text></svg>
+            <div class="gl-progress__text">
+              <span class="gl-legend" id="progress-label">Profile 70% complete</span>
+              <div class="gl-meter" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" style="--gl-value: 70%"></div>
+            </div>
+          </div>
+        </div>
+        <div class="gl-card gl-iris feature" id="iris">
+          <span class="gl-chip"><span class="gl-icon gl-icon--home"></span></span>
+          <h3 class="gl-title">Featured card</h3>
+          <p>Placeholder text on iridescent glass.</p>
+          <button class="gl-btn gl-milk" type="button"><span class="gl-icon gl-icon--check"></span>Mark as done</button>
+        </div>
+        <div class="gl-card" id="clear-card"><h3 class="gl-legend">Clear card</h3><p class="gl-soft" style="margin-top: 6px">Placeholder text on clear glass. The wall and its light stay visible through it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="gl-pane" id="tints" aria-labelledby="h-tints">
+    <h2 class="gl-title" id="h-tints">Tints</h2>
+    <div class="gl-row" style="gap: 28px 22px">
+      <button class="gl-btn" type="button">clear</button>
+      <button class="gl-btn gl-violet" type="button">violet</button> <button class="gl-btn gl-rose" type="button">rose</button> <button class="gl-btn gl-aqua" type="button">aqua</button> <button class="gl-btn gl-sky" type="button">sky</button> <button class="gl-btn gl-pink" type="button">pink</button> <button class="gl-btn gl-peach" type="button">peach</button> <button class="gl-btn gl-lilac" type="button">lilac</button> <button class="gl-btn gl-milk" type="button">milk</button>
+    </div>
+    <div class="gl-row" style="margin-top: 34px" id="toggles">
+      <button class="gl-btn" type="button" data-gl-toggle aria-pressed="false">Toggle button</button>
+      <button class="gl-btn" type="button" data-gl-toggle aria-pressed="true">Pressed</button>
+      <button class="gl-btn gl-btn--small" type="button">Small</button>
+      <button class="gl-btn" type="button" disabled>Disabled</button>
+      <span class="gl-orb" style="--gl-d: 96px" role="img" aria-label="Picture placeholder"><span class="gl-orb__core" aria-hidden="true">AS</span></span>
+      <img src="folder.svg" alt="" width="150" height="139" id="folder">
+    </div>
+  </section>
+
+  <section class="gl-pane" id="icons" aria-labelledby="h-icons">
+    <h2 class="gl-title" id="h-icons">Icons</h2>
+    <ul class="icons">
+      <li><span class="gl-icon gl-icon--search"></span>search</li> <li><span class="gl-icon gl-icon--home"></span>home</li> <li><span class="gl-icon gl-icon--check"></span>check</li> <li><span class="gl-icon gl-icon--close"></span>close</li> <li><span class="gl-icon gl-icon--plus"></span>plus</li> <li><span class="gl-icon gl-icon--minus"></span>minus</li> <li><span class="gl-icon gl-icon--arrow"></span>arrow</li> <li><span class="gl-icon gl-icon--chevron"></span>chevron</li> <li><span class="gl-icon gl-icon--next"></span>next</li> <li><span class="gl-icon gl-icon--sort"></span>sort</li> <li><span class="gl-icon gl-icon--eye"></span>eye</li> <li><span class="gl-icon gl-icon--eye-off"></span>eye-off</li> <li><span class="gl-icon gl-icon--calendar"></span>calendar</li> <li><span class="gl-icon gl-icon--clock"></span>clock</li> <li><span class="gl-icon gl-icon--upload"></span>upload</li> <li><span class="gl-icon gl-icon--trash"></span>trash</li> <li><span class="gl-icon gl-icon--edit"></span>edit</li> <li><span class="gl-icon gl-icon--copy"></span>copy</li> <li><span class="gl-icon gl-icon--layers"></span>layers</li> <li><span class="gl-icon gl-icon--bell"></span>bell</li> <li><span class="gl-icon gl-icon--moon"></span>moon</li> <li><span class="gl-icon gl-icon--sun"></span>sun</li> <li><span class="gl-icon gl-icon--lock"></span>lock</li> <li><span class="gl-icon gl-icon--spark"></span>spark</li> <li><span class="gl-icon gl-icon--info"></span>info</li> <li><span class="gl-icon gl-icon--success"></span>success</li> <li><span class="gl-icon gl-icon--warning"></span>warning</li> <li><span class="gl-icon gl-icon--error"></span>error</li>
+    </ul>
+  </section>
+</main>
+</body>
+</html>

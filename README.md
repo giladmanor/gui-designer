@@ -12,8 +12,11 @@ Generates UI templates in SVG and HTML (other formats later) from sketches of UI
 <td width="33%" valign="top"><a href="templates/furry-fun-1/"><img src="docs/thumbnails/furry-fun-1.png" alt="Demo page of Furry Fun (HTML)"></a><br><b>Furry Fun (HTML)</b><br><code>furry-fun-1</code></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="templates/glass-1/"><img src="docs/thumbnails/glass-1.png" alt="Demo page of Glass (HTML)"></a><br><b>Glass (HTML)</b><br><code>glass-1</code></td>
 <td width="33%" valign="top"><a href="templates/maternal-ui-html-1/"><img src="docs/thumbnails/maternal-ui-html-1.png" alt="Demo page of Maternal UI (HTML)"></a><br><b>Maternal UI (HTML)</b><br><code>maternal-ui-html-1</code></td>
 <td width="33%" valign="top"><a href="templates/maternal-ui-svg-1/"><img src="docs/thumbnails/maternal-ui-svg-1.png" alt="Demo page of Maternal UI (SVG)"></a><br><b>Maternal UI (SVG)</b><br><code>maternal-ui-svg-1</code></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="templates/vanille-1/"><img src="docs/thumbnails/vanille-1.png" alt="Demo page of Vanille (HTML)"></a><br><b>Vanille (HTML)</b><br><code>vanille-1</code></td>
 </tr>
 </table>
@@ -107,13 +110,14 @@ Working by hand? Open `demo.html` or `demo.svg` to copy markup, and look up the 
 | `tools/new-template.sh NAME` | Creates `templates/<name>-<#>/` with the next free number and prints its path. |
 | `tools/render.sh FILE [WIDTHxHEIGHT] [OUT.png]` | Takes a picture of an HTML or SVG file with headless Chrome. Default 1280x800, into `renders/`. |
 | `tools/check-demo.sh FILE [STRUCTURE.md]` | Checks that a demo has every part listed in `demo-structure.md`. |
-| `tools/check-ui.mjs FILE [WIDTHxHEIGHT] [--verbose]` | For HTML and SVG. Uses a page with a real mouse and Tab key in headless Chrome, and fails if a control does not show hover, press, focus or its changed state, if text contrast is too low, if the page scrolls sideways, loads something from outside its folder, or ignores reduced motion. For SVG it does not try clicks. Needs Node 22 or later. |
+| `tools/check-ui.mjs FILE [WIDTHxHEIGHT] [--verbose] [--deep]` | For HTML and SVG. Uses a page with a real mouse and Tab key in headless Chrome, and fails if a control does not show hover, press, focus or its changed state, if text contrast is too low, if the page scrolls sideways, loads something from outside its folder, or ignores reduced motion. `--deep` also checks text contrast on hover, while pressed, in dialogs and in lists, and the 3:1 edges of controls (HTML only). For SVG it does not try clicks. Needs Node 22 or later. |
 | `tools/check-scroll.mjs FILE.html [WIDTHxHEIGHT] [--cpu]` | Scrolls a page to the end and back in headless Chrome and times the frames; fails if over 5% come late. Also prints the size of the files the page loads. |
 | `tools/check-svg.py FILE.svg ...` | Checks that SVG files are well-formed and self-contained: `viewBox`, title, unique ids, every reference found, no bitmaps or `foreignObject`. Several files of one theme must share the same styles and definitions. |
 | `tools/check-docs.py FOLDER` | Checks that the files, classes, ids and properties named in `manifest.md` and `instructions.md` exist in the folder. |
 | `tools/html-to-svg.mjs PAGE.html THEME.svg OUT.svg [WIDTH]` | Lays out a themed HTML page and writes it as real SVG (groups, shapes, text, symbols), with the `<style>` and `<defs>` of THEME.svg. For themes made in both formats. |
 | `tools/gallery.py [FOLDER ...]` | Makes the thumbnail of each given template, and of any without one, then rewrites the gallery in this README. |
 | `tools/textile.mjs SPEC.json OUT_FOLDER [NAME ...]` | Draws textile textures fibre by fibre (pile, long or dyed fur in overlapping locks, and felt), the fuzzy outline and rim of pads, stitched icons and stuffed shapes, from a spec in `tools/specs/`. For Furry Fun: `tools/textile.mjs tools/specs/furry-fun.json templates/furry-fun-1`. |
+| `tools/glass-rim.mjs SPEC.json OUT_FOLDER [NAME ...]` | Draws the hard thin rims of polished glass pieces, and the shadow and light they cast, as 9-slice PNG pictures for `border-image`, from a spec in `tools/specs/`. For Glass: `tools/glass-rim.mjs tools/specs/glass-rims.json templates/glass-1`. |
 | `tools/palette.py FILE [X,Y ...]` | Lists the most common colours of a picture, or the colours at the given points. |
 
 Needs macOS and Google Chrome. Set `CHROME` to use another Chromium browser.

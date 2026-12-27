@@ -1,11 +1,13 @@
 #!/usr/bin/env node
 // Use a page the way a person would, in headless Chrome, and measure what a still picture cannot show.
-// Usage: tools/check-ui.mjs FILE.html|FILE.svg [WIDTHxHEIGHT] [--verbose]
+// Usage: tools/check-ui.mjs FILE.html|FILE.svg [WIDTHxHEIGHT] [--verbose] [--deep]
 //
 // For every control: does it look different with the mouse over it, while pressed, and with keyboard focus
 // (WCAG 2.4.13: at least a 2 px outline's worth of pixels change by 3:1)? Does a click change
 // a control that has a state? For the page: contrast of all text against the pixels behind it, sideways
 // overflow, requests outside the folder, script errors, and movement when reduced motion is asked for.
+// --deep, for HTML: also the contrast of text while the mouse is on its control, in open dialogs and in open lists, and
+// whether the edge of every field, checkbox, radio, switch and slider stands out by 3:1.
 // An SVG is opened at the width of its viewBox, and needs width and height attributes, so that it scrolls. Its controls are the focusable groups with a role; clicks are not tried.
 // Hover and press are not expected of busy buttons and scroll areas. Leaves out disabled controls, and controls in [data-demo="states"], which are fixed in one state.
 import { existsSync, readFileSync } from "node:fs";
@@ -15,8 +17,8 @@ import { inflateSync } from "node:zlib";
 import { openChrome } from "./lib/chrome.mjs";
 
 const args = process.argv.slice(2);
-const verbose = args.includes("--verbose");
-const [file, size = "1280x800"] = args.filter((a) => a !== "--verbose");
+const verbose = args.includes("--verbose"), deep = args.includes("--deep");
+const [file, size = "1280x800"] = args.filter((a) => !["--verbose", "--deep"].includes(a));
 const stop = (msg) => { console.error(`check-ui: ${msg}`); process.exit(1); };
 if (!file) stop("usage: check-ui.mjs FILE.html|FILE.svg [WIDTHxHEIGHT] [--verbose]");
 if (!existsSync(file)) stop(`no such file: ${file}`);
@@ -96,7 +98,7 @@ const HELPERS = `(() => {
       if (s.overflowX !== "visible" && s.display !== "inline") { x = Math.max(x, c.left); r = Math.min(r, c.right); }
       if (s.overflowY !== "visible" && s.display !== "inline") { y = Math.max(y, c.top); b = Math.min(b, c.bottom); } }
     return { x: x + scrollX, y: y + scrollY, w: r - x, h: b - y }; };
-  T.texts = () => {
+  T.texts = (within = root) => {
     const found = [], add = (e, style, rects, text) => {
       let opacity = 1; for (let p = e; p; p = p.parentElement) opacity *= getComputedStyle(p).opacity;
       if (!opacity || T.off(e) || e.closest("label:has(:disabled)") || !visible(e)) return;
@@ -104,7 +106,7 @@ const HELPERS = `(() => {
       found.push({ text: text.trim().replace(/\\s+/g, " ").slice(0, 30), color: drawn(e) ? style.fill : style.color, opacity, large: px >= 24 || (px >= 18.66 && style.fontWeight >= 700),
         rects: [...rects].map((r) => shown(e, r)).filter((r) => r.w > 0 && r.h > 0) });
     };
-    const walk = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const walk = document.createTreeWalker(within, NodeFilter.SHOW_TEXT);
     while (walk.nextNode()) {
       const n = walk.currentNode, e = n.parentElement;
       if (!n.data.trim() || e.closest("script, style, title, desc, option, select, textarea")) continue;
@@ -114,6 +116,7 @@ const HELPERS = `(() => {
       add(e, getComputedStyle(e), range.getClientRects(), n.data);
     }
     for (const e of document.querySelectorAll("input:not([type=checkbox], [type=radio], [type=range], [type=color], [type=file]), select, textarea")) {
+      if (!within.contains(e)) continue;
       const r = e.getBoundingClientRect(), empty = !e.value;
       add(e, getComputedStyle(e, empty ? "::placeholder" : null), [{ x: r.x + 12, y: r.y + r.height / 4, width: Math.max(4, r.width - 50), height: r.height / 2 }], e.value || e.placeholder || "");
     }
@@ -248,9 +251,97 @@ async function main() {
   if (reduced || animated) failures.push(`reduced motion: ${reduced} elements keep transitions, ${animated} animations move`);
   console.log(`motion: ${usual} elements with transitions, ${reduced} with reduced motion`);
 
+  if (deep && !isSvg) await deeper(controls);
+
   const home = pathToFileURL(dirname(resolve(file))).href + "/";
   for (const url of new Set(requests)) if (!url.startsWith("data:") && !url.startsWith(home) && !url.startsWith("blob:")) failures.push(`request outside the folder: ${url}`);
   for (const e of new Set(errors)) failures.push(`script error: ${e}`);
+}
+
+/* 6. With --deep */
+const CLEAR = "*,*::before,*::after,*::placeholder{color:transparent!important;text-shadow:none!important;text-decoration-color:transparent!important;-webkit-text-fill-color:transparent!important}";
+async function worst(within, where) {                              // contrast of the texts in one element, as it is now
+  const texts = await js(`__ui.texts(${within})`);
+  await js(`{ const s = document.createElement("style"); s.id = "__clear"; s.textContent = ${JSON.stringify(CLEAR)}; document.head.append(s); }`);
+  await paint();
+  let low = 99;
+  for (const t of texts) {
+    const [r, g, b, a = 1] = t.color.match(/[\d.]+/g).map(Number), ratios = [];
+    for (const rect of t.rects) {
+      const x = Math.max(0, Math.floor(rect.x)), y = Math.max(0, Math.floor(rect.y)), clip = { x, y, width: Math.max(1, Math.min(width - x, Math.ceil(rect.w))), height: Math.max(1, Math.ceil(rect.h)) };
+      const back = await shot(clip), k = a * t.opacity;
+      for (let v = 0; v < back.h; v += 2) for (let u = 0; u < back.w; u += 2) { const under = back.at(u, v); ratios.push(ratio([r, g, b].map((c, i) => c * k + under[i] * (1 - k)), under)); }
+    }
+    if (!ratios.length) continue;
+    const value = ratios.sort((p, q) => p - q)[Math.floor(ratios.length * .05)];
+    low = Math.min(low, value);
+    if (value < (t.large ? 3 : 4.5)) failures.push(`contrast ${value.toFixed(2)} ${where}: "${t.text}"`);
+  }
+  await js("document.getElementById('__clear').remove()");
+  return low;
+}
+async function deeper(controls) {
+  await load();
+  await js("__ui.still()");
+  const lows = { hover: 99, press: 99, dialog: 99, list: 99 };
+  for (const [i, c] of controls.entries()) {
+    if (c.still) continue;
+    await away();
+    const box = await js(`__ui.box(${i})`), face = `__ui.face(__ui.list[${i}])`;
+    await mouse("mouseMoved", box.cx, box.cy);
+    lows.hover = Math.min(lows.hover, await worst(face, "with the mouse on it"));
+    if (c.what.startsWith("select")) continue;
+    await mouse("mousePressed", box.cx, box.cy, left);
+    lows.press = Math.min(lows.press, await worst(face, "while pressed"));
+    await away();
+    await mouse("mouseReleased", 1, 1, left);
+  }
+  // Edges: across the outline, the lightest and the darkest pixel. The weakest 5% of the outline counts
+  await load();
+  await js("__ui.still()");
+  await js("document.activeElement?.blur()");
+  const edges = await js(`[...document.querySelectorAll("input:not([type=file], [type=hidden]), select, textarea")].flatMap((e, i) => {
+    e.dataset.uiEdge = i; const f = __ui.face(e); if (__ui.off(e) || !e.checkVisibility() || getComputedStyle(e).opacity === "0" || e.closest("[data-demo=states]") || e.offsetWidth < 4 || f.matches("label")) return [];
+    const r = f.getBoundingClientRect(), range = e.type === "range";
+    return [{ name: __ui.name(e), range, x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height, corner: Math.min(parseFloat(getComputedStyle(f).borderTopLeftRadius) || 0, r.width / 2, r.height / 2) }]; })`);
+  let weakest = { value: 99 };
+  for (const e of edges) {
+    const m = 5, clip = { x: Math.floor(e.x) - m, y: Math.floor(e.y) - m, width: Math.ceil(e.w) + 2 * m, height: Math.ceil(e.h) + 2 * m };
+    if (clip.x < 0 || clip.x + clip.width > width) { clip.x = Math.max(0, clip.x); clip.width = Math.min(clip.width, width - clip.x); }
+    const pic = await shot(clip), ox = e.x - clip.x, oy = e.y - clip.y, lines = [];
+    if (e.range) for (let x = ox + 14; x < ox + e.w - 14; x += 6) lines.push([x, oy, 0, 1, 0, e.h / 2]);
+    else {
+      const R = e.corner, W = e.w, H = e.h;
+      for (let x = R; x <= W - R; x += 6) lines.push([ox + x, oy, 0, 1, -4, 5], [ox + x, oy + H, 0, -1, -4, 5]);
+      for (let y = R; y <= H - R; y += 6) lines.push([ox, oy + y, 1, 0, -4, 5], [ox + W, oy + y, -1, 0, -4, 5]);
+      for (const [cx, cy, from] of [[W - R, H - R, 0], [R, H - R, 90], [R, R, 180], [W - R, R, 270]]) for (let a = from; a < from + 90; a += 12) { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); lines.push([ox + cx + R * c, oy + cy + R * s, -c, -s, -4, 5]); }
+    }
+    const values = lines.map(([x, y, dx, dy, from, to]) => {
+      const seen = [];
+      for (let t = from; t <= to; t += .5) { const u = Math.floor(x + dx * t), v = Math.floor(y + dy * t); if (u >= 0 && v >= 0 && u < pic.w && v < pic.h) seen.push(pic.at(u, v)); }
+      seen.sort((p, q) => lum(p) - lum(q));
+      return ratio(seen[0], seen.at(-1));
+    }).sort((p, q) => p - q), value = values[Math.floor(values.length * .05)];
+    if (value < weakest.value) weakest = { value, name: e.name };
+    if (value < 3) failures.push(`edge ${value.toFixed(2)}: "${e.name}"`);
+  }
+  for (const what of ["dialog", "listbox"]) {
+    const find = what === "dialog" ? "dialog:not([open])" : "[role=listbox][hidden]", n = await js(`document.querySelectorAll("${find}").length`);
+    for (let i = 0; i < n; i++) {
+      await load();
+      await js("__ui.still()");
+      await js(`{ const e = window.__open = document.querySelectorAll("${find}")[${i}]; e.showModal ? e.showModal() : e.hidden = false; e.scrollIntoView({ block: "center" }); }`);
+      const key = what === "dialog" ? "dialog" : "list";
+      lows[key] = Math.min(lows[key], await worst("__open", `in the open ${what}`));
+      for (let o = 0; key === "list" && o < await js("__open.querySelectorAll('[role=option]').length"); o++) {
+        const at = await js(`(() => { const r = __open.querySelectorAll('[role=option]')[${o}].getBoundingClientRect(); return { x: r.x + r.width / 2, y: r.y + r.height / 2 }; })()`);
+        await mouse("mouseMoved", at.x, at.y);
+        lows.list = Math.min(lows.list, await worst(`__open.querySelectorAll('[role=option]')[${o}]`, "in the list, with the mouse on it"));
+      }
+    }
+  }
+  const say = (v) => (v === 99 ? "none" : v.toFixed(2));
+  console.log(`deep: lowest text contrast with hover ${say(lows.hover)}, pressed ${say(lows.press)}, in dialogs ${say(lows.dialog)}, in lists ${say(lows.list)}; weakest edge ${say(weakest.value)} ("${weakest.name}", ${edges.length} controls)`);
 }
 
 let crash;
