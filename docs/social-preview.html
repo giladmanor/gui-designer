@@ -1,38 +1,55 @@
 <!doctype html>
 <html lang="en">
+<head>
 <meta charset="utf-8">
 <title>gui-designer social share image, 1280x640</title>
+<!-- Made of the components of the Furry Fun theme -->
+<link rel="stylesheet" href="../templates/furry-fun-1/furry-fun-parts.css">
+<link rel="stylesheet" href="../templates/furry-fun-1/furry-fun.css">
+<script src="../templates/furry-fun-1/furry-fun.js" defer></script>
 <style>
-  * { box-sizing: border-box; margin: 0; }
-  body { width: 1280px; height: 640px; overflow: hidden; position: relative; background: #f3e9e1;
-    font-family: "Avenir Next", Avenir, "Segoe UI", system-ui, sans-serif; color: #3d3743; }
-  .wave { position: absolute; inset: 0; }
-  .text { position: absolute; left: 72px; top: 158px; width: 440px; }
-  h1 { font-size: 66px; line-height: 1; letter-spacing: -2px; font-weight: 700; }
-  p { margin-top: 26px; font-size: 32px; line-height: 1.3; font-weight: 500; }
-  .kinds { margin-top: 36px; display: flex; gap: 12px; }
-  .kinds span { padding: 9px 22px 10px; border-radius: 99px; font-size: 22px; font-weight: 600;
-    background: linear-gradient(#fbd0ab, #f0b286); box-shadow: -3px 7px 14px #6b45382e, inset 0 1.5px 1px #fff9; }
-  .kinds span + span { background: linear-gradient(#cfe0ee, #abc7dd); }
-  .kinds span:last-child { background: linear-gradient(#fffdf9, #f1e7df); }
-  .shot { position: absolute; overflow: hidden; border-radius: 22px; border: 6px solid #fffdf9;
-    box-shadow: -14px 28px 54px #3a2c3a59, -3px 6px 12px #3a2c3a33; }
-  .shot iframe { display: block; border: 0; width: 1280px; height: 1000px; transform-origin: 0 0; }
-  .back { left: 690px; top: 48px; width: 540px; height: 380px; }
-  .back iframe { transform: scale(.4125); }
-  .front { left: 566px; top: 224px; width: 560px; height: 368px; }
-  .front iframe { transform: scale(.4282); }
+  body.ff { width: 1280px; height: 640px; min-height: 0; overflow: hidden; position: relative; }
+  .at { position: absolute !important; }
+  .text { left: 44px; top: 96px; width: 540px; height: 448px; padding: 0 46px; display: grid; align-content: center; gap: 24px; }
+  .text h1 { font-size: 66px; line-height: 1.05; white-space: nowrap; }
+  .text p { font: 400 33px/1.32 var(--ff-font); }
+  .text .ff-badge { font-size: 21px; padding: 9px 18px; }
+  .big { zoom: 1.3; }
+  .col { display: grid; gap: 18px; align-content: center; }
 </style>
-<svg class="wave" viewBox="0 0 1280 640" aria-hidden="true">
-  <defs><filter id="s" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="-8" dy="6" stdDeviation="16" flood-color="#5a4350" flood-opacity=".28"/></filter></defs>
-  <path filter="url(#s)" fill="#bcd0ab" d="M700-40C560 90 690 210 600 350S430 560 520 700H1340V-40z"/>
-  <path filter="url(#s)" fill="#8fafc6" d="M960-40C800 120 900 250 790 390S640 600 700 700H1340V-40z"/>
-</svg>
-<div class="text">
-  <h1>gui-designer</h1>
-  <p>Turn sketches into UI themes with Claude Code</p>
-  <div class="kinds"><span>HTML</span><span>SVG</span><span>MIT License</span></div>
+</head>
+<body class="ff">
+<div class="ff-shag at" style="left:-60px;top:-60px;width:480px;height:330px"></div>
+<div class="ff-shag at" style="left:1010px;top:420px;width:380px;height:300px"></div>
+
+<main class="ff-slab text at">
+  <h1 class="ff-display ff-satin">gui-designer</h1>
+  <p>Turn any sketch into a working UI template with Claude Code</p>
+  <div class="ff-row" style="gap:14px">
+    <span class="ff-badge ff-apricot">HTML</span><span class="ff-badge ff-sky">SVG</span><span class="ff-badge ff-butter">MIT License</span>
+  </div>
+</main>
+
+<div class="big" aria-hidden="true">
+  <!-- positions here are in units of 1.3px -->
+  <button class="ff-btn ff-btn--tile ff-butter at" style="left:490px;top:28px"><span class="ff-applique ff-applique--gear"></span></button>
+  <button class="ff-btn ff-btn--tile ff-mint at" style="left:612px;top:28px"><span class="ff-applique ff-applique--flower"></span></button>
+  <button class="ff-btn ff-btn--tile ff-coral at" style="left:734px;top:28px"><span class="ff-applique ff-applique--star"></span></button>
+  <button class="ff-btn ff-btn--tile ff-sky at" style="left:856px;top:28px"><span class="ff-applique ff-applique--cloud"></span></button>
+
+  <div class="ff-slab ff-pink at col" style="left:490px;top:162px;width:226px;height:138px;padding:0 26px">
+    <div class="ff-row" style="flex-wrap:nowrap;gap:12px"><span class="ff-applique ff-applique--heart"></span><span class="ff-legend">70% complete</span></div>
+    <div class="ff-progress"><div class="ff-progress__track" style="--ff-value:70%"></div></div>
+  </div>
+  <div class="ff-slab ff-lilac at col" style="left:744px;top:162px;width:216px;height:138px;padding:0 26px">
+    <label class="ff-choice"><input class="ff-switch" type="checkbox" checked>Soft mode</label>
+    <label class="ff-choice"><input class="ff-check" type="checkbox" checked>Extra fluffy</label>
+  </div>
+  <div class="ff-slab at col" style="left:490px;top:328px;width:330px;height:138px;padding:0 26px">
+    <input class="ff-range" type="range" value="45">
+    <div class="ff-row" style="flex-wrap:nowrap;gap:14px"><button class="ff-btn ff-btn--primary">Save</button><button class="ff-btn ff-pink">Cancel</button><button class="ff-btn ff-btn--icon ff-butter"><span class="ff-icon ff-icon--edit"></span></button></div>
+  </div>
+  <span class="ff-disc at" style="left:842px;top:338px"><span class="ff-splash"></span><span class="ff-icon ff-icon--bell" style="--ff-icon:46px"></span></span>
 </div>
-<div class="shot back"><iframe src="../templates/cozy-gray-1/demo.html" title="Cozy Gray"></iframe></div>
-<div class="shot front"><iframe src="../templates/maternal-ui-html-1/demo.html" title="Maternal UI"></iframe></div>
+</body>
 </html>
