@@ -59,9 +59,11 @@
     play(all.length ? all : panel, "come", (el, i) => ({ "--i": Math.min(i, 8) }));
   };
 
-  // Tabs: click or arrow keys. The panel is the element named by aria-controls.
+  // Tabs: click or arrow keys, up and down if aria-orientation is vertical. The panel is the element named by aria-controls.
   function tabs(list) {
     const all = [...list.querySelectorAll('[role="tab"]')].filter((t) => t.getAttribute("aria-disabled") !== "true");
+    const upright = list.getAttribute("aria-orientation") === "vertical";
+    const across = upright ? ["ArrowLeft", "ArrowRight"] : ["ArrowUp", "ArrowDown"];
     const select = (tab) => {
       const old = all.find((t) => t.getAttribute("aria-selected") === "true");
       all.forEach((t) => {
@@ -72,14 +74,14 @@
         if (panel) panel.hidden = !on;
       });
       if (old === tab) return;
-      shift(old, tab);
+      shift(old, tab, upright);
       const panel = byId(tab.getAttribute("aria-controls"));
       if (panel) come(panel);
       pass(list.closest(".con-frame"));
     };
     all.forEach((t) => t.addEventListener("click", () => select(t)));
     list.addEventListener("keydown", (e) => {
-      const to = all[e.key === "ArrowUp" || e.key === "ArrowDown" ? -1 : move(all, all.indexOf(document.activeElement), e.key)];
+      const to = all[across.includes(e.key) ? -1 : move(all, all.indexOf(document.activeElement), e.key)];
       if (!to) return;
       e.preventDefault();
       select(to);

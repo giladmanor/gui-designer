@@ -112,16 +112,17 @@
   </div>
 
   <main>
-    <div class="con-frame con-frame--arch">
-      <div class="con-beam con-beam--tabs"><span class="con-elbow con-elbow--tl con-c1"><span class="con-code">04-562</span></span>
-        <div class="con-tabs" role="tablist" aria-label="Account" data-demo="tabs">
-          <button class="con-tab" type="button" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="true">Profile</button>
-          <button class="con-tab con-c5" type="button" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" tabindex="-1">Security</button>
-          <button class="con-tab con-c2" type="button" role="tab" id="tab-notifications" aria-controls="panel-notifications" aria-selected="false" tabindex="-1">Notifications</button>
-          <button class="con-tab" type="button" role="tab" id="tab-billing" aria-selected="false" aria-disabled="true" tabindex="-1">Billing</button>
+    <div class="con-frame con-frame--arch con-frame--nav">
+      <div class="con-beam"><span class="con-elbow con-elbow--tl con-c1"><span class="con-code">04-562</span></span><span class="con-seg con-c4" style="--grow:3"></span><span class="con-seg con-c5" style="--grow:6"></span><span class="con-seg con-c2" style="--grow:0.6"></span><span class="con-elbow con-elbow--tr con-elbow--thin con-c3"></span></div>
+      <div class="con-rail">
+        <div class="con-tabs con-tabs--rail" role="tablist" aria-orientation="vertical" aria-label="Account" data-demo="tabs">
+          <button class="con-tab con-c3" type="button" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="true" style="--tall:88px">Profile<span class="con-code" aria-hidden="true">04-907</span></button>
+          <button class="con-tab con-c5" type="button" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" tabindex="-1" style="--tall:64px">Security<span class="con-code" aria-hidden="true">04-233</span></button>
+          <button class="con-tab con-c4" type="button" role="tab" id="tab-notifications" aria-controls="panel-notifications" aria-selected="false" tabindex="-1" style="--tall:76px">Notifications<span class="con-code" aria-hidden="true">04-618</span></button>
+          <button class="con-tab con-c1" type="button" role="tab" id="tab-billing" aria-selected="false" aria-disabled="true" tabindex="-1" style="--tall:64px">Billing<span class="con-code" aria-hidden="true">04-774</span></button>
         </div>
-        <span class="con-elbow con-elbow--tr con-elbow--thin con-c3"></span></div>
-      <div class="con-rail" aria-hidden="true"><span class="con-block con-c3" style="--grow:5"><span class="con-code">04-907</span></span><span class="con-block con-c5" style="--grow:1.2"><span class="con-code">04-233</span></span><span class="con-block con-c4" style="--grow:3"><span class="con-code">04-618</span></span><span class="con-block con-c1" style="--grow:0.5"><span class="con-code">04-774</span></span><span class="con-block con-c2" style="--grow:4"><span class="con-code">05-120</span></span><span class="con-block con-c3" style="--grow:2"><span class="con-code">05-386</span></span></div>
+        <span class="con-block con-c2" aria-hidden="true" style="--grow:4"><span class="con-code">05-120</span></span><span class="con-block con-c5" aria-hidden="true" style="--grow:0.7"><span class="con-code">05-274</span></span><span class="con-block con-c3" aria-hidden="true" style="--grow:2.5"><span class="con-code">05-386</span></span>
+      </div>
       <div class="con-main">
         <div role="tabpanel" id="panel-security" aria-labelledby="tab-security" tabindex="0" hidden>Placeholder for the security settings.</div>
         <div role="tabpanel" id="panel-notifications" aria-labelledby="tab-notifications" tabindex="0" hidden>Placeholder for the notification settings.</div>

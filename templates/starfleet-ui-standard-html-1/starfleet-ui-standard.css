@@ -254,8 +254,8 @@
 /* ---------- Navigation ---------- */
 .con-nav__link { --c: var(--con-3); }
 /* Current and chosen things change shape as well: the current block has a cap beside it, the chosen tab hangs lower */
-.con-nav__link::after { content: ""; position: absolute; left: calc(100% + var(--con-gap)); top: 0; bottom: 0; width: 18px; border-radius: 0 18px 18px 0; background: var(--con-on); opacity: 0; scale: 0 1; transform-origin: left; transition: scale var(--con-move) var(--con-ease), opacity var(--con-press); }
-.con-nav__link[aria-current]::after { opacity: 1; scale: 1 1; transition-delay: calc(var(--con-beat) * 4); }
+.con-nav__link::after, .con-tabs--rail .con-tab::after { content: ""; position: absolute; left: calc(100% + var(--con-gap)); top: 0; bottom: 0; width: 18px; border-radius: 0 18px 18px 0; background: var(--con-on); opacity: 0; scale: 0 1; transform-origin: left; transition: scale var(--con-move) var(--con-ease), opacity var(--con-press); }
+.con-nav__link[aria-current]::after, .con-tabs--rail .con-tab[aria-selected="true"]::after { opacity: 1; scale: 1 1; transition-delay: calc(var(--con-beat) * 4); }
 .con-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; list-style: none; }
 .con-dot { flex: none; display: inline-block; width: 9px; height: 11px; background: var(--con-4); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 .con-link { margin: 0 -3px; padding: 1px 3px; color: var(--con-6); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: background-color var(--con-quick), color var(--con-quick), var(--con-ring-in); }
@@ -266,6 +266,11 @@
 .con-tab { --c: var(--con-4); flex: 1 1 auto; display: flex; align-items: flex-end; justify-content: flex-end; height: var(--con-beam); padding: 0 12px 9px; font: 400 var(--con-size-button)/1 var(--con-display); letter-spacing: .04em; white-space: nowrap; }
 .con-tab[aria-selected="true"] { height: calc(var(--con-beam) + 16px); padding-bottom: 12px; }
 .con-tab[aria-disabled="true"] { background: var(--con-dim); color: var(--con-soft); cursor: not-allowed; }
+/* Tabs that are the blocks of a rail. The label is at the top right, the code where a block has it.
+   The chosen one has a cap beside it, like a current link */
+.con-tabs--rail { flex: none; flex-direction: column; }
+.con-tabs--rail .con-tab { flex: none; flex-direction: column; justify-content: space-between; height: var(--tall, 64px); padding: 9px 10px 8px; }
+.con-rail:has(> .con-tabs--rail) + .con-main { padding-left: calc(var(--con-pad) + 6px); }
 .con-pagination { display: flex; flex-wrap: wrap; gap: var(--con-gap); margin-top: 22px; }
 .con-page-btn { --c: var(--con-5); min-width: 46px; height: 38px; padding: 0 12px 6px; display: inline-flex; align-items: flex-end; justify-content: flex-end; font: 400 var(--con-size-label)/1 var(--con-display); letter-spacing: .04em; white-space: nowrap; }
 .con-page-btn[aria-current] { min-width: 66px; }
@@ -536,6 +541,8 @@ dialog.con-dialog[open]::backdrop { opacity: 1; }
 .con-tab[data-con-fx~="in"] { animation: con-tab-in var(--con-move) var(--con-ease); }
 .con-tab[data-con-fx~="out"] { animation: con-tab-out var(--con-move) var(--con-ease); }
 .con .con-tab[data-con-fx~="out"]::before { top: -13px; }
+.con-tabs--rail .con-tab[data-con-fx] { animation: none; }
+.con .con-tabs--rail .con-tab[data-con-fx~="out"]::before { top: 0; }
 @keyframes con-tab-in { from { translate: 0 -16px; clip-path: inset(16px -8px -8px); } to { translate: 0 0; clip-path: inset(0 -8px -8px); } }
 @keyframes con-tab-out { from { translate: 0 13px; box-shadow: 0 -13px 0 var(--c); clip-path: inset(-13px -8px -8px); } to { translate: 0 0; box-shadow: 0 -13px 0 var(--c); clip-path: inset(0 -8px -8px); } }
 /* After a click the light runs once along the block; a frame answers with one soft pass */
@@ -589,7 +596,7 @@ dialog.con-dialog [data-con-fx~="sweep"]::before { animation-name: con-sweep; }
   .con-page { padding: 12px 10px; }
   .con-footer { --con-elbow: 84px; }
   .con-frame--nav { --con-rail: 88px; --con-r-out: 56px; --con-elbow: 100px; --con-pad: 26px; }
-  .con-nav__link::after { width: 10px; }
+  .con-nav__link::after, .con-tabs--rail .con-tab::after { width: 10px; }
   .con-frame--arch { grid-template-columns: var(--con-rail) minmax(0, 1fr); --con-rail-2: 0px; }
   .con-frame--arch > .con-main { padding-right: 0; }
   .con-frame--arch > .con-rail:not(:nth-child(2)), .con-frame--arch > .con-beam > .con-elbow--thin { display: none; }
@@ -599,6 +606,8 @@ dialog.con-dialog [data-con-fx~="sweep"]::before { animation-name: con-sweep; }
   .con-beam--tabs ~ .con-main { padding-top: 40px; }
   .con-beam--tabs ~ .con-rail { padding-top: 86px; }
   .con-tab { padding-left: 8px; padding-right: 8px; font-size: 20px; }
+  .con-tabs--rail .con-tab { padding: 9px 6px 8px; font-size: 17px; }
+  .con-rail:has(> .con-tabs--rail) + .con-main { padding-left: var(--con-pad); }
   .con-form { gap: 18px 16px; }
   .con-bar--app { --con-beam: 36px; }
 }

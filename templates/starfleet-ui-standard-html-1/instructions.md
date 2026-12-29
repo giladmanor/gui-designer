@@ -39,6 +39,14 @@ Start from a frame. This one has its rail on the left and a title in its top bea
 - Put frames under each other without other content between them: one with a beam at the bottom, the next with a beam at the top. The two elbows, back to back, divide the page. Change sides now and then.
 - `--grow` sets the length of a segment or the height of a block. Use uneven numbers, such as 5, .5 and 2.
 - The rail can work: put the main navigation in it as `a.con-block.con-nav__link`, in a `.con-frame--nav`.
+- Tabs are the blocks of a rail too. Put this first in the rail of a `.con-frame--nav`, and decorative blocks, each with `aria-hidden="true"`, below it:
+  ```html
+  <div class="con-tabs con-tabs--rail" role="tablist" aria-orientation="vertical" aria-label="Account">
+    <button class="con-tab con-c3" type="button" role="tab" id="tab-a" aria-controls="panel-a" aria-selected="true" style="--tall:88px">Profile<span class="con-code" aria-hidden="true">04-907</span></button>
+    <button class="con-tab con-c5" type="button" role="tab" id="tab-b" aria-controls="panel-b" aria-selected="false" tabindex="-1" style="--tall:64px">Security<span class="con-code" aria-hidden="true">04-233</span></button>
+  </div>
+  ```
+  For tabs from side to side, put a `.con-tabs` without `--rail`, `aria-orientation`, `--tall` and codes in a `.con-beam.con-beam--tabs`, between two elbows.
 - Small groups inside a frame get a `.con-bar` with a title. Do not put a frame in a frame, except a dialog.
 - `manifest.md` lists every component, its variants and an example. Copy the markup from `demo.html`.
 
@@ -94,6 +102,6 @@ Start from a frame. This one has its rail on the left and a title in its top bea
 
 ## Accessibility
 - Keep the ARIA attributes of the demo; the styles use them. State is shown by shape or a sign as well as colour.
-- Decorative rails get `aria-hidden="true"`. A rail with links in it is a `<nav>`, without it.
+- Decorative rails get `aria-hidden="true"`. A rail with links in it is a `<nav>`, without it. In a rail with tabs, only the decorative blocks get it.
 - With reduced motion the spinner stands still, so keep a word beside it.
 - At 700 px and less the rails are thin and their codes hidden, except in `.con-frame--nav`. Labels of tabs, navigation and pages do not wrap: keep them short.

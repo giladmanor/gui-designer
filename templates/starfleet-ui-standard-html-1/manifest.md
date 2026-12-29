@@ -88,7 +88,8 @@ keyboard focus states; only further states are listed.
 |---|---|---|---|---|
 | Navigation | `.con-block.con-nav__link` in a `.con-rail` | current: `aria-current="page"`, light with a cap beside it | `--grow`, `--min`, colour | `nav` |
 | Breadcrumb | `.con-breadcrumb` with `.con-dot` | `aria-current="page"` | | `breadcrumb` |
-| Tabs | `.con-tabs` with `.con-tab`, in a `.con-beam--tabs` | `aria-selected` (light and longer), `aria-disabled` | colours | `tabs` |
+| Tabs in a rail | `.con-tabs.con-tabs--rail` with `.con-tab`, first in the `.con-rail` of a `.con-frame--nav`, with `aria-orientation="vertical"` | `aria-selected` (light with a cap beside it), `aria-disabled` | `--tall` (height, 64px or more with a code), colours; the label is at the top right, a `.con-code` after it at the bottom right | `tabs` |
+| Tabs in a beam | `.con-tabs` with `.con-tab`, in a `.con-beam--tabs` | `aria-selected` (light and longer), `aria-disabled` | colours | in `instructions.md` |
 | Pagination | `.con-pagination`, `.con-page-btn` | `aria-current="page"` (light and wider), `disabled` | | `pagination` |
 
 ### Buttons and fields
@@ -136,7 +137,7 @@ The state changes at once, and the motion follows it. "CSS" needs no script; "sc
 | Hover | the light eases up; on a field, primary or danger button the cap moves off a little, a beat later | CSS |
 | Press, click | a small dip; after a click the light runs once along a button, a block in a field, a menu item or an accordion head | CSS; script |
 | Focus | the ring is there at once and closes in from 7 to 2 px | CSS |
-| Tab, navigation, page, segmented control, sorted column | the light goes from the old block to the new one. Tabs also go down and up, the cap or cut of the new block follows | script |
+| Tab, navigation, page, segmented control, sorted column | the light goes from the old block to the new one. Tabs in a beam also go down and up, the cap or cut of the new block follows | script |
 | Tab, navigation, page | one soft pass of light over the bars of the `.con-frame` around it | script |
 | Tab panel | bars, fields and groups come in one after another | script |
 | Checkbox, radio, switch | the mark wipes in, the dot grows, the knob slides | CSS |
@@ -163,7 +164,7 @@ The script puts `data-con-fx` on elements while an effect runs, `data-con-live` 
 | Attribute or role | Effect |
 |---|---|
 | `data-con-mode="blue"` and the other modes | On a radio input or button: sets `data-mode` on `<html>` |
-| `role="tablist"` | Tabs with click and arrow keys; `aria-controls` names the panel |
+| `role="tablist"` | Tabs with click and arrow keys (up and down with `aria-orientation="vertical"`, else left and right); `aria-controls` names the panel |
 | `data-con-reveal` | Shows and hides the password in the same `.con-box` |
 | `data-con-step="-1"`, `"1"` | Steps the number in the same `.con-box` |
 | `data-con-value-of="ID"`, `data-con-unit` | Shows the value of a control in an `<output>` |
