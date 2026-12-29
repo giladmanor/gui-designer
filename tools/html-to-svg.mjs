@@ -10,7 +10,11 @@
 //                                 states on, off, mixed, selected and disabled
 //   ::before, ::after             <use> of #CLASS-before or -after, or else <rect class="mu-before">, if positioned
 //   control                       role, tabindex, ARIA states and a <rect class="mu-ring"> for its focus
+//   ::after with --cut: 1         not drawn, but taken out of the box: the inside of an elbow. Box and cut have one round corner each
 //   data-demo, else id            the id of the group. A hidden tab panel is kept with display="none"
+// Custom properties of the page can say what the tool cannot see: --range-thumb, --range-track and --range-round (sizes of a
+// slider, else 30, 15 and 7.5 px) and --ring (distance of the focus ring, which then
+// has the corners of the control).
 // The prefix (here mu) is the one of the class on <body>. Inline <svg> is copied.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { openChrome } from "./lib/chrome.mjs";
@@ -67,6 +71,15 @@ const CONVERT = (symbolList) => {
     if (r.every((v) => v === r[0])) return `<rect class="${cls}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"${r[0] ? ` rx="${n(r[0])}"` : ""}${extra}/>`;
     const arc = (v, dx, dy) => (v ? `a${n(v)} ${n(v)} 0 0 1 ${n(dx)} ${n(dy)}` : "");
     return `<path class="${cls}" d="M${n(x + r[0])} ${n(y)}h${n(w - r[0] - r[1])}${arc(r[1], r[1], r[1])}v${n(h - r[1] - r[2])}${arc(r[2], -r[2], r[2])}h${n(r[2] + r[3] - w)}${arc(r[3], -r[3], -r[3])}v${n(r[0] + r[3] - h)}${arc(r[0], r[0], -r[0])}z"${extra}/>`;
+  }
+  // An elbow: the box, with one round outer corner, less its ::after, which has the round inner corner
+  function elbow(cls, x, y, w, h, s, cut) {
+    const corner = ["TopLeft", "TopRight", "BottomRight", "BottomLeft"].find((c) => parseFloat(s[`border${c}Radius`])) || "TopLeft";
+    const R = parseFloat(s[`border${corner}Radius`]) || 0, r = parseFloat(cut[`border${corner}Radius`]) || 0;
+    const right = corner.endsWith("Right"), low = corner.startsWith("Bottom");
+    const rail = parseFloat(right ? cut.right : cut.left), beam = parseFloat(low ? cut.bottom : cut.top);
+    const X = (v) => n(right ? x + w - v : x + v), Y = (v) => n(low ? y + h - v : y + v), turn = right === low ? 1 : 0;
+    return `<path class="${cls}" d="M${X(0)} ${Y(h)}V${Y(R)}A${n(R)} ${n(R)} 0 0 ${turn} ${X(R)} ${Y(0)}H${X(w)}V${Y(beam)}H${X(rail + r)}A${n(r)} ${n(r)} 0 0 ${1 - turn} ${X(rail)} ${Y(beam + r)}V${Y(h)}z"/>`;
   }
   const use = (id, x, y, w, h) => `<use href="#${id}" x="${n(x)}" y="${n(y)}" width="${n(w)}" height="${n(h)}"/>`;
 
@@ -183,23 +196,25 @@ const CONVERT = (symbolList) => {
       if (c.nodeType === 1) { const k = style(c); kids.push([k.position === "static" ? 0 : parseInt(k.zIndex) || 0, walk(c, at, me, deep)]); }
       else if (c.nodeType === 3 && c.data.trim() && !unseen && !e.matches("select, textarea")) kids.push([0, lines(c, s).map((l) => write(l, e, me, at, deep, isPainted || symbol ? r : null))]);
     }
-    const body = [];
+    const body = [], cut = isPainted && style(e, "::after").getPropertyValue("--cut") && style(e, "::after");
     if (symbol) body.push(deep + use(symbol, r.x - at.x, r.y - at.y, r.width, r.height));
     if (e.type === "range") {
-      const part = (e.value - (e.min || 0)) / ((e.max || 100) - (e.min || 0)), size = 30, mid = r.height / 2, x = part * (r.width - size);
+      const part = (e.value - (e.min || 0)) / ((e.max || 100) - (e.min || 0)), own = (k, d) => parseFloat(s.getPropertyValue(k)) || (s.getPropertyValue(k) ? 0 : d);
+      const size = own("--range-thumb", 30), thick = own("--range-track", 15), round = own("--range-round", 7.5), mid = r.height / 2, x = part * (r.width - size);
       body.push(`${deep}<rect class="${prefix}-hit" x="0" y="0" width="${n(r.width)}" height="${n(r.height)}" rx="${n(r.height / 2)}"/>`,
-        `${deep}<rect class="${prefix}-range__track" x="0.5" y="${n(mid - 7.5)}" width="${n(r.width - 1)}" height="15" rx="7.5"/>`,
-        `${deep}<rect class="${prefix}-range__fill" x="0.5" y="${n(mid - 7.5)}" width="${n(x + size / 2)}" height="15" rx="7.5"/>`,
+        `${deep}<rect class="${prefix}-range__track" x="0.5" y="${n(mid - thick / 2)}" width="${n(r.width - 1)}" height="${thick}" rx="${round}"/>`,
+        `${deep}<rect class="${prefix}-range__fill" x="0.5" y="${n(mid - thick / 2)}" width="${n(x + size / 2)}" height="${thick}" rx="${round}"/>`,
         deep + use(`${prefix}-range-thumb`, x, mid - size / 2, size, size));
-    } else if (e.type === "color") body.push(`${deep}<circle class="${prefix}-swatch__ball" cx="${n(r.width / 2)}" cy="${n(r.height / 2)}" r="${n(r.width / 2 - .5)}" fill="${e.value}"/>`);
+    } else if (e.type === "color" && !parseFloat(s.borderTopLeftRadius)) body.push(`${deep}<rect class="${prefix}-swatch__ball" width="${n(r.width)}" height="${n(r.height)}" fill="${e.value}"/>`);
+    else if (e.type === "color") body.push(`${deep}<circle class="${prefix}-swatch__ball" cx="${n(r.width / 2)}" cy="${n(r.height / 2)}" r="${n(r.width / 2 - .5)}" fill="${e.value}"/>`);
     else if (isPainted) {
-      const zero = shape(`${prefix}-face`, r.x - at.x, r.y - at.y, r.width, r.height, s);
+      const zero = cut ? elbow(`${prefix}-face`, r.x - at.x, r.y - at.y, r.width, r.height, s, cut) : shape(`${prefix}-face`, r.x - at.x, r.y - at.y, r.width, r.height, s);
       const line = s.borderTopWidth === "0px" && parseFloat(s.borderBottomWidth) > 2;
       body.push(deep + (line ? `<rect class="${prefix}-face" x="0" y="${n(r.height - parseFloat(s.borderBottomWidth))}" width="${n(r.width)}" height="${n(parseFloat(s.borderBottomWidth))}" rx="4"/>` : zero));
     }
     // ::before comes before the content and ::after behind it, and a negative z-index puts either under it
     const level = (which) => { const p = style(e, `::${which}`); return p.position === "static" ? 0 : parseInt(p.zIndex) || 0; };
-    const before = symbol ? "" : pseudo(e, "before", at), after = symbol ? "" : pseudo(e, "after", at);
+    const before = symbol ? "" : pseudo(e, "before", at), after = symbol || cut ? "" : pseudo(e, "after", at);
     if (before) kids.unshift([level("before"), [deep + before]]);
     if (after) kids.push([level("after"), [deep + after]]);
     kids.filter(([z]) => z < 0).sort((a, b) => a[0] - b[0]).forEach(([, k]) => body.push(...k));
@@ -211,11 +226,14 @@ const CONVERT = (symbolList) => {
     kids.filter(([z]) => z > 0).forEach(([, k]) => body.push(...k));
     if (!body.length) return [];
 
-    const holdsBareInput = isPainted && [...e.children].some((c) => c.matches("input") && !painted(style(c)));
-    if ((focusable && !e.matches("input:not([type=range], [type=checkbox], [type=radio], [type=color])") || focusable && (isPainted || symbol)) || holdsBareInput || inner && !off) {
-      const small = Math.min(parseFloat(s.borderTopLeftRadius) || 0, r.height / 2, r.width / 2), gap = 3.5;
-      const inset = e.matches("[role=tab]") ? -1.5 : gap;
-      body.push(`${deep}<rect class="${prefix}-ring" x="${n(r.x - at.x - inset)}" y="${n(r.y - at.y - inset)}" width="${n(r.width + 2 * inset)}" height="${n(r.height + 2 * inset)}" rx="${n(Math.max(4, small + inset))}"/>`);
+    const holdsBareInput = isPainted && [...e.children].some((c) => c.matches("input, select, textarea") && !painted(style(c)));
+    const bareInBox = e.matches("select, textarea") && !isPainted && painted(style(e.parentElement));   // its box has the ring
+    if ((focusable && !bareInBox && !e.matches("input:not([type=range], [type=checkbox], [type=radio], [type=color])") || focusable && (isPainted || symbol)) || holdsBareInput || inner && !off) {
+      const small = Math.min(parseFloat(s.borderTopLeftRadius) || 0, r.height / 2, r.width / 2), gap = parseFloat(s.getPropertyValue("--ring")) || 3.5;
+      const inset = e.matches("[role=tab]") && !s.getPropertyValue("--ring") ? -1.5 : gap;
+      const ring = s.getPropertyValue("--ring") && ["TopLeft", "TopRight", "BottomRight", "BottomLeft"].map((c) => [`border${c}Radius`, parseFloat(s[`border${c}Radius`]) || 0]);
+      if (ring) body.push(deep + shape(`${prefix}-ring`, r.x - at.x - inset, r.y - at.y - inset, r.width + 2 * inset, r.height + 2 * inset, { borderTopStyle: "none", ...Object.fromEntries(ring.map(([k, v]) => [k, v && Math.min(v, r.width / 2, r.height / 2) + inset])) }));
+      else body.push(`${deep}<rect class="${prefix}-ring" x="${n(r.x - at.x - inset)}" y="${n(r.y - at.y - inset)}" width="${n(r.width + 2 * inset)}" height="${n(r.height + 2 * inset)}" rx="${n(Math.max(4, small + inset))}"/>`);
     }
     if (!group) return body;
 

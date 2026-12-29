@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" data-mode="warm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfleet UI Standard (HTML): component reference</title>
+<link rel="stylesheet" href="starfleet-ui-standard.css">
+<script src="starfleet-ui-standard.js" defer></script>
+<style>
+  /* Layout of this page only. Every component comes from starfleet-ui-standard.css. */
+  .cap { margin: 0 0 10px !important; font-size: 15px; color: var(--con-soft); }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 34px 40px; }
+  .wide { grid-column: 1 / -1; }
+  .grid > section { min-width: 0; }
+  .colours { display: grid; grid-template-columns: repeat(auto-fit, minmax(76px, 1fr)); gap: 6px; }
+  .colours > .con-block { height: 76px; font-size: var(--con-size-label) !important; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(92px, 1fr)); gap: 14px 8px; }
+  .icons > span { display: flex; align-items: center; gap: 8px; font-size: 15px; }
+  .corners { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 26px; --con-rail: 84px; --con-arm: 32px; --con-elbow: 96px; --con-r-out: 56px; --con-r-in: 22px; }
+  .corners > .con-beam { height: 96px; }
+  .tip-room { padding: 70px 0 0; }
+  @media (max-width: 700px) { #ref-bar { --con-beam: 26px; } #ref-bar > .con-avatar { font-size: 18px; } }
+</style>
+</head>
+<body class="con">
+<div class="con-page">
+  <header class="con-bar con-bar--app" id="ref-bar"><span class="con-cap con-cap--left con-c1"></span><span class="con-seg con-c1" style="--grow:8"></span><span class="con-seg con-c3" style="--grow:1"></span><h1 class="con-beam__title con-t5">Starfleet UI Standard</h1><span class="con-avatar" role="img" aria-label="Sample">AS</span></header>
+  <main class="con-frame">
+    <div class="con-beam"><span class="con-elbow con-elbow--tl con-c3"><span class="con-code">01-204</span></span><span class="con-seg con-c5" style="--grow:5"></span><span class="con-seg con-c1" style="--grow:0.5"></span><span class="con-seg con-c4" style="--grow:2.4"></span><span class="con-seg con-c3" style="--grow:6"></span></div>
+    <div class="con-rail" aria-hidden="true"><span class="con-block con-c5" style="--grow:1.5"><span class="con-code">01-377</span></span><span class="con-block con-c3" style="--grow:4"><span class="con-code">01-690</span></span><span class="con-block con-c1" style="--grow:0.6"><span class="con-code">02-015</span></span><span class="con-block con-c4" style="--grow:3"><span class="con-code">02-438</span></span><span class="con-block con-c2" style="--grow:1"><span class="con-code">02-751</span></span><span class="con-block con-c3" style="--grow:2"><span class="con-code">02-906</span></span><span class="con-block con-c5" style="--grow:3"><span class="con-code">03-142</span></span></div>
+    <div class="con-main con-stack">
+      <section id="ref-modes">
+        <p class="cap con-soft">data-mode on any element: warm, blue, gray, amber, red. This switch is a .con-segmented with data-con-mode</p>
+        <div class="con-segmented" role="radiogroup" aria-label="Colour mode"><label><input class="con-hidden" type="radio" name="mode" data-con-mode="warm" checked>warm</label><label><input class="con-hidden" type="radio" name="mode" data-con-mode="blue">blue</label><label><input class="con-hidden" type="radio" name="mode" data-con-mode="gray">gray</label><label><input class="con-hidden" type="radio" name="mode" data-con-mode="amber">amber</label><label><input class="con-hidden" type="radio" name="mode" data-con-mode="red">red</label></div>
+      </section>
+      <section id="ref-colours">
+        <p class="cap con-soft">.con-block with .con-c1 to .con-c7, .con-c0 (unlit), .con-good, .con-warn, .con-bad</p>
+        <div class="colours"><span class="con-block con-c1">c1</span><span class="con-block con-c2">c2</span><span class="con-block con-c3">c3</span><span class="con-block con-c4">c4</span><span class="con-block con-c5">c5</span><span class="con-block con-c6">c6</span><span class="con-block con-c7">c7</span><span class="con-block con-c0 con-soft">c0</span><span class="con-block con-good">good</span><span class="con-block con-warn">warn</span><span class="con-block con-bad">bad</span></div>
+      </section>
+      <div class="grid">
+      <section id="ref-elbows">
+        <p class="cap con-soft">.con-elbow--tl, --tr, --bl, --br in a .con-beam</p>
+        <div class="corners"><div class="con-beam"><span class="con-elbow con-elbow--tl con-c1"></span><span class="con-seg con-c5" style="--grow:1"></span></div><div class="con-beam"><span class="con-seg con-c2" style="--grow:1"></span><span class="con-elbow con-elbow--tr con-c4"></span></div><div class="con-beam con-beam--bottom"><span class="con-elbow con-elbow--bl con-c3"></span><span class="con-seg con-c1" style="--grow:1"></span></div><div class="con-beam con-beam--bottom"><span class="con-seg con-c3" style="--grow:1"></span><span class="con-elbow con-elbow--br con-c5"></span></div></div>
+      </section>
+      <section id="ref-bars">
+        <p class="cap con-soft">.con-bar with .con-beam__title, .con-seg, .con-cap; .con-data</p>
+        <div class="con-bar"><h2 class="con-beam__title" id="ref-bar-title">Title</h2><span class="con-seg con-c5" style="--grow:3"></span><span class="con-seg con-c4" style="--grow:1"></span><span class="con-cap con-c1"></span></div><div class="con-bar"><span class="con-cap con-cap--left con-c6"></span><span class="con-seg con-c6" style="--grow:1"></span><span class="con-beam__title con-t6">02-88</span><span class="con-seg con-c3" style="--grow:3"></span><span class="con-cap con-c3"></span></div><div class="con-data" aria-hidden="true"><pre class="con-t4">341926
+504362
+823656
+390231
+867163</pre><pre class="con-t2">1152
+1300
+3540
+6224
+9664</pre><pre class="con-t1">79887228
+38827393
+38974030
+49345988
+26777724</pre><pre class="con-t1">118
+945
+932
+154
+330</pre><pre class="con-t6">89718
+67002
+17522
+29124
+13257</pre><pre class="con-t4">9275605
+4865525
+2364073
+6841800
+5693359</pre><pre class="con-t1">1233
+6273
+1176
+2791
+3091</pre></div>
+      </section>
+      <section id="ref-type">
+        <p class="cap con-soft">.con-hero, .con-title, .con-code, body, .con-soft</p>
+        <p class="con-hero">Hero 92</p><p class="con-title" style="margin:12px 0 8px">Title in capitals</p><p class="con-code con-t6">Code 04-217</p><p>Body text in mixed case, <a class="con-link" href="#">a link</a></p><p class="con-soft">Second text</p>
+      </section>
+      <section id="ref-buttons">
+        <p class="cap con-soft">.con-btn, --primary, --danger, --text, --icon, --small, disabled, aria-busy</p>
+        <div class="con-row"><button class="con-btn con-btn--primary" type="button">Primary</button><button class="con-btn" type="button">Button</button><button class="con-btn con-btn--danger" type="button">Danger</button><button class="con-btn con-btn--text" type="button"><span class="con-dot"></span>Text</button><button class="con-btn con-btn--icon" type="button" aria-label="Edit"><span class="con-icon con-icon--edit"></span></button><button class="con-btn con-btn--small" type="button">Small</button><button class="con-btn con-btn--primary" type="button" disabled>Disabled</button><button class="con-btn con-btn--primary" type="button" aria-busy="true"><span class="con-spinner"><i></i><i></i><i></i></span>Busy</button></div>
+      </section>
+      <section id="ref-fields">
+        <p class="cap con-soft">.con-field, .con-label, .con-box, .con-input, .con-inset</p>
+        <div class="con-stack" style="gap:18px">
+          <div class="con-field"><label class="con-label" for="r-text"><span>Label</span></label><div class="con-box"><input class="con-input" id="r-text" value="Text"></div></div>
+          <div class="con-field"><label class="con-label" for="r-num"><span>Number</span></label><div class="con-box"><button class="con-inset" type="button" data-con-step="-1" aria-label="Less"><span class="con-icon con-icon--minus"></span></button><input class="con-input" id="r-num" type="number" value="8"><button class="con-inset" type="button" data-con-step="1" aria-label="More"><span class="con-icon con-icon--plus"></span></button></div></div>
+          <div class="con-field"><label class="con-label" for="r-bad"><span>Invalid</span></label><div class="con-box"><input class="con-input" id="r-bad" value="Text" aria-invalid="true"></div><p class="con-error"><span class="con-icon con-icon--alert"></span><span>What to do about it</span></p></div>
+        </div>
+      </section>
+      <section id="ref-choices">
+        <p class="cap con-soft">.con-choice with .con-check, .con-radio, .con-switch; .con-range</p>
+        <div class="con-row" style="gap:4px 26px"><label class="con-choice"><input class="con-check" type="checkbox" checked>On</label><label class="con-choice"><input class="con-check" type="checkbox">Off</label><label class="con-choice"><input class="con-check" type="checkbox" data-con-mixed>Partly</label><label class="con-choice"><input class="con-radio" type="radio" name="r" checked>On</label><label class="con-choice"><input class="con-radio" type="radio" name="r">Off</label><label class="con-choice"><input class="con-switch" type="checkbox" role="switch" checked>On</label><label class="con-choice"><input class="con-switch" type="checkbox" role="switch">Off</label></div>
+        <label class="con-label" for="r-range" style="margin-top:18px"><span>Slider</span><output class="con-note" data-con-value-of="r-range"></output></label><input class="con-range" id="r-range" type="range" value="40"><div class="con-scale" aria-hidden="true"><span>0</span><span>25</span><span>50</span><span>75</span><span>100</span></div>
+      </section>
+      <section id="ref-gauge">
+        <p class="cap con-soft">.con-gauge with ten .con-gauge__cell, .con-scale; .con-badge, .con-tag</p>
+        <span class="con-gauge__label" id="r-gauge">Gauge at <output data-con-value-of="r-range" data-con-unit="%"></output></span><div class="con-gauge" data-con-gauge-of="r-range" role="progressbar" aria-labelledby="r-gauge" aria-valuenow="40"><i class="con-gauge__cell is-on"></i><i class="con-gauge__cell is-on"></i><i class="con-gauge__cell is-on"></i><i class="con-gauge__cell is-on con-c7"></i><i class="con-gauge__cell"></i><i class="con-gauge__cell"></i><i class="con-gauge__cell"></i><i class="con-gauge__cell"></i><i class="con-gauge__cell"></i><i class="con-gauge__cell"></i></div><div class="con-scale" aria-hidden="true"><span>0</span><span>50</span><span>100</span></div>
+        <div class="con-row" style="margin-top:20px;gap:8px"><span class="con-badge">Badge</span><span class="con-badge con-good">Good</span><span class="con-badge con-warn">Warn</span><span class="con-tag"><span>Tag</span><button class="con-inset" type="button" aria-label="Remove Tag"><span class="con-icon con-icon--close"></span></button></span></div>
+      </section>
+      <section id="ref-bracket">
+        <p class="cap con-soft">.con-bracket around a .con-plot</p>
+        <div class="con-bracket con-c6"><svg class="con-plot" viewBox="0 0 400 170" aria-hidden="true"><g class="con-s4" stroke-width="2"><ellipse cx="200" cy="85" rx="150" ry="62"/><ellipse cx="200" cy="85" rx="96" ry="38"/></g><g class="con-s0" stroke-width="2"><path d="M20 85H380M200 8V162"/></g><circle class="con-f1" cx="200" cy="85" r="22"/><circle class="con-f6" cx="118" cy="65" r="9"/><circle class="con-f7" cx="326" cy="118" r="12"/><g class="con-s2" stroke-width="2"><path d="M118 65V22H72M326 118V148H354M212 73 244 22H292"/></g><g class="con-f2"><path d="M72 15l6 7-6 7-6-7zM354 141l6 7-6 7-6-7zM292 15l6 7-6 7-6-7z"/></g><g class="con-f6"><text x="24" y="29">41-7</text><text x="304" y="29">08-2</text><text x="366" y="155">63-5</text></g></svg></div>
+      </section>
+      <section id="ref-alert">
+        <p class="cap con-soft">.con-alert--info, --success, --warning, --error; .con-tip</p>
+        <div class="con-alert con-alert--warning" role="status"><span class="con-alert__cap"><span class="con-icon con-icon--alert"></span></span><p><b class="con-alert__title">Warning</b>Placeholder text.</p><span class="con-alert__end"></span></div><div class="tip-room"><span class="con-tip is-open">
+            <button class="con-btn con-btn--icon" type="button" aria-label="Copy" aria-describedby="r-tip"><span class="con-icon con-icon--copy"></span></button>
+            <span class="con-tooltip" role="tooltip" id="r-tip">Copied to clipboard</span>
+          </span></div>
+      </section>
+      <section id="ref-frame" class="wide">
+        <p class="cap con-soft">.con-frame with .con-beam, .con-rail of .con-block, .con-main. Also .con-frame--right and .con-frame--arch</p>
+        <div class="con-frame"><div class="con-beam"><span class="con-elbow con-elbow--tl con-c5"><span class="con-code">08-11</span></span><h2 class="con-beam__title con-t2">Frame</h2><span class="con-seg con-c2" style="--grow:3"></span><span class="con-seg con-c4" style="--grow:1"></span><span class="con-cap con-c4"></span></div><div class="con-rail"><span class="con-block con-c1" style="--grow:1"><span class="con-code">08-24</span></span></div><div class="con-main" style="min-height:300px">Contents of the frame. The rail is as high as they are.</div><div class="con-beam con-beam--bottom"><span class="con-elbow con-elbow--bl con-c3"><span class="con-code">08-37</span></span><span class="con-seg con-c3" style="--grow:1"></span><span class="con-seg con-c1" style="--grow:4"></span></div></div>
+      </section>
+      <section id="ref-icons" class="wide">
+        <p class="cap con-soft">.con-icon--NAME</p>
+        <div class="icons"><span><span class="con-icon con-icon--search"></span>search</span><span><span class="con-icon con-icon--eye"></span>eye</span><span><span class="con-icon con-icon--eye-off"></span>eye-off</span><span><span class="con-icon con-icon--calendar"></span>calendar</span><span><span class="con-icon con-icon--clock"></span>clock</span><span><span class="con-icon con-icon--chevron"></span>chevron</span><span><span class="con-icon con-icon--close"></span>close</span><span><span class="con-icon con-icon--minus"></span>minus</span><span><span class="con-icon con-icon--plus"></span>plus</span><span><span class="con-icon con-icon--upload"></span>upload</span><span><span class="con-icon con-icon--alert"></span>alert</span><span><span class="con-icon con-icon--info"></span>info</span><span><span class="con-icon con-icon--check"></span>check</span><span><span class="con-icon con-icon--edit"></span>edit</span><span><span class="con-icon con-icon--copy"></span>copy</span><span><span class="con-icon con-icon--trash"></span>trash</span><span><span class="con-icon con-icon--folder"></span>folder</span><span><span class="con-icon con-icon--sort"></span>sort</span></div>
+      </section>
+      </div>
+    </div>
+    <div class="con-beam con-beam--bottom"><span class="con-elbow con-elbow--bl con-c4"><span class="con-code">03-508</span></span><span class="con-seg con-c4" style="--grow:1"></span><span class="con-seg con-c1" style="--grow:4"></span><span class="con-seg con-c6" style="--grow:0.4"></span><span class="con-seg con-c3" style="--grow:3"></span><span class="con-cap con-c3"></span></div>
+  </main>
+</div>
+</body>
+</html>

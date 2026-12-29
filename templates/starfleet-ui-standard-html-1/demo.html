@@ -1,0 +1,376 @@
+<!doctype html>
+<html lang="en" data-mode="warm">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Starfleet UI Standard (HTML) demo: user profile</title>
+<link rel="stylesheet" href="starfleet-ui-standard.css">
+<script src="starfleet-ui-standard.js" defer></script>
+<style>
+  /* Layout of this page only. Every component comes from starfleet-ui-standard.css. */
+  .top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 30px; margin-bottom: 26px; }
+  .search { flex: 0 1 310px; }
+  .hero { display: grid; grid-template-columns: auto minmax(0, 1fr) minmax(0, 400px); align-items: center; gap: 24px 34px; }
+  .who { display: grid; gap: 14px; }
+  .readout { display: grid; gap: 22px; }
+  .readout .con-data { justify-content: space-between; }
+  .buttons { margin-top: 40px; }
+  .alerts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr)); gap: 16px 30px; }
+  .overlays { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 24px 40px; }
+  .overlays > div { min-height: 198px; } .tip-spot { margin: 76px 100px 0 0; }
+  .states { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 24px 22px; }
+  .states .con-btn { margin-top: 14px; }
+  @media (max-width: 1000px) { .hero { grid-template-columns: auto minmax(0, 1fr); } .readout { grid-column: 1 / -1; } }
+  @media (max-width: 700px) {
+    .hero { grid-template-columns: minmax(0, 1fr); } .readout .con-data > :nth-child(n + 5) { display: none; }
+    .search { flex-basis: 100%; }
+    .overlays { flex-direction: column; } .tip-spot { margin: 46px 0 0; }
+  }
+</style>
+</head>
+<body class="con">
+<div class="con-page">
+
+  <header class="con-bar con-bar--app" data-demo="app-bar">
+    <span class="con-cap con-cap--left con-c1"></span><span class="con-seg con-c1" style="--grow:9"></span><span class="con-seg con-c3" style="--grow:1"></span>
+    <span class="con-beam__title con-t5">Placeholder App</span>
+    <span class="con-avatar" role="img" aria-label="Alex Sample">AS</span>
+  </header>
+
+  <div class="con-frame con-frame--nav">
+    <nav class="con-rail" aria-label="Main" data-con-nav data-demo="nav">
+      <a class="con-block con-nav__link con-c4" href="#" style="--grow:1;--min:52px">Home</a>
+      <a class="con-block con-nav__link" href="#" style="--grow:1.7;--min:64px">Projects</a>
+      <a class="con-block con-nav__link" href="#" style="--grow:1.3;--min:58px" aria-current="page">Profile</a>
+      <a class="con-block con-nav__link con-c2" href="#" style="--grow:.6;--min:44px">Help</a>
+    </nav>
+    <div class="con-main">
+      <div class="top">
+        <div class="con-box search" role="search" data-demo="search"><span class="con-icon con-icon--search"></span><input class="con-input" type="search" placeholder="Search" aria-label="Search"></div>
+        <nav class="con-breadcrumb" aria-label="Breadcrumb" data-demo="breadcrumb">
+          <ol>
+            <li><a class="con-link" href="#">Home</a></li>
+            <li class="con-dot" aria-hidden="true"></li>
+            <li><a class="con-link" href="#">Account</a></li>
+            <li class="con-dot" aria-hidden="true"></li>
+            <li aria-current="page">Profile</li>
+          </ol>
+        </nav>
+      </div>
+      <section class="hero" id="summary" aria-labelledby="name">
+        <span class="con-avatar con-avatar--large" role="img" aria-label="Picture placeholder" data-demo="avatar"><svg viewBox="0 0 184 184" aria-hidden="true"><circle class="con-s1" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="79.5 423.2" stroke-dashoffset="0.0" transform="rotate(-90 92 92)"/><circle class="con-s3" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="24.2 478.5" stroke-dashoffset="-85.5" transform="rotate(-90 92 92)"/><circle class="con-s4" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="49.3 453.4" stroke-dashoffset="-115.6" transform="rotate(-90 92 92)"/><circle class="con-s5" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="109.6 393.0" stroke-dashoffset="-170.9" transform="rotate(-90 92 92)"/><circle class="con-s7" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="14.1 488.5" stroke-dashoffset="-286.5" transform="rotate(-90 92 92)"/><circle class="con-s2" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="39.2 463.4" stroke-dashoffset="-306.6" transform="rotate(-90 92 92)"/><circle class="con-s3" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="89.5 413.2" stroke-dashoffset="-351.9" transform="rotate(-90 92 92)"/><circle class="con-s6" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="49.3 453.4" stroke-dashoffset="-447.4" transform="rotate(-90 92 92)"/><circle class="con-s6" cx="92" cy="92" r="60" stroke-width="5" stroke-dasharray="145.8 231.2" stroke-dashoffset="0.0" transform="rotate(-90 92 92)"/><circle class="con-s1" cx="92" cy="92" r="60" stroke-width="5" stroke-dasharray="25.2 351.8" stroke-dashoffset="-150.8" transform="rotate(-90 92 92)"/><circle class="con-s4" cx="92" cy="92" r="60" stroke-width="5" stroke-dasharray="191.0 186.0" stroke-dashoffset="-181.0" transform="rotate(-90 92 92)"/></svg>AS</span>
+        <div class="who">
+          <div data-demo="heading">
+            <h1 class="con-hero" id="name">Alex Sample</h1>
+            <p style="margin-top:10px">Product designer, Example City</p>
+          </div>
+          <div class="con-row" style="gap:8px" data-demo="badges">
+            <span class="con-badge con-good">Active</span>
+            <span class="con-badge">Pro plan</span>
+            <span class="con-badge con-c1">3 new</span>
+          </div>
+        </div>
+        <div class="readout">
+          <div class="con-data" aria-hidden="true"><pre class="con-t4">341926
+504362
+823656
+390231
+867163</pre><pre class="con-t2">1152
+1300
+3540
+6224
+9664</pre><pre class="con-t1">79887228
+38827393
+38974030
+49345988
+26777724</pre><pre class="con-t1">118
+945
+932
+154
+330</pre><pre class="con-t6">89718
+67002
+17522
+29124
+13257</pre><pre class="con-t4">9275605
+4865525
+2364073
+6841800
+5693359</pre><pre class="con-t1">1233
+6273
+1176
+2791
+3091</pre></div>
+          <div data-demo="progress">
+            <span class="con-gauge__label" id="progress-label">Profile 70% complete</span>
+            <div class="con-gauge" role="progressbar" aria-labelledby="progress-label" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70"><i class="con-gauge__cell is-on"></i><i class="con-gauge__cell is-on"></i><i class="con-gauge__cell is-on"></i><i class="con-gauge__cell is-on"></i><i class="con-gauge__cell is-on"></i><i class="con-gauge__cell is-on"></i><i class="con-gauge__cell is-on con-c7"></i><i class="con-gauge__cell"></i><i class="con-gauge__cell"></i><i class="con-gauge__cell"></i></div>
+            <div class="con-scale" aria-hidden="true"><span>0</span><span>20</span><span>40</span><span>60</span><span>80</span><span>100</span></div>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="con-beam con-beam--bottom"><span class="con-elbow con-elbow--bl con-c3"><span class="con-code">03-118</span></span><span class="con-seg con-c5" style="--grow:5"></span><span class="con-seg con-c1" style="--grow:0.5"></span><span class="con-seg con-c4" style="--grow:2.4"></span><span class="con-seg con-c3" style="--grow:6"></span></div>
+  </div>
+
+  <main>
+    <div class="con-frame con-frame--arch">
+      <div class="con-beam con-beam--tabs"><span class="con-elbow con-elbow--tl con-c1"><span class="con-code">04-562</span></span>
+        <div class="con-tabs" role="tablist" aria-label="Account" data-demo="tabs">
+          <button class="con-tab" type="button" role="tab" id="tab-profile" aria-controls="panel-profile" aria-selected="true">Profile</button>
+          <button class="con-tab con-c5" type="button" role="tab" id="tab-security" aria-controls="panel-security" aria-selected="false" tabindex="-1">Security</button>
+          <button class="con-tab con-c2" type="button" role="tab" id="tab-notifications" aria-controls="panel-notifications" aria-selected="false" tabindex="-1">Notifications</button>
+          <button class="con-tab" type="button" role="tab" id="tab-billing" aria-selected="false" aria-disabled="true" tabindex="-1">Billing</button>
+        </div>
+        <span class="con-elbow con-elbow--tr con-elbow--thin con-c3"></span></div>
+      <div class="con-rail" aria-hidden="true"><span class="con-block con-c3" style="--grow:5"><span class="con-code">04-907</span></span><span class="con-block con-c5" style="--grow:1.2"><span class="con-code">04-233</span></span><span class="con-block con-c4" style="--grow:3"><span class="con-code">04-618</span></span><span class="con-block con-c1" style="--grow:0.5"><span class="con-code">04-774</span></span><span class="con-block con-c2" style="--grow:4"><span class="con-code">05-120</span></span><span class="con-block con-c3" style="--grow:2"><span class="con-code">05-386</span></span></div>
+      <div class="con-main">
+        <div role="tabpanel" id="panel-security" aria-labelledby="tab-security" tabindex="0" hidden>Placeholder for the security settings.</div>
+        <div role="tabpanel" id="panel-notifications" aria-labelledby="tab-notifications" tabindex="0" hidden>Placeholder for the notification settings.</div>
+        <form class="con-columns" role="tabpanel" id="panel-profile" aria-labelledby="tab-profile" novalidate onsubmit="return false">
+          <section id="personal" aria-labelledby="h-personal">
+          <div class="con-bar"><h2 class="con-beam__title" id="h-personal">Personal details</h2><span class="con-seg con-c5" style="--grow:4"></span><span class="con-seg con-c4" style="--grow:1"></span><span class="con-cap con-c1"></span></div>
+          <div class="con-form">
+            <div class="con-field con-field--wide" data-demo="text">
+              <label class="con-label" for="f-name"><span>Full name <span class="con-required" aria-hidden="true">*</span></span></label>
+              <div class="con-box"><input class="con-input" id="f-name" value="Alex Sample" autocomplete="off" required></div>
+            </div>
+            <div class="con-field con-field--wide" data-demo="email">
+              <label class="con-label" for="f-email"><span>Email</span></label>
+              <div class="con-box"><input class="con-input" id="f-email" type="email" value="alex@example.com" autocomplete="off" aria-describedby="f-email-help"></div>
+              <p class="con-help" id="f-email-help">We never share it.</p>
+            </div>
+            <div class="con-field" data-demo="password">
+              <label class="con-label" for="f-password"><span>Password</span></label>
+              <div class="con-box"><input class="con-input" id="f-password" type="password" value="placeholder" autocomplete="off"><button class="con-inset" type="button" data-con-reveal aria-label="Show password" aria-pressed="false"><span class="con-icon con-icon--eye"></span></button></div>
+            </div>
+            <div class="con-field" data-demo="tel">
+              <label class="con-label" for="f-tel"><span>Phone</span></label>
+              <div class="con-box"><input class="con-input" id="f-tel" type="tel" placeholder="000 000 0000" autocomplete="off"></div>
+            </div>
+            <div class="con-field con-field--wide" data-demo="url">
+              <label class="con-label" for="f-url"><span>Website</span></label>
+              <div class="con-box"><input class="con-input" id="f-url" type="url" value="not a link" autocomplete="off" aria-invalid="true" aria-errormessage="f-url-error" data-con-validate></div>
+              <p class="con-error" id="f-url-error"><span class="con-icon con-icon--alert"></span><span>Enter a full address, such as https://example.com</span></p>
+            </div>
+            <div class="con-field" data-demo="date">
+              <label class="con-label" for="f-date"><span>Date of birth</span></label>
+              <div class="con-box"><input class="con-input" id="f-date" type="date" value="1990-01-01"><span class="con-icon con-icon--calendar"></span></div>
+            </div>
+            <div class="con-field" data-demo="readonly">
+              <label class="con-label" for="f-id"><span>Member ID</span></label>
+              <div class="con-box"><input class="con-input" id="f-id" value="000-000" readonly></div>
+            </div>
+            <div class="con-field con-field--wide" data-demo="disabled-field">
+              <label class="con-label" for="f-company"><span>Company</span></label>
+              <div class="con-box"><input class="con-input" id="f-company" value="Set by your admin" disabled></div>
+            </div>
+            <div class="con-field con-field--wide" data-demo="textarea">
+              <label class="con-label" for="f-bio"><span>Bio</span><span class="con-note" data-con-count-of="f-bio"></span></label>
+              <div class="con-box"><textarea class="con-input" id="f-bio" rows="7" maxlength="160">Placeholder text about Alex. Replace it with a short introduction.</textarea></div>
+            </div>
+          </div>
+          </section>
+          <section id="preferences" aria-labelledby="h-preferences">
+          <div class="con-bar"><h2 class="con-beam__title" id="h-preferences">Preferences</h2><span class="con-seg con-c3" style="--grow:1"></span><span class="con-seg con-c4" style="--grow:5"></span><span class="con-cap con-c1"></span></div>
+          <div class="con-form">
+            <div class="con-field" data-demo="select">
+              <label class="con-label" for="f-country"><span>Country</span></label>
+              <div class="con-box con-select"><select class="con-input" id="f-country"><option>Example Land</option><option>Sample Island</option><option>Placeholder Republic</option></select><span class="con-inset"><span class="con-icon con-icon--chevron"></span></span></div>
+            </div>
+            <div class="con-field" data-demo="combobox">
+              <label class="con-label" for="f-zone"><span>Time zone</span></label>
+              <div class="con-box">
+                <input class="con-input" id="f-zone" role="combobox" aria-controls="f-zone-list" aria-expanded="false" aria-autocomplete="list" autocomplete="off" value="UTC+00:00">
+                <button class="con-inset" type="button" tabindex="-1" aria-label="Show time zones"><span class="con-icon con-icon--chevron"></span></button>
+                <div class="con-listbox" id="f-zone-list" role="listbox" aria-label="Time zones" hidden>
+                  <div role="option" id="zone-1">UTC-08:00</div>
+                  <div role="option" id="zone-2">UTC-05:00</div>
+                  <div role="option" id="zone-3">UTC+00:00</div>
+                  <div role="option" id="zone-4">UTC+01:00</div>
+                  <div role="option" id="zone-5">UTC+05:30</div>
+                  <div role="option" id="zone-6">UTC+09:00</div>
+                </div>
+              </div>
+            </div>
+            <div class="con-field con-field--wide" data-demo="multiselect">
+              <label class="con-label" for="f-skills"><span>Skills</span></label>
+              <div class="con-box con-tags">
+                <span class="con-tag"><span>Research</span><button class="con-inset" type="button" aria-label="Remove Research"><span class="con-icon con-icon--close"></span></button></span>
+                <span class="con-tag"><span>Prototyping</span><button class="con-inset" type="button" aria-label="Remove Prototyping"><span class="con-icon con-icon--close"></span></button></span>
+                <span class="con-tag"><span>Writing</span><button class="con-inset" type="button" aria-label="Remove Writing"><span class="con-icon con-icon--close"></span></button></span>
+                <input class="con-input" id="f-skills" placeholder="Add a skill" autocomplete="off">
+              </div>
+            </div>
+            <div class="con-field" data-demo="number">
+              <label class="con-label" for="f-hours"><span>Weekly hours</span></label>
+              <div class="con-box"><button class="con-inset" type="button" data-con-step="-1" aria-label="Fewer hours"><span class="con-icon con-icon--minus"></span></button><input class="con-input" id="f-hours" type="number" value="32" min="0" max="60"><button class="con-inset" type="button" data-con-step="1" aria-label="More hours"><span class="con-icon con-icon--plus"></span></button></div>
+            </div>
+            <div class="con-field" data-demo="range">
+              <label class="con-label" for="f-size"><span>Text size</span><output class="con-note" data-con-value-of="f-size" data-con-unit=" px"></output></label>
+              <input class="con-range" id="f-size" type="range" min="12" max="24" value="16">
+              <div class="con-scale" aria-hidden="true"><span>12</span><span>15</span><span>18</span><span>21</span><span>24</span></div>
+            </div>
+            <div class="con-field" data-demo="color">
+              <label class="con-label" for="f-color"><span>Accent colour</span></label>
+              <div class="con-box"><input class="con-swatch" id="f-color" type="color" value="#ff9d1e"><output for="f-color" data-con-value-of="f-color"></output></div>
+            </div>
+            <div class="con-field" data-demo="time">
+              <label class="con-label" for="f-time"><span>Daily summary at</span></label>
+              <div class="con-box"><input class="con-input" id="f-time" type="time" value="09:00"><span class="con-icon con-icon--clock"></span></div>
+            </div>
+            <div class="con-field con-field--wide" data-demo="file">
+              <span class="con-label">Profile picture</span>
+              <label class="con-bracket con-drop">
+                <span class="con-icon con-icon--upload"></span>
+                <span><b class="con-t1">Choose a file</b> or drop it here<br><span class="con-soft" data-con-file>No file chosen</span></span>
+                <input class="con-hidden" type="file" accept="image/*" aria-label="Profile picture">
+              </label>
+            </div>
+            <fieldset class="con-choices" data-demo="radio">
+              <legend class="con-legend">Visibility</legend>
+              <label class="con-choice"><input class="con-radio" type="radio" name="visibility">Public</label>
+              <label class="con-choice"><input class="con-radio" type="radio" name="visibility" checked>Team only</label>
+              <label class="con-choice"><input class="con-radio" type="radio" name="visibility">Private</label>
+            </fieldset>
+            <fieldset class="con-choices" data-demo="checkbox">
+              <legend class="con-legend">Email me about</legend>
+              <label class="con-choice"><input class="con-check" type="checkbox" checked>Comments</label>
+              <label class="con-choice"><input class="con-check" type="checkbox">Mentions</label>
+              <label class="con-choice"><input class="con-check" type="checkbox" data-con-mixed>All updates</label>
+              <label class="con-choice"><input class="con-check" type="checkbox" disabled>Offers</label>
+            </fieldset>
+            <div class="con-choices" data-demo="switch">
+              <label class="con-choice"><input class="con-switch" type="checkbox" role="switch" checked>Two-step sign-in</label>
+              <label class="con-choice"><input class="con-switch" type="checkbox" role="switch">Beta features</label>
+            </div>
+            <fieldset data-demo="segmented">
+              <legend class="con-legend">Theme</legend>
+              <div class="con-segmented"><label><input class="con-hidden" type="radio" name="theme">Light</label><label><input class="con-hidden" type="radio" name="theme">Dark</label><label><input class="con-hidden" type="radio" name="theme" checked>Auto</label></div>
+            </fieldset>
+          </div>
+          </section>
+        </form>
+        <section class="buttons" id="buttons" aria-labelledby="h-buttons">
+          <div class="con-bar"><h2 class="con-beam__title" id="h-buttons">Buttons</h2><span class="con-seg con-c2" style="--grow:1"></span><span class="con-seg con-c3" style="--grow:7"></span><span class="con-seg con-c5" style="--grow:2"></span><span class="con-cap con-c1"></span></div>
+          <div class="con-row">
+            <button class="con-btn con-btn--primary" type="button" data-con-busy="Saving" data-con-done="1600" data-demo="button-primary">Save changes</button>
+            <button class="con-btn" type="button" data-demo="button-secondary">Cancel</button>
+            <button class="con-btn con-btn--text" type="button" data-demo="button-text"><span class="con-dot"></span>Reset to defaults</button>
+            <button class="con-btn con-btn--danger" type="button" data-con-open="modal" data-demo="button-danger">Delete account</button>
+            <button class="con-btn con-btn--icon" type="button" aria-label="Edit profile" data-demo="button-icon"><span class="con-icon con-icon--edit"></span></button>
+            <button class="con-btn con-btn--primary" type="button" disabled data-demo="button-disabled">Publish</button>
+            <button class="con-btn con-btn--primary" type="button" aria-busy="true" data-demo="button-loading"><span class="con-spinner"><i></i><i></i><i></i></span>Saving</button>
+          </div>
+        </section>
+      </div>
+      <div class="con-rail con-rail--thin" aria-hidden="true"><span class="con-block con-c4" style="--grow:3"></span><span class="con-block con-c3" style="--grow:7"></span><span class="con-block con-c6" style="--grow:0.7"></span><span class="con-block con-c5" style="--grow:5"></span></div>
+      <div class="con-beam con-beam--bottom"><span class="con-elbow con-elbow--bl con-c3"><span class="con-code">05-441</span></span><span class="con-seg con-c3" style="--grow:3"></span><span class="con-seg con-c6" style="--grow:0.4"></span><span class="con-seg con-c1" style="--grow:5"></span><span class="con-seg con-c4" style="--grow:2"></span><span class="con-cap con-c4"></span></div>
+    </div>
+
+    <section class="con-frame con-frame--right" id="sessions" aria-labelledby="h-sessions">
+      <div class="con-beam"><span class="con-cap con-cap--left con-c5"></span><span class="con-seg con-c5" style="--grow:2"></span><h2 class="con-beam__title" id="h-sessions">Recent sessions</h2><span class="con-seg con-c2" style="--grow:0.5"></span><span class="con-seg con-c4" style="--grow:4"></span><span class="con-elbow con-elbow--tr con-c5"><span class="con-code">06-029</span></span></div>
+      <div class="con-main">
+      <div class="con-table-wrap" tabindex="0" role="region" aria-labelledby="h-sessions">
+        <table class="con-table" data-demo="table">
+          <thead class="con-table__head"><tr>
+            <th scope="col"><span class="con-cell con-c4"><label class="con-choice"><input class="con-check" type="checkbox" data-con-all aria-label="Select all sessions"><span>Select</span></label></span></th>
+            <th scope="col"><button class="con-sort" type="button">Device<span class="con-icon con-icon--sort"></span></button></th>
+            <th scope="col"><button class="con-sort con-c2" type="button">Place<span class="con-icon con-icon--sort"></span></button></th>
+            <th scope="col" aria-sort="descending"><button class="con-sort" type="button">Last active<span class="con-icon con-icon--sort"></span></button></th>
+            <th scope="col"><button class="con-sort con-c5" type="button">Status<span class="con-icon con-icon--sort"></span></button></th>
+            <th scope="col"><span class="con-cell">Actions</span></th>
+          </tr></thead>
+          <tbody>
+            <tr class="con-line-row"><td><label class="con-choice"><input class="con-check" type="checkbox" aria-label="Select Example laptop"></label></td><th class="con-t2" scope="row">Example laptop</th><td class="con-t4">Example City</td><td class="con-t6">2025-01-05 09:30</td><td><span class="con-badge con-good">Active</span></td><td><button class="con-btn con-btn--small" type="button" aria-label="Sign out Example laptop">Sign out</button></td></tr>
+            <tr class="con-line-row"><td><label class="con-choice"><input class="con-check" type="checkbox" aria-label="Select Example phone" checked></label></td><th class="con-t2" scope="row">Example phone</th><td class="con-t4">Example City</td><td class="con-t6">2025-01-04 18:12</td><td><span class="con-badge con-good">Active</span></td><td><button class="con-btn con-btn--small" type="button" aria-label="Sign out Example phone">Sign out</button></td></tr>
+            <tr class="con-line-row"><td><label class="con-choice"><input class="con-check" type="checkbox" aria-label="Select Example tablet"></label></td><th class="con-t2" scope="row">Example tablet</th><td class="con-t4">Sample Town</td><td class="con-t6">2025-01-03 21:45</td><td><span class="con-badge con-c4">Idle</span></td><td><button class="con-btn con-btn--small" type="button" aria-label="Sign out Example tablet">Sign out</button></td></tr>
+            <tr class="con-line-row"><td><label class="con-choice"><input class="con-check" type="checkbox" aria-label="Select Office desktop"></label></td><th class="con-t2" scope="row">Office desktop</th><td class="con-t4">Sample Town</td><td class="con-t6">2025-01-02 08:05</td><td><span class="con-badge con-c4">Idle</span></td><td><button class="con-btn con-btn--small" type="button" aria-label="Sign out Office desktop">Sign out</button></td></tr>
+            <tr class="con-line-row"><td><label class="con-choice"><input class="con-check" type="checkbox" aria-label="Select Unknown browser"></label></td><th class="con-t2" scope="row">Unknown browser</th><td class="con-t4">Placeholder Bay</td><td class="con-t6">2025-01-01 02:20</td><td><span class="con-badge con-c7">Expired</span></td><td><button class="con-btn con-btn--small" type="button" aria-label="Sign out Unknown browser">Sign out</button></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <nav class="con-pagination" aria-label="Pages" data-demo="pagination">
+        <button class="con-page-btn" type="button" data-con-move="-1" disabled>Previous</button>
+        <button class="con-page-btn" type="button" aria-current="page">1</button>
+        <button class="con-page-btn" type="button">2</button>
+        <button class="con-page-btn" type="button">3</button>
+        <button class="con-page-btn" type="button" data-con-move="1">Next</button>
+      </nav>
+      </div>
+      <div class="con-rail" aria-hidden="true"><span class="con-block con-c4" style="--grow:1"><span class="con-code">06-350</span></span><span class="con-block con-c1" style="--grow:2.6"><span class="con-code">06-811</span></span><span class="con-block con-c3" style="--grow:0.8"><span class="con-code">06-492</span></span></div>
+      <div class="con-beam con-beam--bottom"><span class="con-cap con-cap--left con-c1"></span><span class="con-seg con-c1" style="--grow:1"></span><span class="con-seg con-c3" style="--grow:6"></span><span class="con-seg con-c5" style="--grow:2"></span><span class="con-elbow con-elbow--br con-c3"><span class="con-code">06-774</span></span></div>
+    </section>
+
+    <div class="con-frame">
+      <div class="con-beam"><span class="con-elbow con-elbow--tl con-c4"><span class="con-code">07-105</span></span><span class="con-seg con-c4" style="--grow:4"></span><span class="con-seg con-c7" style="--grow:0.5"></span><span class="con-seg con-c2" style="--grow:2"></span><span class="con-seg con-c5" style="--grow:3"></span></div>
+      <div class="con-rail" aria-hidden="true"><span class="con-block con-c5" style="--grow:2"><span class="con-code">07-266</span></span><span class="con-block con-c3" style="--grow:4"><span class="con-code">07-913</span></span><span class="con-block con-c1" style="--grow:0.7"><span class="con-code">07-038</span></span><span class="con-block con-c4" style="--grow:3"><span class="con-code">08-547</span></span><span class="con-block con-c2" style="--grow:1.2"><span class="con-code">08-180</span></span><span class="con-block con-c3" style="--grow:2"><span class="con-code">08-629</span></span></div>
+      <div class="con-main con-stack">
+        <section aria-label="Messages" class="alerts" data-demo="alerts">
+          <div class="con-alert con-alert--info" role="status"><span class="con-alert__cap"><span class="con-icon con-icon--info"></span></span><p><b class="con-alert__title">Information</b>Placeholder text for a neutral note.</p><span class="con-alert__end"></span></div>
+          <div class="con-alert con-alert--success" role="status"><span class="con-alert__cap"><span class="con-icon con-icon--check"></span></span><p><b class="con-alert__title">Success</b>Placeholder text for a finished action.</p><span class="con-alert__end"></span></div>
+          <div class="con-alert con-alert--warning" role="status"><span class="con-alert__cap"><span class="con-icon con-icon--alert"></span></span><p><b class="con-alert__title">Warning</b>Placeholder text for something to check.</p><span class="con-alert__end"></span></div>
+          <div class="con-alert con-alert--error" role="alert"><span class="con-alert__cap"><span class="con-icon con-icon--close"></span></span><p><b class="con-alert__title">Error</b>Placeholder text for something that failed.</p><span class="con-alert__end"></span></div>
+        </section>
+        <div class="con-columns">
+        <section class="con-stack" id="overlays" aria-labelledby="h-overlays">
+        <div class="con-bar" style="margin-bottom:0"><h2 class="con-beam__title" id="h-overlays">Overlays</h2><span class="con-seg con-c4" style="--grow:3"></span><span class="con-seg con-c3" style="--grow:2"></span><span class="con-cap con-c1"></span></div>
+        <div class="overlays">
+          <div>
+            <button class="con-btn" type="button" aria-haspopup="menu" aria-expanded="true" aria-controls="menu" data-con-keep-open>Project actions<span class="con-icon con-icon--chevron"></span></button>
+            <div class="con-menu" id="menu" role="menu" aria-label="Project actions" data-demo="menu">
+              <button type="button" role="menuitem"><span class="con-icon con-icon--edit"></span>Edit</button>
+              <button type="button" role="menuitem"><span class="con-icon con-icon--copy"></span>Duplicate</button>
+              <hr class="con-divider">
+              <button class="con-menu__danger" type="button" role="menuitem"><span class="con-icon con-icon--trash"></span>Delete</button>
+            </div>
+          </div>
+          <span class="con-tip is-open tip-spot" data-demo="tooltip">
+            <button class="con-btn con-btn--icon" type="button" aria-label="Copy" aria-describedby="tip"><span class="con-icon con-icon--copy"></span></button>
+            <span class="con-tooltip" role="tooltip" id="tip">Copied to clipboard</span>
+          </span>
+        </div>
+        <div class="con-dialog con-frame" role="dialog" data-demo="dialog" aria-labelledby="dialog-title" aria-describedby="dialog-text">
+          <div class="con-beam"><span class="con-elbow con-elbow--tl con-bad"></span><h3 class="con-beam__title" id="dialog-title">Delete account?</h3><span class="con-seg con-c3" style="--grow:1"></span><span class="con-cap con-c1"></span></div>
+          <div class="con-rail"><span class="con-block con-c2"><span class="con-icon con-icon--trash"></span></span></div>
+          <div class="con-main"><p id="dialog-text">This removes the placeholder account.</p>
+            <div class="con-row"><button class="con-btn" type="button">Cancel</button><button class="con-btn con-btn--danger" type="button">Delete</button></div></div>
+          <div class="con-beam con-beam--bottom"><span class="con-elbow con-elbow--bl con-c3"></span><span class="con-seg con-c4" style="--grow:3"></span><span class="con-seg con-c1" style="--grow:1"></span></div>
+        </div>
+        </section>
+        <div class="con-stack">
+        <div class="con-accordion" data-demo="accordion">
+          <details class="con-accordion__item" open><summary class="con-accordion__head">First section<span class="con-icon con-icon--chevron"></span></summary><div class="con-accordion__body">Placeholder text of the first section. It is open when the page loads.</div></details>
+          <details class="con-accordion__item"><summary class="con-accordion__head">Second section<span class="con-icon con-icon--chevron"></span></summary><div class="con-accordion__body">Placeholder text of the second section.</div></details>
+        </div>
+        <section class="con-bracket con-empty" aria-label="Projects" data-demo="empty-state">
+          <svg class="con-plot" viewBox="0 0 400 170" aria-hidden="true"><g class="con-s4" stroke-width="2"><ellipse cx="200" cy="85" rx="150" ry="62"/><ellipse cx="200" cy="85" rx="96" ry="38"/></g><g class="con-s0" stroke-width="2"><path d="M20 85H380M200 8V162"/></g><circle class="con-f1" cx="200" cy="85" r="22"/><circle class="con-f6" cx="118" cy="65" r="9"/><circle class="con-f7" cx="326" cy="118" r="12"/><g class="con-s2" stroke-width="2"><path d="M118 65V22H72M326 118V148H354M212 73 244 22H292"/></g><g class="con-f2"><path d="M72 15l6 7-6 7-6-7zM354 141l6 7-6 7-6-7zM292 15l6 7-6 7-6-7z"/></g><g class="con-f6"><text x="24" y="29">41-7</text><text x="304" y="29">08-2</text><text x="366" y="155">63-5</text></g></svg>
+          <h3 class="con-title">No projects yet</h3>
+          <button class="con-btn con-btn--primary" type="button">Create project</button>
+        </section>
+        </div>
+        </div>
+        <section id="state-samples" aria-labelledby="h-states">
+        <div class="con-bar"><h2 class="con-beam__title" id="h-states">States</h2><span class="con-seg con-c5" style="--grow:1"></span><span class="con-seg con-c2" style="--grow:3"></span><span class="con-seg con-c3" style="--grow:5"></span><span class="con-cap con-c1"></span></div>
+        <div class="states" data-demo="states">
+        <div><span class="con-label">Normal</span><div class="con-box"><input class="con-input" value="Text" aria-label="Normal field"></div><button class="con-btn con-btn--primary" type="button">Button</button></div>
+        <div><span class="con-label">Hover</span><div class="con-box"><input class="con-input is-hover" value="Text" aria-label="Hover field"></div><button class="con-btn con-btn--primary is-hover" type="button">Button</button></div>
+        <div><span class="con-label">Focus</span><div class="con-box"><input class="con-input is-focus" value="Text" aria-label="Focus field"></div><button class="con-btn con-btn--primary is-focus" type="button">Button</button></div>
+        <div><span class="con-label">Active</span><div class="con-box"><input class="con-input is-active" value="Text" aria-label="Active field"></div><button class="con-btn con-btn--primary is-active" type="button">Button</button></div>
+        <div><span class="con-label">Disabled</span><div class="con-box"><input class="con-input" value="Text" aria-label="Disabled field" disabled></div><button class="con-btn con-btn--primary" type="button" disabled>Button</button></div>
+        </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="con-beam con-beam--bottom con-footer" data-demo="footer"><span class="con-elbow con-elbow--bl con-c1"><span class="con-code">09-300</span></span><span class="con-seg con-c1" style="--grow:1"></span><span class="con-beam__text">Placeholder footer</span><span class="con-seg con-c3" style="--grow:3"></span><span class="con-seg con-c5" style="--grow:1"></span><a class="con-beam__text con-link" href="#">Terms</a><span class="con-seg con-c4" style="--grow:0.4"></span><a class="con-beam__text con-link" href="#">Privacy</a><span class="con-cap con-c4"></span></footer>
+</div>
+
+<dialog class="con-dialog con-frame" id="modal" aria-labelledby="modal-title" aria-describedby="modal-text">
+          <div class="con-beam"><span class="con-elbow con-elbow--tl con-bad"></span><h2 class="con-beam__title" id="modal-title">Delete account?</h2><span class="con-seg con-c3" style="--grow:1"></span><span class="con-cap con-c1"></span></div>
+          <div class="con-rail"><span class="con-block con-c2"><span class="con-icon con-icon--trash"></span></span></div>
+          <div class="con-main"><p id="modal-text">This removes the placeholder account.</p>
+            <form method="dialog" class="con-row"><button class="con-btn">Cancel</button><button class="con-btn con-btn--danger">Delete</button></form></div>
+          <div class="con-beam con-beam--bottom"><span class="con-elbow con-elbow--bl con-c3"></span><span class="con-seg con-c4" style="--grow:3"></span><span class="con-seg con-c1" style="--grow:1"></span></div>
+        </dialog>
+</body>
+</html>

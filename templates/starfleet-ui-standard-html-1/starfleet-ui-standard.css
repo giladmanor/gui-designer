@@ -1,0 +1,613 @@
+/* Starfleet UI Standard: flat colour blocks on black, swept elbows, pill ends, tall narrow capitals.
+   Change the custom properties to re-theme. data-mode="blue", "gray", "amber" or "red" on any element changes its colours. */
+/* font */ @font-face { font-family: "Console Narrow"; src: url("data:font/ttf;base64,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"); } /* end font */
+
+/* ---------- Tokens ---------- */
+:root {
+  /* Shapes */
+  --con-gap: 6px;                    /* the black cut between two blocks */
+  --con-beam: 28px;                  /* thickness of a level bar. Capitals of a title in it are just as high */
+  --con-rail: 176px;                 /* width of an upright bar */
+  --con-arm: 132px;                  /* how far an elbow reaches past its rail */
+  --con-elbow: 146px;                /* height of an elbow */
+  --con-r-out: 88px;                 /* its outer curve */
+  --con-r-in: 34px;                  /* its inner curve */
+  --con-pad: 28px;                   /* from a frame to its contents */
+  --con-tall: 44px;                  /* height of controls */
+
+  /* Type */
+  --con-display: "Console Narrow", "Avenir Next Condensed", "Arial Narrow", Impact, sans-serif;
+  --con-body: "Avenir Next Condensed", "Roboto Condensed", "Bahnschrift SemiCondensed", "Arial Narrow", system-ui, sans-serif;
+  --con-size: 17px;
+  --con-size-label: 20px;
+  --con-size-button: 23px;
+  --con-size-code: 16px;
+  --con-size-title: 39px;
+  --con-size-hero: 92px;
+
+  /* Motion. --con-motion: 0 turns all of it off, 2 makes it half as fast */
+  --con-motion: 1;
+  --con-press: calc(.06s * var(--con-motion));  /* a press lights up */
+  --con-quick: calc(.14s * var(--con-motion));  /* hover, focus ring, marks */
+  --con-move: calc(.24s * var(--con-motion));   /* light and blocks that move, things that open and close */
+  --con-slow: calc(.34s * var(--con-motion));   /* one pass of light, rows that change places, a change of colour mode */
+  --con-beat: calc(.02s * var(--con-motion));   /* from one block to the next */
+  --con-ease: cubic-bezier(.22, .7, .25, 1);
+}
+/* Typed, so that a change of data-mode fades */
+@property --con-1 { syntax: "<color>"; inherits: true; initial-value: #000; } @property --con-2 { syntax: "<color>"; inherits: true; initial-value: #000; } @property --con-3 { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --con-4 { syntax: "<color>"; inherits: true; initial-value: #000; } @property --con-5 { syntax: "<color>"; inherits: true; initial-value: #000; } @property --con-6 { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --con-7 { syntax: "<color>"; inherits: true; initial-value: #000; } @property --con-on { syntax: "<color>"; inherits: true; initial-value: #000; } @property --con-title { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --con-text { syntax: "<color>"; inherits: true; initial-value: #000; } @property --con-soft { syntax: "<color>"; inherits: true; initial-value: #000; } @property --con-dim { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --con-line { syntax: "<color>"; inherits: true; initial-value: #000; } @property --con-well { syntax: "<color>"; inherits: true; initial-value: #000; } @property --con-good { syntax: "<color>"; inherits: true; initial-value: #000; }
+@property --con-warn { syntax: "<color>"; inherits: true; initial-value: #000; } @property --con-bad { syntax: "<color>"; inherits: true; initial-value: #000; }
+:where(:root, [data-mode]) {
+  transition: --con-1 var(--con-slow) linear, --con-2 var(--con-slow) linear, --con-3 var(--con-slow) linear, --con-4 var(--con-slow) linear, --con-5 var(--con-slow) linear, --con-6 var(--con-slow) linear, --con-7 var(--con-slow) linear, --con-on var(--con-slow) linear, --con-title var(--con-slow) linear, --con-text var(--con-slow) linear, --con-soft var(--con-slow) linear, --con-dim var(--con-slow) linear, --con-line var(--con-slow) linear, --con-well var(--con-slow) linear, --con-good var(--con-slow) linear, --con-warn var(--con-slow) linear, --con-bad var(--con-slow) linear;
+}
+/* Colours. 1 to 7 are the blocks: black text goes on all of them */
+:root, [data-mode="warm"] {
+  --con-1: #ff9d1e;                  /* orange */
+  --con-2: #ffc58f;                  /* peach */
+  --con-3: #d9696a;                  /* salmon */
+  --con-4: #c48ac9;                  /* lilac */
+  --con-5: #9583f5;                  /* violet */
+  --con-6: #b0c4fb;                  /* pale blue */
+  --con-7: #fa6328;                  /* red orange */
+  --con-on: #fff3dc;                 /* chosen, current */
+  --con-title: #ff9d1e;              /* titles */
+  --con-text: #ffe3c4;
+  --con-soft: #d3addb;               /* second text */
+  --con-dim: #2c2230;                /* unlit block; text of --con-soft goes on it */
+  --con-line: #a77fb0;               /* edge of a field: at least 3:1 on black */
+  --con-well: #120c12;               /* inside of a field */
+  --con-good: #8fe3bd;
+  --con-warn: #ffd84a;
+  --con-bad: #ff5a48;
+}
+[data-mode="blue"] {
+  --con-1: #3f8dff; --con-2: #8fc1ff; --con-3: #3572f0; --con-4: #6aa3f5; --con-5: #4b80ff; --con-6: #a9d8ff; --con-7: #ffab2e;
+  --con-title: #ffab2e; --con-on: #eaf6ff; --con-text: #cfe5ff; --con-soft: #8fb8f2; --con-dim: #0c1d45; --con-line: #4f80d6; --con-well: #050c1e;
+}
+[data-mode="gray"] {
+  --con-1: #b4b4b4; --con-2: #d2d2d2; --con-3: #868686; --con-4: #a0a0a0; --con-5: #919191; --con-6: #c4c4c4; --con-7: #7d7d7d;
+  --con-title: #d2d2d2; --con-on: #ffffff; --con-text: #e2e2e2; --con-soft: #b0b0b0; --con-dim: #262626; --con-line: #858585; --con-well: #0d0d0d;
+}
+[data-mode="amber"] {
+  --con-1: #ffb400; --con-2: #ffd970; --con-3: #b98312; --con-4: #d69a1c; --con-5: #a8780f; --con-6: #ffe59b; --con-7: #e8891a;
+  --con-title: #ffb400; --con-on: #fff8df; --con-text: #ffe9ae; --con-soft: #dcb458; --con-dim: #2f2307; --con-line: #a3791c; --con-well: #120d02;
+}
+[data-mode="red"] {
+  --con-1: #ff4136; --con-2: #ff9c94; --con-3: #e23a30; --con-4: #f0665c; --con-5: #db4438; --con-6: #ffb8b2; --con-7: #ff7a4a;
+  --con-title: #ff4136; --con-on: #fff0ee; --con-text: #ffd3ce; --con-soft: #ff978e; --con-dim: #3a0a08; --con-line: #d5544a; --con-well: #160403;
+}
+:root, [data-mode] {
+  --con-space: #000;                 /* the screen, and the cuts */
+  --con-ink: #000;                   /* text on a block */
+  --con-focus: #fff;
+  --con-shade: rgb(0 0 0 / .9);      /* over the page behind an open dialog. The text of the dialog lies on it */
+}
+
+/* ---------- Page and type ---------- */
+.con { --ring: 3.5px; color-scheme: dark; margin: 0; background: var(--con-space); color: var(--con-text); font: 500 var(--con-size)/1.4 var(--con-body); accent-color: var(--con-1); -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+.con [data-mode] { color: var(--con-text); }
+.con *, .con *::before, .con *::after { box-sizing: border-box; }
+.con :where(h1, h2, h3, p, ul, ol, fieldset, legend, pre, dl) { margin: 0; padding: 0; border: 0; min-width: 0; }
+.con :where(button, input, select, textarea) { font: inherit; color: inherit; margin: 0; letter-spacing: inherit; }
+.con [hidden] { display: none !important; }
+.con-page { max-width: 1400px; margin: 0 auto; padding: 24px; }
+.con .con-soft { color: var(--con-soft); }
+.con-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.con-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 10px; }
+.con-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--con-pad); align-content: start; }
+.con-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 44px; }
+.con-hero { font: 400 var(--con-size-hero)/.82 var(--con-display); color: var(--con-title); }
+.con-title { font: 400 var(--con-size-title)/1 var(--con-display); color: var(--con-title); }
+.con-code { font: 400 var(--con-size-code)/1 var(--con-display); letter-spacing: .04em; }
+.con .con-t1 { color: var(--con-1); } .con .con-t2 { color: var(--con-2); } .con .con-t3 { color: var(--con-3); } .con .con-t4 { color: var(--con-4); }
+.con .con-t5 { color: var(--con-5); } .con .con-t6 { color: var(--con-6); } .con .con-t7 { color: var(--con-7); }
+
+/* Focus: a white ring that fits in the cut between two blocks. It is there at once, and closes in */
+:root { --con-ring-in: outline-offset var(--con-quick) var(--con-ease); }
+:where(.con) :where(a, button, input, select, textarea, summary, label, [tabindex], .con-box) { outline-offset: 7px; transition: var(--con-ring-in); }
+.con :focus { outline: none; }
+.con :focus-visible, .con .is-focus,
+.con-box:has(> :focus-visible:not(.con-inset)), .con-box:has(> input:is([type="date"], [type="time"]):focus-within), .con-box:has(> .is-focus),
+.con label:has(> .con-hidden:focus-visible) { outline: 3px solid var(--con-focus); outline-offset: 2px; }
+.con .con-box > .con-input { outline: none; }
+
+/* Icons */
+.con-icon { display: inline-block; flex: none; width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--i) center / contain no-repeat; mask: var(--i) center / contain no-repeat; }
+/* icons */
+:root {
+  --con-i-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Ccircle cx='8.2' cy='8.2' r='5.2'/%3E%3Cpath d='M12 12l6 6'/%3E%3C/svg%3E");
+  --con-i-eye: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M1.8 10C4 6.3 6.8 4.7 10 4.7s6 1.6 8.2 5.3c-2.2 3.7-5 5.3-8.2 5.3S4 13.7 1.8 10Z'/%3E%3Ccircle cx='10' cy='10' r='1.8'/%3E%3C/svg%3E");
+  --con-i-eye-off: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M1.8 10C4 6.3 6.8 4.7 10 4.7s6 1.6 8.2 5.3c-2.2 3.7-5 5.3-8.2 5.3S4 13.7 1.8 10Z'/%3E%3Ccircle cx='10' cy='10' r='1.8'/%3E%3Cpath d='M4 17.5 16 2.5'/%3E%3C/svg%3E");
+  --con-i-calendar: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M3 5h14v12H3ZM3 9.4h14M7 2v4M13 2v4'/%3E%3C/svg%3E");
+  --con-i-clock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Ccircle cx='10' cy='10' r='7.2'/%3E%3Cpath d='M10 5.4v5.2h4'/%3E%3C/svg%3E");
+  --con-i-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M4.5 4.5l11 11M15.5 4.5l-11 11'/%3E%3C/svg%3E");
+  --con-i-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M4 10h12'/%3E%3C/svg%3E");
+  --con-i-plus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M4 10h12M10 4v12'/%3E%3C/svg%3E");
+  --con-i-alert: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M10 2.5v10M10 14.5v3'/%3E%3C/svg%3E");
+  --con-i-info: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M10 7.5v10M10 2.5v3'/%3E%3C/svg%3E");
+  --con-i-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M3.2 10.4 8 15.2 16.8 5'/%3E%3C/svg%3E");
+  --con-i-edit: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M3.5 16.5v-3.4L13 3.6 16.4 7l-9.5 9.5z'/%3E%3C/svg%3E");
+  --con-i-copy: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M7.5 7.5h9.4v9.4H7.5zM4.6 12.5H3.1V3.1h9.4v1.5'/%3E%3C/svg%3E");
+  --con-i-trash: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M2.5 6h15M7.5 6V3h5v3M5 6l.8 11h8.4L15 6'/%3E%3C/svg%3E");
+  --con-i-folder: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M2.6 4.6h5l2 2.6h7.8v8.8H2.6z'/%3E%3C/svg%3E");
+  --con-i-upload: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath d='M3 17h14M10 14V8'/%3E%3Cpath fill='%23000' stroke='none' d='M4 9.4 10 2.4l6 7z'/%3E%3C/svg%3E");
+  --con-i-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath fill='%23000' stroke='none' d='M3.5 6.5h13L10 14.5z'/%3E%3C/svg%3E");
+  --con-i-sort: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23000' stroke-width='2.4'%3E%3Cpath fill='%23000' stroke='none' d='M4 6h12l-6 8.5z'/%3E%3C/svg%3E");
+}
+.con-icon--search { --i: var(--con-i-search); }
+.con-icon--eye { --i: var(--con-i-eye); }
+.con-icon--eye-off { --i: var(--con-i-eye-off); }
+.con-icon--calendar { --i: var(--con-i-calendar); }
+.con-icon--clock { --i: var(--con-i-clock); }
+.con-icon--close { --i: var(--con-i-close); }
+.con-icon--minus { --i: var(--con-i-minus); }
+.con-icon--plus { --i: var(--con-i-plus); }
+.con-icon--alert { --i: var(--con-i-alert); }
+.con-icon--info { --i: var(--con-i-info); }
+.con-icon--check { --i: var(--con-i-check); }
+.con-icon--edit { --i: var(--con-i-edit); }
+.con-icon--copy { --i: var(--con-i-copy); }
+.con-icon--trash { --i: var(--con-i-trash); }
+.con-icon--folder { --i: var(--con-i-folder); }
+.con-icon--upload { --i: var(--con-i-upload); }
+.con-icon--chevron { --i: var(--con-i-chevron); }
+.con-icon--sort { --i: var(--con-i-sort); }
+/* end icons */
+
+/* ---------- Frames: elbows, beams, rails ---------- */
+/* .con-frame holds a .con-beam (level), a .con-rail (upright) and a .con-main */
+.con-frame { display: grid; grid-template-columns: var(--con-rail) minmax(0, 1fr); }
+.con-frame--right { grid-template-columns: minmax(0, 1fr) var(--con-rail); }
+.con-frame--arch { --con-rail-2: 34px; grid-template-columns: var(--con-rail) minmax(0, 1fr) var(--con-rail-2); }
+.con-frame + .con-frame, .con-frame + main { margin-top: var(--con-gap); }
+.con-main { position: relative; z-index: 1; min-width: 0; padding: var(--con-pad) 0 var(--con-pad) var(--con-pad); }
+.con-frame--right > .con-main { padding: var(--con-pad) var(--con-pad) var(--con-pad) 0; }
+.con-frame--arch > .con-main { padding-right: var(--con-pad); }
+.con-beam { grid-column: 1 / -1; display: flex; align-items: flex-start; gap: var(--con-gap); height: var(--con-beam); }
+.con-beam--bottom { align-items: flex-end; }
+.con-seg { flex: var(--grow, 1) 1 0; min-width: 0; height: var(--con-beam); background: var(--c); }
+.con-cap { flex: none; width: var(--con-beam); height: var(--con-beam); background: var(--c); border-radius: 0 var(--con-beam) var(--con-beam) 0; }
+.con-cap--left { border-radius: var(--con-beam) 0 0 var(--con-beam); }
+.con-elbow { position: relative; flex: none; width: calc(var(--con-rail) + var(--con-arm)); height: var(--con-elbow); background: var(--c); color: var(--con-ink); }
+.con-elbow::after { content: ""; --cut: 1; position: absolute; background: var(--con-space); }
+.con-elbow--tl { border-top-left-radius: var(--con-r-out); }
+.con-elbow--tl::after { left: var(--con-rail); top: var(--con-beam); right: -1px; bottom: -1px; border-top-left-radius: var(--con-r-in); }
+.con-elbow--tr { border-top-right-radius: var(--con-r-out); }
+.con-elbow--tr::after { right: var(--con-rail); top: var(--con-beam); left: -1px; bottom: -1px; border-top-right-radius: var(--con-r-in); }
+.con-elbow--bl { border-bottom-left-radius: var(--con-r-out); }
+.con-elbow--bl::after { left: var(--con-rail); bottom: var(--con-beam); right: -1px; top: -1px; border-bottom-left-radius: var(--con-r-in); }
+.con-elbow--br { border-bottom-right-radius: var(--con-r-out); }
+.con-elbow--br::after { right: var(--con-rail); bottom: var(--con-beam); left: -1px; top: -1px; border-bottom-right-radius: var(--con-r-in); }
+.con-elbow--thin { --con-rail: var(--con-rail-2); --con-arm: 60px; --con-r-out: 64px; --con-r-in: 30px; }
+.con-elbow > .con-code { position: absolute; top: calc(var(--con-elbow) - 24px); right: calc(var(--con-arm) + 10px); }
+.con-elbow:is(.con-elbow--tr, .con-elbow--br) > .con-code { right: 10px; }
+.con-elbow:is(.con-elbow--bl, .con-elbow--br) > .con-code { top: 10px; }
+/* A rail next to an elbow leaves room for it */
+.con-rail { display: flex; flex-direction: column; gap: var(--con-gap); }
+.con-beam:not(.con-beam--bottom, .con-beam--tabs) ~ .con-rail { padding-top: calc(var(--con-elbow) - var(--con-beam) + var(--con-gap)); }
+.con-rail:has(~ .con-beam--bottom) { padding-bottom: calc(var(--con-elbow) - var(--con-beam) + var(--con-gap)); }
+/* A thick beam that holds tabs, with a tall elbow. The selected tab hangs below it */
+.con-beam--tabs { --con-beam: 64px; --con-elbow: 196px; }
+.con-beam--tabs ~ .con-main { padding-top: 48px; }
+.con-beam--tabs ~ .con-rail { padding-top: 138px; }
+/* A page footer: the beam that ends a rail. Text in it sits in a gap */
+.con-footer { --con-elbow: 128px; margin-top: calc(var(--con-elbow) - var(--con-beam) + var(--con-gap)); }
+.con-beam__text { flex: none; align-self: flex-end; margin: -1px 0; padding: 1px 6px; line-height: var(--con-beam); white-space: nowrap; }
+.con-block { position: relative; flex: var(--grow, 1) 1 var(--min, 34px); display: flex; align-items: flex-end; justify-content: flex-end; padding: 0 10px 8px; background: var(--c); color: var(--con-ink); font: 400 var(--con-size-label)/1 var(--con-display); letter-spacing: .04em; text-decoration: none; }
+
+/* A title set into a gap of a beam: its capitals are as high as the beam */
+.con-beam__title { flex: none; height: var(--con-beam); padding: 0 6px; font: 400 calc(var(--con-beam) / .72)/var(--con-beam) var(--con-display); color: var(--con-title); white-space: nowrap; }
+/* A beam on its own, with a title */
+.con-bar { --con-beam: 26px; display: flex; gap: var(--con-gap); height: var(--con-beam); margin-bottom: 20px; }
+.con-bar > .con-beam__title:first-child { padding-left: 0; }
+.con-bar--app { --con-beam: 44px; margin-bottom: 22px; }
+.con-bar--app > .con-avatar { width: calc(var(--con-beam) * 1.4); height: var(--con-beam); border-radius: 0 var(--con-beam) var(--con-beam) 0; }
+
+/* Columns of numbers, for texture only: give it aria-hidden */
+.con-data { display: flex; gap: 20px; font: 400 17px/1.36 var(--con-display); letter-spacing: .03em; }
+.con-data > pre { font: inherit; text-align: right; }
+
+/* A thick rounded line, cut open at the top and bottom */
+.con-bracket { --c: var(--con-1); position: relative; isolation: isolate; padding: 22px; border: 8px solid var(--c); border-radius: 26px; }
+.con-bracket::before { content: ""; position: absolute; z-index: -1; left: 26%; right: 26%; top: -9px; bottom: -9px; background: var(--con-space); }
+
+/* Numbers of a scale, spread evenly */
+.con-scale { display: flex; justify-content: space-between; margin-top: 5px; color: var(--con-soft); font: 400 var(--con-size-code)/1 var(--con-display); letter-spacing: .04em; }
+
+/* ---------- Drawings ---------- */
+.con-s1 { stroke: var(--con-1); } .con-s2 { stroke: var(--con-2); } .con-s3 { stroke: var(--con-3); } .con-s4 { stroke: var(--con-4); }
+.con-s5 { stroke: var(--con-5); } .con-s6 { stroke: var(--con-6); } .con-s7 { stroke: var(--con-7); } .con-s0 { stroke: var(--con-dim); }
+.con-f1 { fill: var(--con-1); } .con-f2 { fill: var(--con-2); } .con-f3 { fill: var(--con-3); } .con-f4 { fill: var(--con-4); }
+.con-f5 { fill: var(--con-5); } .con-f6 { fill: var(--con-6); } .con-f7 { fill: var(--con-7); } .con-f0 { fill: var(--con-dim); }
+.con-plot { display: block; width: 100%; height: auto; fill: none; }
+.con-plot text { stroke: none; font: 400 20px var(--con-display); letter-spacing: .04em; }
+
+/* ---------- Avatar, badge, gauge ---------- */
+.con-avatar { --c: var(--con-6); flex: none; display: inline-flex; align-items: center; justify-content: center; width: 52px; height: 40px; border-radius: 0 40px 40px 0; background: var(--c); color: var(--con-ink); font: 400 25px/1 var(--con-display); letter-spacing: .04em; }
+.con-avatar--large { position: relative; width: 184px; height: 184px; border-radius: 0; background: none; color: var(--con-on); font-size: 70px; }
+.con-avatar--large > svg { position: absolute; inset: 0; width: 100%; height: 100%; fill: none; }
+.con-badge { --c: var(--con-4); display: inline-flex; align-items: center; height: 26px; padding: 0 12px 0 9px; border-radius: 0 13px 13px 0; background: var(--c); color: var(--con-ink); font: 400 18px/1 var(--con-display); letter-spacing: .05em; white-space: nowrap; }
+.con-gauge { --c: var(--con-1); display: flex; gap: 4px; height: 30px; }
+.con-gauge__cell { flex: 1; border: 2px solid var(--con-line); transition: background-color var(--con-move), border-color var(--con-move); transition-delay: calc(var(--con-beat) * 2 * var(--i, 0)); }
+.con-gauge__cell.is-on { border-color: var(--c); background: var(--c); }
+.con-gauge__cell:first-child { border-radius: 15px 0 0 15px; }
+.con-gauge__cell:last-child { border-radius: 0 15px 15px 0; }
+.con-gauge__label { display: block; margin-bottom: 8px; font: 400 var(--con-size-label)/1 var(--con-display); letter-spacing: .04em; color: var(--con-6); }
+
+/* ---------- Colour steps: flat, for everything that can be pressed ---------- */
+.con-btn, .con-tab, .con-nav__link, .con-page-btn, .con-inset, .con-sort, .con-menu [role="menuitem"], .con-accordion__head, .con-segmented label {
+  --hover: color-mix(in srgb, var(--c), #fff 34%); --press: color-mix(in srgb, var(--c), #fff 68%);
+  position: relative; isolation: isolate; background: var(--c); color: var(--con-ink); border: 0; cursor: pointer;
+  transition: background-color var(--con-move) var(--con-ease), scale var(--con-move) var(--con-ease), var(--con-ring-in);
+}
+/* .con in front: chosen wins from a colour class on the same block */
+.con .con-nav__link[aria-current], .con .con-tab[aria-selected="true"], .con .con-page-btn[aria-current], .con [aria-sort] > .con-sort, .con .con-segmented label:has(:checked) {
+  --c: var(--con-on); --hover: color-mix(in srgb, var(--c), #000 14%); --press: color-mix(in srgb, var(--c), #000 28%);
+}
+.con-btn:hover, .con-btn.is-hover, .con-tab:hover, .con-nav__link:hover, .con-page-btn:hover, .con-inset:hover, .con-sort:hover, .con-menu [role="menuitem"]:hover, .con-accordion__head:hover, .con-segmented label:hover { background: var(--hover); transition-duration: var(--con-quick); }
+.con-btn:active, .con-btn.is-active, .con-tab:active, .con-nav__link:active, .con-page-btn:active, .con-inset:active, .con-sort:active, .con-menu [role="menuitem"]:active, .con-accordion__head:active, .con-segmented label:active { background: var(--press); transition-duration: var(--con-press); }
+
+/* ---------- Navigation ---------- */
+.con-nav__link { --c: var(--con-3); }
+/* Current and chosen things change shape as well: the current block has a cap beside it, the chosen tab hangs lower */
+.con-nav__link::after { content: ""; position: absolute; left: calc(100% + var(--con-gap)); top: 0; bottom: 0; width: 18px; border-radius: 0 18px 18px 0; background: var(--con-on); opacity: 0; scale: 0 1; transform-origin: left; transition: scale var(--con-move) var(--con-ease), opacity var(--con-press); }
+.con-nav__link[aria-current]::after { opacity: 1; scale: 1 1; transition-delay: calc(var(--con-beat) * 4); }
+.con-breadcrumb ol { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; list-style: none; }
+.con-dot { flex: none; display: inline-block; width: 9px; height: 11px; background: var(--con-4); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.con-link { margin: 0 -3px; padding: 1px 3px; color: var(--con-6); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; transition: background-color var(--con-quick), color var(--con-quick), var(--con-ring-in); }
+.con-beam__text.con-link { margin: -1px 0; padding: 1px 6px; }
+.con-link:hover { background: var(--con-6); color: var(--con-ink); }
+.con-link:active { background: var(--con-on); color: var(--con-ink); }
+.con-tabs { flex: 6 1 0; display: flex; gap: var(--con-gap); min-width: 0; }
+.con-tab { --c: var(--con-4); flex: 1 1 auto; display: flex; align-items: flex-end; justify-content: flex-end; height: var(--con-beam); padding: 0 12px 9px; font: 400 var(--con-size-button)/1 var(--con-display); letter-spacing: .04em; white-space: nowrap; }
+.con-tab[aria-selected="true"] { height: calc(var(--con-beam) + 16px); padding-bottom: 12px; }
+.con-tab[aria-disabled="true"] { background: var(--con-dim); color: var(--con-soft); cursor: not-allowed; }
+.con-pagination { display: flex; flex-wrap: wrap; gap: var(--con-gap); margin-top: 22px; }
+.con-page-btn { --c: var(--con-5); min-width: 46px; height: 38px; padding: 0 12px 6px; display: inline-flex; align-items: flex-end; justify-content: flex-end; font: 400 var(--con-size-label)/1 var(--con-display); letter-spacing: .04em; white-space: nowrap; }
+.con-page-btn[aria-current] { min-width: 66px; }
+.con-page-btn:first-child { border-radius: 19px 0 0 19px; padding-left: 22px; }
+.con-page-btn:last-child { border-radius: 0 19px 19px 0; padding-right: 22px; }
+.con-page-btn:disabled { background: var(--con-dim); color: var(--con-soft); cursor: not-allowed; }
+
+/* ---------- Buttons: the label sits low and right ---------- */
+.con-btn { --c: var(--con-5); position: relative; display: inline-flex; align-items: flex-end; justify-content: flex-end; gap: 9px; min-width: 96px; height: var(--con-tall); padding: 0 22px 8px 30px; border-radius: 22px; font: 400 var(--con-size-button)/1 var(--con-display); letter-spacing: .04em; white-space: nowrap; }
+.con-btn > .con-icon { margin-bottom: 1px; }
+.con-btn--primary { --c: var(--con-1); min-width: 132px; padding: 0 38px 8px 16px; border-radius: 0 22px 22px 0; }
+.con-btn--danger { --c: var(--con-bad); padding: 0 16px 8px 40px; border-radius: 22px 0 0 22px; }
+/* The cut before the cap is a black bar across the block */
+.con-btn--primary::after, .con-btn--danger::after { content: ""; position: absolute; top: -1px; bottom: -1px; right: 22px; width: 5px; background: var(--con-space); transition: scale var(--con-move) var(--con-ease); }
+.con-btn--danger::after { right: auto; left: 22px; }
+.con-btn--text { --c: transparent; --hover: var(--con-dim); --press: var(--con-line); min-width: 0; padding: 0 8px; padding-bottom: 8px; border-radius: 0; color: var(--con-6); }
+.con-btn--text > .con-dot { margin-bottom: 5px; }
+.con-btn--text:active { color: var(--con-ink); }
+.con-btn--icon { --c: var(--con-2); min-width: 0; width: 52px; padding: 0; align-items: center; justify-content: center; border-radius: 0 22px 22px 0; }
+.con-btn--small { --c: var(--con-3); min-width: 0; height: 32px; padding: 0 14px 5px 18px; border-radius: 16px; font-size: 19px; }
+.con-btn:disabled { background: none; border: 2px solid var(--con-line); color: var(--con-soft); padding-bottom: 6px; cursor: not-allowed; }
+.con-btn:disabled::after { background: var(--con-line); width: 2px; top: 0; bottom: 0; right: 20px; }
+.con-btn[aria-busy="true"] { background: var(--con-2); cursor: progress; }
+.con-btn > .con-icon--chevron, .con-sort > .con-icon, .con-accordion__head > .con-icon { transition: rotate var(--con-move) var(--con-ease), opacity var(--con-quick); }
+.con-btn[aria-expanded="true"] > .con-icon--chevron { rotate: 180deg; }
+.con-spinner { flex: none; display: flex; gap: 3px; width: 27px; height: 17px; }
+.con-spinner > i { flex: 1; background: var(--con-ink); animation: con-step .9s steps(1) infinite; }
+.con-spinner > i:nth-child(2) { animation-delay: .3s; } .con-spinner > i:nth-child(3) { animation-delay: .6s; }
+@keyframes con-step { 0% { opacity: 1; } 34% { opacity: .22; } }
+
+/* ---------- Fields: a cap, a cut, and a well with a line around it ---------- */
+.con-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 24px; align-items: start; }
+.con-field { min-width: 0; }
+.con-field--wide { grid-column: 1 / -1; }
+.con-label, .con-legend { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 8px; font: 400 var(--con-size-label)/1 var(--con-display); letter-spacing: .04em; color: var(--con-6); }
+.con-note { color: var(--con-1); }
+.con-required { color: var(--con-7); }
+.con-help { margin-top: 6px; color: var(--con-soft); }
+.con-error { display: flex; gap: 8px; margin-top: 6px; color: var(--con-bad); font-weight: 600; }
+.con-error > .con-icon { width: 16px; height: 16px; margin-top: 4px; }
+.con-box { --c: var(--con-1); --edge: var(--con-line); position: relative; display: flex; align-items: center; min-height: var(--con-tall); margin-left: 28px; border: 2px solid var(--edge); background: var(--con-well); transition: background-color var(--con-quick), border-color var(--con-quick), box-shadow var(--con-quick), var(--con-ring-in); }
+.con-box::before { content: ""; position: absolute; left: -30px; top: -2px; bottom: -2px; width: 22px; border-radius: 22px 0 0 22px; background: var(--c); transition: background-color var(--con-move), translate var(--con-move) var(--con-ease); }
+.con-input { flex: 1; width: 100%; min-width: 0; height: 40px; padding: 0 12px; border: 0; border-radius: 0; background: none; appearance: none; }
+textarea.con-input { display: block; height: auto; min-height: 108px; padding: 9px 12px; line-height: 1.4; resize: vertical; }
+.con-input::placeholder { color: var(--con-soft); opacity: 1; }
+.con-box:hover, .con-box:has(> .is-hover) { --edge: var(--con-2); background: var(--con-dim); }
+.con-box:active, .con-box:has(> .is-active) { --edge: var(--con-on); background: color-mix(in srgb, var(--con-dim), var(--con-line) 24%); }
+.con-box:has(> [aria-invalid="true"]) { --c: var(--con-bad); --edge: var(--con-bad); box-shadow: inset 0 0 0 1px var(--con-bad); }
+.con-box:has(> .con-input:read-only:not(select, :disabled)) { --edge: var(--con-line); background: none; color: var(--con-soft); }
+.con-box:has(> .con-input:read-only:not(select, :disabled))::before { background: none; border: 2px solid var(--con-line); }
+.con-box:has(> .con-input:read-only:not(select, :disabled)):hover { background: var(--con-dim); }
+.con-box:has(> .con-input:read-only:not(select, :disabled)):active { background: color-mix(in srgb, var(--con-dim), var(--con-line) 24%); color: var(--con-text); }
+.con-box:has(> :disabled), .con-box:has(> :disabled):is(:hover, :active) { --c: var(--con-dim); --edge: var(--con-dim); background: none; }
+.con-box:has(> :disabled)::before, .con-box:has(> :disabled):hover::before { border: 0; background: var(--con-dim); }
+.con-input:disabled { color: var(--con-soft); -webkit-text-fill-color: var(--con-soft); opacity: 1; cursor: not-allowed; }
+.con-box > .con-icon { margin: 0 11px; color: var(--con-6); pointer-events: none; }
+.con-box > .con-icon:first-child { margin-right: 0; }
+/* Blocks in a field */
+.con-inset { --c: var(--con-4); flex: none; display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 32px; margin: 0 4px 0 0; padding: 0; }
+.con-inset:first-child { margin: 0 0 0 4px; }
+.con-inset + .con-inset { margin-left: 2px; }
+.con-box input::-webkit-inner-spin-button, .con-box input::-webkit-search-cancel-button { appearance: none; margin: 0; }
+.con-box input[type="number"] { text-align: center; appearance: textfield; }
+/* Date and time: the browser's own button lies unseen over the theme's icon */
+.con-box input::-webkit-calendar-picker-indicator { position: absolute; right: 0; top: 0; width: 44px; height: 100%; margin: 0; padding: 0; opacity: 0; cursor: pointer; }
+.con-box input::-webkit-datetime-edit-fields-wrapper { padding: 0; }
+.con-select > .con-input { padding-right: 50px; cursor: pointer; }
+.con-select > .con-inset { position: absolute; right: 0; top: 4px; pointer-events: none; }
+.con-select:hover > .con-inset { background: var(--hover); }
+.con-listbox { position: absolute; z-index: 5; left: -2px; right: -2px; top: calc(100% + 8px); max-height: 236px; overflow: auto; padding: 6px; border: 2px solid var(--con-line); background: var(--con-space); }
+.con-listbox [role="option"] { padding: 7px 10px; cursor: pointer; transition: background-color var(--con-quick), color var(--con-quick); }
+.con-listbox [role="option"]:hover { background: var(--con-5); color: var(--con-ink); }
+.con-listbox [role="option"][aria-selected="true"] { background: var(--con-on); color: var(--con-ink); }
+@supports (appearance: base-select) {
+  .con-select > select, .con-select > select::picker(select) { appearance: base-select; }
+  .con-select > select { display: flex; align-items: center; }
+  .con-select > select::picker-icon { display: none; }
+  .con-select > select::picker(select) { margin: 8px 0; padding: 6px; border: 2px solid var(--con-line); background: var(--con-space); color: var(--con-text); }
+  .con-select option { padding: 7px 10px; transition: background-color var(--con-quick), color var(--con-quick); }
+  .con-select option:hover, .con-select option:focus { background: var(--con-5); color: var(--con-ink); outline: none; }
+  .con-select option:checked { background: var(--con-on); color: var(--con-ink); }
+}
+.con-tags { flex-wrap: wrap; gap: 6px; padding: 6px; }
+.con-tags > .con-input { flex: 1 1 110px; height: 28px; padding: 0 6px; }
+:is(.con-tag, .con-tag-copy) { --c: var(--con-6); display: inline-flex; gap: 4px; color: var(--con-ink); }
+:is(.con-tag, .con-tag-copy) > span { display: flex; align-items: center; height: 28px; padding: 0 9px 0 12px; background: var(--c); border-radius: 14px 0 0 14px; }
+:is(.con-tag, .con-tag-copy) > .con-inset { --c: var(--con-5); width: 32px; height: 28px; margin: 0; border-radius: 0 14px 14px 0; }
+:is(.con-tag, .con-tag-copy) .con-icon { width: 14px; height: 14px; }
+.con-swatch { flex: none; width: 74px; height: 32px; margin-left: 4px; padding: 0; border: 0; border-radius: 0; background: none; appearance: none; cursor: pointer; }
+.con-swatch::-webkit-color-swatch-wrapper { padding: 0; }
+.con-swatch::-webkit-color-swatch { border: 0; border-radius: 0; }
+.con-swatch::-moz-color-swatch { border: 0; border-radius: 0; }
+.con-box > output { padding: 0 12px; }
+.con-drop { --c: var(--con-4); display: flex; align-items: center; gap: 16px; padding: 12px 18px; cursor: pointer; transition: border-color var(--con-move), var(--con-ring-in); }
+.con-drop > .con-icon { width: 34px; height: 34px; color: var(--con-1); }
+.con-drop b { font-weight: inherit; }
+.con-drop:hover { --c: var(--con-2); }
+.con-drop:active, .con-drop.is-dragover { --c: var(--con-on); }
+
+/* ---------- Slider ---------- */
+/* --con-value is where the lit part of the track ends */
+@property --con-value { syntax: "<length-percentage>"; inherits: true; initial-value: 50%; }
+.con-range { --range-thumb: 22px; --range-track: 16px; --range-round: 0px; display: block; width: 100%; height: var(--con-tall); margin: 0; background: none; appearance: none; cursor: pointer; transition: --con-value var(--con-quick) var(--con-ease), var(--con-ring-in); }
+.con-range:active { transition-duration: var(--con-press); }
+.con-range::-webkit-slider-runnable-track { height: 16px; background: linear-gradient(90deg, var(--con-1) var(--con-value, 50%), var(--con-line) 0); }
+.con-range::-moz-range-track { height: 16px; background: linear-gradient(90deg, var(--con-1) var(--con-value, 50%), var(--con-line) 0); }
+/* The black sides of the handle are the cuts */
+.con-range::-webkit-slider-thumb { appearance: none; width: 22px; height: 36px; margin-top: -10px; border: 0 solid var(--con-space); border-width: 0 4px; border-radius: 0; background: var(--con-2) padding-box; transition: background-color var(--con-quick), border-width var(--con-quick); }
+.con-range::-moz-range-thumb { width: 22px; height: 36px; box-sizing: border-box; border: 0 solid var(--con-space); border-width: 0 4px; border-radius: 0; background: var(--con-2) padding-box; transition: background-color var(--con-quick), border-width var(--con-quick); }
+.con-range:hover::-webkit-slider-thumb { background-color: var(--con-on); }
+.con-range:hover::-moz-range-thumb { background-color: var(--con-on); }
+.con-range:active::-webkit-slider-thumb { background-color: #fff; border-width: 0 3px; }
+.con-range:active::-moz-range-thumb { background-color: #fff; border-width: 0 3px; }
+
+/* ---------- Choices ---------- */
+.con-choices { display: grid; gap: 4px; align-content: start; justify-items: start; }
+.con-choices > .con-legend { margin-bottom: 8px; }
+.con-choice { display: inline-flex; align-items: center; gap: 12px; min-height: 34px; cursor: pointer; }
+.con-choice:has(:disabled) { color: var(--con-soft); cursor: not-allowed; }
+.con-check, .con-radio, .con-switch { --edge: var(--con-line); position: relative; flex: none; width: 26px; height: 26px; margin: 0; border: 2px solid var(--edge); background: var(--con-well); appearance: none; cursor: inherit; transition: background-color var(--con-quick), border-color var(--con-quick), var(--con-ring-in); }
+.con-radio { border-radius: 13px; }
+.con-switch { width: 58px; border-radius: 13px; }
+.con-choice:hover > :not(:disabled) { --edge: var(--con-2); background-color: var(--con-dim); }
+.con-choice:active > :not(:disabled) { --edge: var(--con-on); background-color: var(--con-line); }
+.con-check:is(:checked, :indeterminate) { --edge: var(--con-1); background: var(--con-1); }
+.con-check::before { content: ""; position: absolute; inset: 1px; background: var(--con-ink); -webkit-mask: var(--con-i-check) center / contain no-repeat; mask: var(--con-i-check) center / contain no-repeat; clip-path: inset(0 100% 0 0); transition: clip-path var(--con-move) var(--con-ease), background-color var(--con-quick); }
+.con-check:is(:checked, :indeterminate)::before { clip-path: inset(0); }
+.con-check:indeterminate::before { -webkit-mask-image: var(--con-i-minus); mask-image: var(--con-i-minus); }
+.con-choice:hover > .con-check:is(:checked, :indeterminate):not(:disabled) { --edge: var(--con-2); background: var(--con-2); }
+.con-choice:active > .con-check:is(:checked, :indeterminate):not(:disabled) { --edge: var(--con-on); background: var(--con-on); }
+.con-radio:checked { --edge: var(--con-1); }
+.con-radio::before { content: ""; position: absolute; inset: 4px; border-radius: 7px; background: var(--con-1); scale: 0; transition: scale var(--con-move) var(--con-ease); }
+.con-radio:checked::before { scale: 1; }
+/* The switch: half a pill that is left or right. On is also brighter */
+.con-switch::before { content: ""; position: absolute; left: 3px; top: 3px; bottom: 3px; width: 22px; border-radius: 8px 0 0 8px; background: var(--con-line); transition: translate var(--con-move) var(--con-ease), border-radius var(--con-move) var(--con-ease), background-color var(--con-move); }
+.con-switch:checked { --edge: var(--con-1); }
+.con-switch:checked::before { translate: 26px 0; border-radius: 0 8px 8px 0; background: var(--con-1); }
+.con-check:disabled, .con-radio:disabled, .con-switch:disabled { --edge: var(--con-dim); background: none; }
+.con-segmented { display: flex; gap: var(--con-gap); }
+.con-segmented label { --c: var(--con-5); position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: flex-end; gap: 7px; height: 40px; padding: 0 12px 7px 20px; font: 400 var(--con-size-label)/1 var(--con-display); letter-spacing: .04em; white-space: nowrap; }
+.con-segmented label:first-child { border-radius: 20px 0 0 20px; }
+.con-segmented label:last-child { border-radius: 0 20px 20px 0; }
+/* The chosen part has a cut of its own */
+.con-segmented label::before { content: ""; position: absolute; z-index: 1; left: 11px; top: 0; bottom: 0; width: 5px; background: var(--con-ink); opacity: 0; scale: 1 0; transform-origin: top; transition: scale var(--con-move) var(--con-ease), opacity var(--con-press); }
+.con-segmented label:has(:checked)::before { opacity: 1; scale: 1 1; transition-delay: calc(var(--con-beat) * 4); }
+
+/* ---------- Table ---------- */
+.con-table-wrap { overflow-x: auto; }
+.con-table { width: 100%; border-collapse: separate; border-spacing: 4px; }
+.con-table th, .con-table td { padding: 0; text-align: left; font-weight: 500; white-space: nowrap; }
+.con-table tbody th, .con-table td { height: 42px; padding: 0 10px; background: var(--con-space); transition: background-color var(--con-quick), color var(--con-quick); }
+.con-sort, .con-cell { --c: var(--con-3); display: flex; align-items: flex-end; justify-content: space-between; gap: 10px; width: 100%; height: 36px; padding: 0 10px 6px; background: var(--c); color: var(--con-ink); font: 400 var(--con-size-label)/1 var(--con-display); letter-spacing: .04em; white-space: nowrap; }
+.con-cell :focus-visible { outline-color: var(--con-ink); }
+.con-cell > .con-choice { min-height: 0; gap: 8px; }
+.con-cell .con-check { width: 22px; height: 22px; --edge: var(--con-ink); }
+.con-cell .con-check:is(:checked, :indeterminate) { --edge: var(--con-ink); background: var(--con-ink); }
+.con-cell .con-check:is(:checked, :indeterminate)::before { background: var(--con-on); }
+.con-cell .con-choice:hover > .con-check, .con-cell .con-choice:hover > .con-check:is(:checked, :indeterminate):not(:disabled) { --edge: var(--con-on); background: var(--con-ink); }
+.con-cell .con-choice:active > .con-check, .con-cell .con-choice:active > .con-check:is(:checked, :indeterminate):not(:disabled) { --edge: #fff; background: #5c5c5c; }
+.con-sort > .con-icon { width: 14px; height: 14px; margin-bottom: 2px; opacity: .4; }
+.con-sort:hover > .con-icon, [aria-sort] > .con-sort > .con-icon { opacity: 1; }
+[aria-sort="ascending"] > .con-sort > .con-icon { rotate: 180deg; }
+.con-line-row:hover > * { background: var(--con-dim); }
+.con-line-row:has(.con-check:checked) > * { background: var(--con-on); color: var(--con-ink); transition-delay: calc(var(--con-beat) * (var(--n, 1) - 1)); }
+.con-line-row > :nth-child(2) { --n: 2; } .con-line-row > :nth-child(3) { --n: 3; } .con-line-row > :nth-child(4) { --n: 4; } .con-line-row > :nth-child(5) { --n: 5; } .con-line-row > :nth-child(6) { --n: 6; }
+.con-line-row:has(.con-check:checked):hover > * { background: color-mix(in srgb, var(--con-on), #000 10%); }
+.con-line-row:has(.con-check:checked) .con-check { --edge: var(--con-ink); background: var(--con-ink); }
+.con-line-row:has(.con-check:checked) .con-check::before { background: var(--con-on); }
+.con-line-row:has(.con-check:checked) .con-choice:hover > .con-check:not(:disabled) { --edge: var(--con-ink); background: #4a4a4a; }
+.con-line-row:has(.con-check:checked) .con-choice:active > .con-check:not(:disabled) { --edge: var(--con-ink); background: #707070; }
+.con-line-row:has(.con-check:checked) :focus-visible { outline-color: var(--con-ink); }
+
+/* ---------- Messages and overlays ---------- */
+.con-alert { --c: var(--con-6); display: flex; gap: var(--con-gap); min-height: 76px; }
+.con-alert__cap { flex: none; display: flex; align-items: center; justify-content: center; width: 66px; padding-left: 8px; border-radius: 38px 0 0 38px; background: var(--c); color: var(--con-ink); }
+.con-alert__cap > .con-icon { width: 30px; height: 30px; }
+.con-alert > p { flex: 1; min-width: 0; align-self: center; padding: 8px 12px; }
+.con-alert__title { display: block; margin-bottom: 5px; font: 400 27px/1 var(--con-display); letter-spacing: .03em; color: var(--c); }
+.con-alert__end { flex: none; width: 14px; background: var(--c); }
+.con-alert--success { --c: var(--con-good); }
+.con-alert--warning { --c: var(--con-warn); }
+.con-alert--error { --c: var(--con-bad); }
+/* Tooltip: on a leader line */
+.con-tip { position: relative; display: inline-flex; }
+.con-tooltip { position: absolute; z-index: 6; left: 26px; bottom: calc(100% + 26px); padding: 5px 16px 5px 11px; border-radius: 0 17px 17px 0; background: var(--con-6); color: var(--con-ink); white-space: nowrap; visibility: hidden; clip-path: inset(100% 100% -30px -6px); transition: clip-path var(--con-move) var(--con-ease), visibility var(--con-move); }
+.con-tooltip::before { content: ""; position: absolute; left: 0; top: 100%; width: 2px; height: 20px; background: var(--con-6); }
+.con-tooltip::after { content: ""; position: absolute; left: -4px; top: calc(100% + 14px); width: 10px; height: 12px; background: var(--con-6); clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+.con-tip:hover > .con-tooltip, .con-tip:focus-within > .con-tooltip, .con-tip.is-open > .con-tooltip { visibility: visible; clip-path: inset(-2px -2px -30px -6px); }
+.con-menu { position: relative; display: flex; flex-direction: column; gap: var(--con-gap); width: 236px; margin-top: var(--con-gap); padding-left: 22px; background: var(--con-space); }
+.con-menu::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 16px; border-radius: 16px 0 0 16px; background: var(--con-5); }
+.con-menu [role="menuitem"] { --c: var(--con-2); display: flex; align-items: flex-end; justify-content: space-between; height: 42px; padding: 0 12px 8px; font: 400 var(--con-size-button)/1 var(--con-display); letter-spacing: .04em; }
+.con-divider { width: 100%; height: 4px; margin: 0; border: 0; background: var(--con-5); }
+.con-menu .con-menu__danger { --c: var(--con-bad); }
+/* A dialog is a small frame */
+.con-dialog { --con-rail: 62px; --con-arm: 34px; --con-elbow: 78px; --con-r-out: 48px; --con-r-in: 20px; --con-beam: 24px; --con-pad: 22px; width: min(480px, 100%); padding: 0; border: 0; background: none; color: var(--con-text); }
+.con-dialog .con-beam__title { color: var(--con-bad); }
+.con-dialog .con-row { margin-top: 22px; }
+.con-dialog .con-block { justify-content: center; align-items: center; padding: 0; }
+.con-dialog .con-icon--trash { width: 26px; height: 26px; }
+dialog.con-dialog { max-width: calc(100vw - 32px); margin: auto; padding: 14px; box-sizing: border-box; }
+dialog.con-dialog:not([open]) { display: none; }
+/* The card has no fill, so its elbows are cut to shape: a level strip, an upright one, and the inner curve between them */
+.con-dialog .con-elbow { --at: left; --to: top; --round: 100% 100%;
+  --cut-out: linear-gradient(#000 0 0) var(--at) var(--to) / 100% var(--con-beam) no-repeat, linear-gradient(#000 0 0) var(--at) var(--to) / var(--con-rail) 100% no-repeat,
+    radial-gradient(circle var(--con-r-in) at var(--round), #0000 calc(100% - .5px), #000) var(--at) calc(var(--con-rail) - 1px) var(--to) calc(var(--con-beam) - 1px) / calc(var(--con-r-in) + 1px) calc(var(--con-r-in) + 1px) no-repeat;
+  -webkit-mask: var(--cut-out); mask: var(--cut-out); }
+.con-dialog .con-elbow--tr { --at: right; --round: 0 100%; }
+.con-dialog .con-elbow--bl { --to: bottom; --round: 100% 0; }
+.con-dialog .con-elbow--br { --at: right; --to: bottom; --round: 0 0; }
+.con-dialog .con-elbow::after { background: none; }
+dialog.con-dialog::backdrop { background: var(--con-shade); }
+.con-accordion { display: grid; gap: var(--con-gap); }
+.con-accordion__head { --c: var(--con-3); position: relative; display: flex; align-items: flex-end; justify-content: space-between; height: var(--con-tall); padding: 0 14px 8px 42px; border-radius: 22px 0 0 22px; font: 400 var(--con-size-button)/1 var(--con-display); letter-spacing: .04em; list-style: none; }
+.con-accordion__head::after { content: ""; position: absolute; top: -1px; bottom: -1px; left: 22px; width: 5px; background: var(--con-space); }
+.con-accordion__head::-webkit-details-marker { display: none; }
+.con-accordion__head > .con-icon { width: 17px; height: 17px; margin-bottom: 2px; }
+.con-accordion__item[open] > .con-accordion__head > .con-icon { rotate: 180deg; }
+.con-accordion__body { position: relative; margin-top: var(--con-gap); padding: 14px 12px 14px 42px; }
+.con-accordion__body::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 22px; border-radius: 0 0 0 22px; background: var(--con-3); }
+.con-empty { display: grid; justify-items: center; gap: 14px; text-align: center; }
+
+/* ---------- Motion ---------- */
+/* States change at once and the motion only follows. Most of it is transitions, above. Here: opening and closing, and effects that
+   the script starts with data-con-fx and takes away when they are over */
+
+/* Hover: the cap moves off a little, a beat after the light. Press: a small dip */
+@media (prefers-reduced-motion: no-preference) {
+  .con-btn:is(:hover, .is-hover):not(:disabled)::after { scale: 1.8 1; transition-delay: calc(var(--con-beat) * 2); }
+  .con-box:is(:hover, :focus-within):not(:has(> :disabled))::before { translate: -3px 0; transition-delay: calc(var(--con-beat) * 2); }
+  .con-btn:active, .con-inset:active, .con-page-btn:active { scale: .97; }
+}
+
+/* Open and close. A closed thing is [hidden] or closed at once; the browser keeps drawing it until the wipe is over */
+[data-con-live] .con-menu, .con-listbox { clip-path: inset(-8px); transition: clip-path var(--con-move) var(--con-ease), opacity var(--con-move), display var(--con-move) allow-discrete; }
+.con-menu[hidden], .con-listbox[hidden] { clip-path: inset(-8px -8px 100% -8px); opacity: 0; pointer-events: none; }
+dialog.con-dialog { clip-path: inset(0); transition: clip-path var(--con-move) var(--con-ease), opacity var(--con-move), display var(--con-move) allow-discrete, overlay var(--con-move) allow-discrete; }
+dialog.con-dialog:not([open]) { clip-path: inset(0 30% 45% 0); opacity: 0; pointer-events: none; }
+dialog.con-dialog::backdrop { opacity: 0; transition: opacity var(--con-move), display var(--con-move) allow-discrete, overlay var(--con-move) allow-discrete; }
+dialog.con-dialog[open]::backdrop { opacity: 1; }
+[data-con-live] .con-alert { transition: clip-path var(--con-slow) var(--con-ease), opacity var(--con-quick); clip-path: inset(0); }
+@starting-style {
+  [data-con-live] .con-menu:not([hidden]), .con-listbox:not([hidden]) { clip-path: inset(-8px -8px 100% -8px); opacity: 0; }
+  dialog.con-dialog[open] { clip-path: inset(0 30% 45% 0); opacity: 0; }
+  dialog.con-dialog[open]::backdrop { opacity: 0; }
+  [data-con-live] .con-alert { clip-path: inset(0 100% 0 0); opacity: 0; }
+}
+@supports (appearance: base-select) {
+  .con-select > select::picker(select) { clip-path: inset(0 0 100% 0); opacity: 0; transition: clip-path var(--con-move) var(--con-ease), opacity var(--con-move), display var(--con-move) allow-discrete, overlay var(--con-move) allow-discrete; }
+  .con-select > select:open::picker(select) { clip-path: inset(0); opacity: 1; }
+  @starting-style { .con-select > select:open::picker(select) { clip-path: inset(0 0 100% 0); opacity: 0; } }
+}
+.con-accordion__item { interpolate-size: allow-keywords; }
+.con-accordion__item::details-content { block-size: 0; overflow: clip; opacity: 0; transition: block-size var(--con-move) var(--con-ease), opacity var(--con-move), content-visibility var(--con-move) allow-discrete; }
+.con-accordion__item[open]::details-content { block-size: auto; opacity: 1; }
+
+/* The light on a block: a flat layer under its label. .con-segmented uses ::after, because ::before is its cut */
+[data-con-fx~="in"]:not(.con-segmented label)::before, [data-con-fx~="out"]:not(.con-segmented label)::before, .con-segmented [data-con-fx]::after,
+[data-con-fx~="sweep"]::before, [data-con-fx~="pass"]::before, .con-btn--wait::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--con-on); opacity: 0; pointer-events: none; }
+/* From the old chosen block to the new one */
+.con [data-con-fx~="in"] { transition: background-color 0s linear var(--con-move), var(--con-ring-in); }
+[data-con-fx~="in"]:hover::before, .con-segmented [data-con-fx~="in"]:hover::after { background: var(--hover); }
+[data-con-fx~="in"]:not(.con-segmented label)::before, .con-segmented [data-con-fx~="in"]::after { animation: con-in var(--con-move) var(--con-ease); }
+[data-con-fx~="out"]:not(.con-segmented label)::before, .con-segmented [data-con-fx~="out"]::after { animation: con-out var(--con-move) var(--con-ease); }
+@keyframes con-in { from { opacity: 1; clip-path: var(--con-clip); } to { opacity: 1; clip-path: inset(0); } }
+@keyframes con-out { from { opacity: 1; clip-path: inset(0); } to { opacity: 1; clip-path: var(--con-clip); } }
+/* The chosen tab comes down, the old one goes up */
+.con-tab[data-con-fx~="in"] { animation: con-tab-in var(--con-move) var(--con-ease); }
+.con-tab[data-con-fx~="out"] { animation: con-tab-out var(--con-move) var(--con-ease); }
+.con .con-tab[data-con-fx~="out"]::before { top: -13px; }
+@keyframes con-tab-in { from { translate: 0 -16px; clip-path: inset(16px -8px -8px); } to { translate: 0 0; clip-path: inset(0 -8px -8px); } }
+@keyframes con-tab-out { from { translate: 0 13px; box-shadow: 0 -13px 0 var(--c); clip-path: inset(-13px -8px -8px); } to { translate: 0 0; box-shadow: 0 -13px 0 var(--c); clip-path: inset(0 -8px -8px); } }
+/* After a click the light runs once along the block; a frame answers with one soft pass */
+[data-con-fx~="sweep"]::before { animation: con-sweep var(--con-slow) linear; }
+.con-btn--text[data-con-fx~="sweep"]::before { background: var(--con-dim); }
+@keyframes con-sweep { from { opacity: .7; clip-path: inset(0 100% 0 0); } 45%, 55% { clip-path: inset(0 30% 0 30%); } to { opacity: .7; clip-path: inset(0 0 0 100%); } }
+[data-con-fx~="pass"] { position: relative; isolation: isolate; }
+[data-con-fx~="pass"]::before { animation: con-pass var(--con-slow) calc(var(--con-beat) * var(--i, 0)) ease-in-out; }
+@keyframes con-pass { 45% { opacity: .5; } }
+/* Working: the light runs along the block until the work is done */
+.con-btn--wait::before { animation: con-sweep calc(1.3s * var(--con-motion)) linear infinite; }
+/* Contents */
+[data-con-fx~="come"] { animation: con-come var(--con-move) calc(var(--con-beat) * var(--i, 0)) var(--con-ease) backwards; }
+[data-con-fx~="move"] { animation: con-move var(--con-slow) var(--con-ease); }
+[data-con-fx~="roll"] { animation: con-roll var(--con-quick) var(--con-ease); }
+[data-con-fx~="write"] { animation: con-write var(--con-move) var(--con-ease); }
+[data-con-fx~="gone"] { position: absolute; margin: 0; opacity: 0; pointer-events: none; animation: con-gone var(--con-quick) linear; }
+.con-box[data-con-fx~="wrong"]::before { animation: con-wrong calc(var(--con-slow) * 1.4) ease-in-out; }
+.con-drop[data-con-fx~="lit"] { animation: con-lit calc(var(--con-slow) * 1.4) var(--con-ease); }
+@keyframes con-come { from { opacity: 0; translate: 0 8px; } }
+@keyframes con-move { from { translate: var(--dx, 0) var(--dy, 0); } }
+@keyframes con-roll { from { opacity: .5; translate: 0 var(--dy, 6px); } }
+@keyframes con-write { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0); } }
+@keyframes con-gone { from { opacity: 1; clip-path: inset(0); } to { opacity: 1; clip-path: inset(0 100% 0 0); } }
+@keyframes con-wrong { 50% { opacity: .5; } }
+@keyframes con-lit { from { border-color: var(--con-on); } }
+/* A frame wakes up when it is first shown. Its labels and contents do not wait for it */
+:is(.con-seg, .con-cap, .con-elbow), .con-rail > .con-block:not(.con-nav__link), .con-gauge__cell.is-on { animation: con-wake var(--con-slow) ease-out backwards; }
+@keyframes con-wake { from { opacity: .4; } }
+:is(.con-seg, .con-cap, .con-elbow, .con-block, .con-gauge__cell):nth-child(2) { animation-delay: calc(var(--con-beat) * 2); }
+:is(.con-seg, .con-cap, .con-elbow, .con-block, .con-gauge__cell):nth-child(3) { animation-delay: calc(var(--con-beat) * 4); }
+:is(.con-seg, .con-cap, .con-elbow, .con-block, .con-gauge__cell):nth-child(4) { animation-delay: calc(var(--con-beat) * 6); }
+:is(.con-seg, .con-cap, .con-elbow, .con-block, .con-gauge__cell):nth-child(5) { animation-delay: calc(var(--con-beat) * 8); }
+:is(.con-seg, .con-cap, .con-elbow, .con-block, .con-gauge__cell):nth-child(6) { animation-delay: calc(var(--con-beat) * 10); }
+:is(.con-seg, .con-cap, .con-elbow, .con-block, .con-gauge__cell):nth-child(7) { animation-delay: calc(var(--con-beat) * 12); }
+:is(.con-seg, .con-cap, .con-elbow, .con-block, .con-gauge__cell):nth-child(8) { animation-delay: calc(var(--con-beat) * 14); }
+dialog.con-dialog * { animation-name: none; }   /* it has its own opening */
+dialog.con-dialog [data-con-fx~="sweep"]::before { animation-name: con-sweep; }
+/* While the colour mode fades, the colours of the page follow it frame by frame */
+[data-con-fading] .con *, [data-con-fading] .con [data-con-fx] { transition: none; }
+
+/* ---------- Colours for any block, beam, badge, button or gauge ---------- */
+.con .con-c1 { --c: var(--con-1); } .con .con-c2 { --c: var(--con-2); } .con .con-c3 { --c: var(--con-3); } .con .con-c4 { --c: var(--con-4); }
+.con .con-c5 { --c: var(--con-5); } .con .con-c6 { --c: var(--con-6); } .con .con-c7 { --c: var(--con-7); } .con .con-c0 { --c: var(--con-dim); }
+.con .con-good { --c: var(--con-good); } .con .con-warn { --c: var(--con-warn); } .con .con-bad { --c: var(--con-bad); }
+
+/* ---------- Narrow windows ---------- */
+@media (max-width: 1000px) { :root { --con-rail: 120px; --con-arm: 90px; } .con-columns { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 700px) {
+  :root { --con-rail: 24px; --con-arm: 40px; --con-elbow: 84px; --con-r-out: 44px; --con-r-in: 20px; --con-beam: 24px; --con-pad: 14px; --con-size-hero: 66px; --con-size-title: 33px; }
+  .con-page { padding: 12px 10px; }
+  .con-footer { --con-elbow: 84px; }
+  .con-frame--nav { --con-rail: 88px; --con-r-out: 56px; --con-elbow: 100px; --con-pad: 26px; }
+  .con-nav__link::after { width: 10px; }
+  .con-frame--arch { grid-template-columns: var(--con-rail) minmax(0, 1fr); --con-rail-2: 0px; }
+  .con-frame--arch > .con-main { padding-right: 0; }
+  .con-frame--arch > .con-rail:not(:nth-child(2)), .con-frame--arch > .con-beam > .con-elbow--thin { display: none; }
+  .con-frame:not(.con-frame--nav, .con-dialog) .con-rail > .con-block { font-size: 0; }
+  .con-footer .con-code, .con-frame:not(.con-frame--nav) .con-block > .con-code, .con-frame:not(.con-frame--nav) .con-elbow > .con-code { display: none; }
+  .con-beam--tabs { --con-beam: 48px; --con-elbow: 128px; --con-arm: 10px; --con-r-out: 34px; --con-r-in: 10px; }
+  .con-beam--tabs ~ .con-main { padding-top: 40px; }
+  .con-beam--tabs ~ .con-rail { padding-top: 86px; }
+  .con-tab { padding-left: 8px; padding-right: 8px; font-size: 20px; }
+  .con-form { gap: 18px 16px; }
+  .con-bar--app { --con-beam: 36px; }
+}
+@media (max-width: 480px) {
+  .con-form { grid-template-columns: minmax(0, 1fr); }
+  .con-page-btn { min-width: 38px; }
+  .con-page-btn[aria-current] { min-width: 50px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :root { --con-motion: 0; transition: none !important; }
+  .con *, .con *::before, .con *::after { animation: none !important; transition: none !important; }
+}

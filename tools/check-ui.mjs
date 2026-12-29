@@ -86,7 +86,8 @@ const HELPERS = `(() => {
     const r = e.getBoundingClientRect(), l = e.matches("label") ? null : T.list[i].closest("label")?.getBoundingClientRect();
     const corner = Math.min(parseFloat(drawn(e) ? e.querySelector("rect")?.getAttribute("rx") : getComputedStyle(e).borderTopLeftRadius) || 0, r.width / 2, r.height / 2);
     return { round: 2 * (r.width + r.height) - (8 - 2 * Math.PI) * corner, x: r.x + scrollX, y: r.y + scrollY, w: r.width, h: r.height, cx: r.x + Math.min(r.width / 2, innerWidth - r.x - 2), cy: r.y + Math.min(r.height, innerHeight - r.y) / 2, label: !!l }; };
-  T.still = () => { T.style("*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}"); };
+  T.still = () => { T.style("*,*::before,*::after{transition:none!important;animation:none!important;caret-color:transparent!important}");
+    for (const part of ["::backdrop", "::details-content", "::picker(select)"]) T.style("*" + part + "{transition:none!important;animation:none!important}"); };   // each alone: a browser that lacks one drops its rule
   T.status = (e) => [e.checked, e.indeterminate, e.getAttribute("aria-expanded"), e.getAttribute("aria-selected"), e.getAttribute("aria-pressed"), e.parentElement.open].join();
   // The first element that sticks out sideways, and is not in a scroll container
   T.outside = () => { for (const e of drawn(root) ? [] : root.querySelectorAll("*")) { const r = e.getBoundingClientRect(); let p = e;
@@ -231,8 +232,9 @@ async function main() {
   const reached = new Set();
   for (let n = 0; n < controls.length + 40; n++) {
     for (const type of ["keyDown", "keyUp"]) await send("Input.dispatchKeyEvent", { type, key: "Tab", code: "Tab", windowsVirtualKeyCode: 9 });
-    const now = await js("({ i: __ui.list.indexOf(document.activeElement), ring: document.activeElement.matches(':focus-visible') || [document.activeElement, __ui.face(document.activeElement)].some((e) => { const s = getComputedStyle(e); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0; }) })");
-    if (now.i >= 0) { reached.add(now.i); if (!now.ring) failures.push(`${controls[now.i].what} "${controls[now.i].name}": Tab does not show focus`); }
+    const now = await js("((at) => at && { i: __ui.list.indexOf(at), ring: at.matches(':focus-visible') || [at, __ui.face(at)].some((e) => { const s = getComputedStyle(e); return s.outlineStyle !== 'none' && parseFloat(s.outlineWidth) > 0; }) })(document.activeElement)");
+    if (now?.i >= 0) {                                             // an SVG has no active element between two rounds
+      reached.add(now.i); if (!now.ring) failures.push(`${controls[now.i].what} "${controls[now.i].name}": Tab does not show focus`); }
   }
   const groups = await js("__ui.list.map((e) => e.type === 'radio' || e.tabIndex < 0)");
   const missed = controls.filter((c, i) => !reached.has(i) && !groups[i]);
@@ -290,7 +292,7 @@ async function deeper(controls) {
     const box = await js(`__ui.box(${i})`), face = `__ui.face(__ui.list[${i}])`;
     await mouse("mouseMoved", box.cx, box.cy);
     lows.hover = Math.min(lows.hover, await worst(face, "with the mouse on it"));
-    if (c.what.startsWith("select")) continue;
+    if (/^(select|input:(date|time))/.test(c.what)) continue;       // a pressed date or time has one part in the browser's own colours
     await mouse("mousePressed", box.cx, box.cy, left);
     lows.press = Math.min(lows.press, await worst(face, "while pressed"));
     await away();
@@ -311,7 +313,7 @@ async function deeper(controls) {
     const pic = await shot(clip), ox = e.x - clip.x, oy = e.y - clip.y, lines = [];
     if (e.range) for (let x = ox + 14; x < ox + e.w - 14; x += 6) lines.push([x, oy, 0, 1, 0, e.h / 2]);
     else {
-      const R = e.corner, W = e.w, H = e.h;
+      const R = Math.max(1, e.corner), W = e.w, H = e.h;           // 1: at a square corner of a box between two pixels, the line would run beside it
       for (let x = R; x <= W - R; x += 6) lines.push([ox + x, oy, 0, 1, -4, 5], [ox + x, oy + H, 0, -1, -4, 5]);
       for (let y = R; y <= H - R; y += 6) lines.push([ox, oy + y, 1, 0, -4, 5], [ox + W, oy + y, -1, 0, -4, 5]);
       for (const [cx, cy, from] of [[W - R, H - R, 0], [R, H - R, 90], [R, R, 180], [W - R, R, 270]]) for (let a = from; a < from + 90; a += 12) { const c = Math.cos(a * Math.PI / 180), s = Math.sin(a * Math.PI / 180); lines.push([ox + cx + R * c, oy + cy + R * s, -c, -s, -4, 5]); }
@@ -321,7 +323,10 @@ async function deeper(controls) {
       for (let t = from; t <= to; t += .5) { const u = Math.floor(x + dx * t), v = Math.floor(y + dy * t); if (u >= 0 && v >= 0 && u < pic.w && v < pic.h) seen.push(pic.at(u, v)); }
       seen.sort((p, q) => lum(p) - lum(q));
       return ratio(seen[0], seen.at(-1));
-    }).sort((p, q) => p - q), value = values[Math.floor(values.length * .05)];
+    });
+    if (e.range) values.forEach((v, i) => { values[i] = Math.max(v, values[i + 1] ?? v); });   // a cut of a few px beside the handle is not a lost edge
+    values.sort((p, q) => p - q);
+    const value = values[Math.floor(values.length * .05)];
     if (value < weakest.value) weakest = { value, name: e.name };
     if (value < 3) failures.push(`edge ${value.toFixed(2)}: "${e.name}"`);
   }

@@ -1,0 +1,1820 @@
+<svg xmlns="http://www.w3.org/2000/svg" class="con" width="1280" height="3291" viewBox="0 0 1280 3291" role="group" aria-labelledby="title">
+  <title id="title">Starfleet UI Standard (SVG) demo: user profile</title>
+  <style>
+    /* Starfleet UI Standard: flat colour blocks on black, swept elbows, pill ends, tall narrow capitals.
+       Change the custom properties to re-theme. data-mode="blue", "gray", "amber" or "red" on the root or a group changes its colours. */
+    /* font */ @font-face { font-family: "Console Narrow"; src: url("data:font/ttf;base64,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"); } /* end font */
+    :root {
+      /* Shapes */
+      --con-gap: 6px;                    /* the black cut between two blocks */
+      --con-beam: 28px;                  /* thickness of a level bar. Capitals of a title in it are just as high */
+      --con-rail: 176px;                 /* width of an upright bar */
+      --con-arm: 132px;                  /* how far an elbow reaches past its rail */
+      --con-elbow: 146px;                /* height of an elbow */
+      --con-r-out: 88px;                 /* its outer curve */
+      --con-r-in: 34px;                  /* its inner curve */
+      --con-pad: 28px;                   /* from a frame to its contents */
+      --con-tall: 44px;                  /* height of controls */
+    
+      /* Type */
+      --con-display: "Console Narrow", "Avenir Next Condensed", "Arial Narrow", Impact, sans-serif;
+      --con-body: "Avenir Next Condensed", "Roboto Condensed", "Bahnschrift SemiCondensed", "Arial Narrow", system-ui, sans-serif;
+      --con-size: 17px;
+      --con-size-label: 20px;
+      --con-size-button: 23px;
+      --con-size-code: 16px;
+      --con-size-title: 39px;
+      --con-size-hero: 92px;
+    
+      /* Motion. --con-motion: 0 turns all of it off, 2 makes it half as fast */
+      --con-motion: 1;
+      --con-press: calc(.06s * var(--con-motion));  /* a press lights up */
+      --con-quick: calc(.14s * var(--con-motion));  /* hover, focus ring, marks */
+      --con-move: calc(.24s * var(--con-motion));   /* light and blocks that move, things that open and close */
+      --con-slow: calc(.34s * var(--con-motion));   /* one pass of light, rows that change places, a change of colour mode */
+      --con-beat: calc(.02s * var(--con-motion));   /* from one block to the next */
+      --con-ease: cubic-bezier(.22, .7, .25, 1);
+    }
+    /* Typed, so that a change of data-mode fades */
+    @property --con-1 { syntax: "&lt;color>"; inherits: true; initial-value: #000; } @property --con-2 { syntax: "&lt;color>"; inherits: true; initial-value: #000; } @property --con-3 { syntax: "&lt;color>"; inherits: true; initial-value: #000; }
+    @property --con-4 { syntax: "&lt;color>"; inherits: true; initial-value: #000; } @property --con-5 { syntax: "&lt;color>"; inherits: true; initial-value: #000; } @property --con-6 { syntax: "&lt;color>"; inherits: true; initial-value: #000; }
+    @property --con-7 { syntax: "&lt;color>"; inherits: true; initial-value: #000; } @property --con-on { syntax: "&lt;color>"; inherits: true; initial-value: #000; } @property --con-title { syntax: "&lt;color>"; inherits: true; initial-value: #000; }
+    @property --con-text { syntax: "&lt;color>"; inherits: true; initial-value: #000; } @property --con-soft { syntax: "&lt;color>"; inherits: true; initial-value: #000; } @property --con-dim { syntax: "&lt;color>"; inherits: true; initial-value: #000; }
+    @property --con-line { syntax: "&lt;color>"; inherits: true; initial-value: #000; } @property --con-well { syntax: "&lt;color>"; inherits: true; initial-value: #000; } @property --con-good { syntax: "&lt;color>"; inherits: true; initial-value: #000; }
+    @property --con-warn { syntax: "&lt;color>"; inherits: true; initial-value: #000; } @property --con-bad { syntax: "&lt;color>"; inherits: true; initial-value: #000; }
+    :where(:root, [data-mode]) {
+      transition: --con-1 var(--con-slow) linear, --con-2 var(--con-slow) linear, --con-3 var(--con-slow) linear, --con-4 var(--con-slow) linear, --con-5 var(--con-slow) linear, --con-6 var(--con-slow) linear, --con-7 var(--con-slow) linear, --con-on var(--con-slow) linear, --con-title var(--con-slow) linear, --con-text var(--con-slow) linear, --con-soft var(--con-slow) linear, --con-dim var(--con-slow) linear, --con-line var(--con-slow) linear, --con-well var(--con-slow) linear, --con-good var(--con-slow) linear, --con-warn var(--con-slow) linear, --con-bad var(--con-slow) linear;
+    }
+    /* Colours. 1 to 7 are the blocks: black text goes on all of them */
+    :root, [data-mode="warm"] {
+      --con-1: #ff9d1e;                  /* orange */
+      --con-2: #ffc58f;                  /* peach */
+      --con-3: #d9696a;                  /* salmon */
+      --con-4: #c48ac9;                  /* lilac */
+      --con-5: #9583f5;                  /* violet */
+      --con-6: #b0c4fb;                  /* pale blue */
+      --con-7: #fa6328;                  /* red orange */
+      --con-on: #fff3dc;                 /* chosen, current */
+      --con-title: #ff9d1e;              /* titles */
+      --con-text: #ffe3c4;
+      --con-soft: #d3addb;               /* second text */
+      --con-dim: #2c2230;                /* unlit block; text of --con-soft goes on it */
+      --con-line: #a77fb0;               /* edge of a field: at least 3:1 on black */
+      --con-well: #120c12;               /* inside of a field */
+      --con-good: #8fe3bd;
+      --con-warn: #ffd84a;
+      --con-bad: #ff5a48;
+    }
+    [data-mode="blue"] {
+      --con-1: #3f8dff; --con-2: #8fc1ff; --con-3: #3572f0; --con-4: #6aa3f5; --con-5: #4b80ff; --con-6: #a9d8ff; --con-7: #ffab2e;
+      --con-title: #ffab2e; --con-on: #eaf6ff; --con-text: #cfe5ff; --con-soft: #8fb8f2; --con-dim: #0c1d45; --con-line: #4f80d6; --con-well: #050c1e;
+    }
+    [data-mode="gray"] {
+      --con-1: #b4b4b4; --con-2: #d2d2d2; --con-3: #868686; --con-4: #a0a0a0; --con-5: #919191; --con-6: #c4c4c4; --con-7: #7d7d7d;
+      --con-title: #d2d2d2; --con-on: #ffffff; --con-text: #e2e2e2; --con-soft: #b0b0b0; --con-dim: #262626; --con-line: #858585; --con-well: #0d0d0d;
+    }
+    [data-mode="amber"] {
+      --con-1: #ffb400; --con-2: #ffd970; --con-3: #b98312; --con-4: #d69a1c; --con-5: #a8780f; --con-6: #ffe59b; --con-7: #e8891a;
+      --con-title: #ffb400; --con-on: #fff8df; --con-text: #ffe9ae; --con-soft: #dcb458; --con-dim: #2f2307; --con-line: #a3791c; --con-well: #120d02;
+    }
+    [data-mode="red"] {
+      --con-1: #ff4136; --con-2: #ff9c94; --con-3: #e23a30; --con-4: #f0665c; --con-5: #db4438; --con-6: #ffb8b2; --con-7: #ff7a4a;
+      --con-title: #ff4136; --con-on: #fff0ee; --con-text: #ffd3ce; --con-soft: #ff978e; --con-dim: #3a0a08; --con-line: #d5544a; --con-well: #160403;
+    }
+    :root, [data-mode] {
+      --con-space: #000;                 /* the screen, and the cuts */
+      --con-ink: #000;                   /* text on a block */
+      --con-focus: #fff;
+      --con-shade: rgb(0 0 0 / .9);      /* over the page behind an open dialog. The text of the dialog lies on it */
+    }
+
+    /* Page and type. Text and icons take the colour of their group. A face takes --c */
+    .con { color: var(--con-text); font: 500 var(--con-size) var(--con-body); -webkit-tap-highlight-color: transparent; }
+    .con [data-mode] { color: var(--con-text); }
+    :where(.con) text { fill: currentColor; white-space: pre; }
+    .con-wall { fill: var(--con-space); }
+    .con-face, .con-line, .con-solid, .con text, .con-mark-line, .con-mark, .con-tick, .con-thumb { transition: fill var(--con-move) var(--con-ease), stroke var(--con-move) var(--con-ease), scale var(--con-move) var(--con-ease), translate var(--con-move) var(--con-ease); }
+    :hover > .con-face, :hover > use, :hover > text { transition-duration: var(--con-quick); }
+    .con-face { fill: var(--c); }
+    .con-before, .con-after { fill: var(--c); transform-box: fill-box; transform-origin: center; transition: fill var(--con-move), scale var(--con-move) var(--con-ease), translate var(--con-move) var(--con-ease); }
+    .con .con-soft, .con-help, .con-placeholder { color: var(--con-soft); }
+    .con-placeholder { fill: var(--con-soft); }
+    .con-hero, .con-title, .con-code, .con-beam__title, .con-block, .con-data, .con-scale, .con-avatar, .con-badge, .con-gauge__label, .con-tab, .con-page-btn, .con-btn, .con-label, .con-legend, .con-cell, .con-sort, .con-segmented, .con-menu, .con-accordion__head, .con-plot text { font-family: var(--con-display); font-weight: 400; letter-spacing: .04em; }
+    .con-hero, .con-title, .con-beam__title { color: var(--con-title); letter-spacing: 0; }
+    .con-hero { font-size: var(--con-size-hero); }
+    .con-title { font-size: var(--con-size-title); }
+    .con-beam__title { font-size: 38.9px; }
+    .con-bar > .con-beam__title { font-size: 36.1px; }
+    .con-bar--app > .con-beam__title { font-size: 61.1px; }
+    .con-dialog .con-beam__title { font-size: 33.3px; color: var(--con-bad); }
+    .con-code, .con-scale { font-size: var(--con-size-code); }
+    .con-scale { color: var(--con-soft); }
+    .con-data { font-size: 17px; letter-spacing: .03em; }
+    .con .con-t1 { color: var(--con-1); } .con .con-t2 { color: var(--con-2); } .con .con-t3 { color: var(--con-3); } .con .con-t4 { color: var(--con-4); }
+    .con .con-t5 { color: var(--con-5); } .con .con-t6 { color: var(--con-6); } .con .con-t7 { color: var(--con-7); }
+    .con-line { fill: none; stroke: currentColor; stroke-width: 2.4; transform-origin: 10px 10px; rotate: var(--turn, 0deg); }
+    .con-solid { fill: currentColor; stroke: none; }
+
+    /* Focus: a white ring that fits in the cut between two blocks */
+    .con-ring { display: none; fill: none; stroke: var(--con-focus); stroke-width: 3; pointer-events: none; transition: stroke-width var(--con-quick) var(--con-ease), opacity var(--con-quick); }
+    .con :focus { outline: none; }
+    :focus-visible > .con-ring, .is-focus > .con-ring, .con-box:has(> :focus-visible:not(.con-inset), > .is-focus) > .con-ring { display: inline; }
+    @starting-style { :focus-visible > .con-ring, .con-box:has(> :focus-visible:not(.con-inset)) > .con-ring { stroke-width: 9; opacity: .4; } }
+
+    /* Frames */
+    .con-elbow, .con-block { color: var(--con-ink); }
+    .con-block { font-size: var(--con-size-label); }
+    :is(.con-seg, .con-block, .con-gauge__cell.is-on, .con-alert__end) > rect.con-face { shape-rendering: crispEdges; }
+    .con-bracket { --c: var(--con-1); }
+    .con-bracket > .con-face { fill: #0000; stroke: var(--c); stroke-width: 8; }
+    .con-bracket > .con-before { fill: var(--con-space); }
+
+    /* Drawings */
+    .con-s1 { stroke: var(--con-1); } .con-s2 { stroke: var(--con-2); } .con-s3 { stroke: var(--con-3); } .con-s4 { stroke: var(--con-4); }
+    .con-s5 { stroke: var(--con-5); } .con-s6 { stroke: var(--con-6); } .con-s7 { stroke: var(--con-7); } .con-s0 { stroke: var(--con-dim); }
+    .con-f1 { fill: var(--con-1); } .con-f2 { fill: var(--con-2); } .con-f3 { fill: var(--con-3); } .con-f4 { fill: var(--con-4); }
+    .con-f5 { fill: var(--con-5); } .con-f6 { fill: var(--con-6); } .con-f7 { fill: var(--con-7); } .con-f0 { fill: var(--con-dim); }
+    .con-plot { fill: none; }
+    .con-plot text { fill: inherit; stroke: none; font-size: 20px; }
+
+    /* Avatar, badge, gauge */
+    .con-avatar { --c: var(--con-6); color: var(--con-ink); font-size: 25px; }
+    .con-avatar--large { color: var(--con-on); font-size: 70px; }
+    .con-avatar--large > svg { fill: none; }
+    .con-badge { --c: var(--con-4); color: var(--con-ink); font-size: 18px; letter-spacing: .05em; }
+    .con-gauge { --c: var(--con-1); }
+    .con-gauge__cell > .con-face { fill: none; stroke: var(--con-line); stroke-width: 2; }
+    .con-gauge__cell.is-on > .con-face { fill: var(--c); stroke: var(--c); }
+    .con-gauge__label { font-size: var(--con-size-label); color: var(--con-6); }
+
+    /* Colour steps, for everything that can be pressed */
+    .con-btn, .con-tab, .con-nav__link, .con-page-btn, .con-inset, .con-sort, .con-menu > [role="menuitem"], .con-accordion__head, .con-segmented > g {
+      --hover: color-mix(in srgb, var(--c), #fff 34%); --press: color-mix(in srgb, var(--c), #fff 68%); color: var(--con-ink); cursor: pointer; }
+    .con .con-nav__link.is-current, .con .con-tab.is-selected, .con .con-page-btn.is-current, .con .is-sorted > .con-sort, .con .con-segmented > .is-selected {
+      --c: var(--con-on); --hover: color-mix(in srgb, var(--c), #000 14%); --press: color-mix(in srgb, var(--c), #000 28%); }
+    .con-btn:hover > .con-face, .con-btn.is-hover > .con-face, .con-tab:hover > .con-face, .con-nav__link:hover > .con-face, .con-page-btn:hover > .con-face, .con-inset:hover > .con-face, .con-sort:hover > .con-face, .con-menu > [role="menuitem"]:hover > .con-face, .con-accordion__head:hover > .con-face, .con-segmented > g:hover > .con-face { fill: var(--hover); }
+    .con-btn:active > .con-face, .con-btn.is-active > .con-face, .con-tab:active > .con-face, .con-nav__link:active > .con-face, .con-page-btn:active > .con-face, .con-inset:active > .con-face, .con-sort:active > .con-face, .con-menu > [role="menuitem"]:active > .con-face, .con-accordion__head:active > .con-face, .con-segmented > g:active > .con-face { fill: var(--press); transition-duration: var(--con-press); }
+
+    /* Navigation */
+    .con-nav__link { --c: var(--con-3); }
+    .con-link { --c: #0000; color: var(--con-6); cursor: pointer; }
+    .con-link > text { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+    .con-link:hover { --c: var(--con-6); color: var(--con-ink); }
+    .con-link:active { --c: var(--con-on); color: var(--con-ink); }
+    .con-dot { color: var(--con-4); }
+    .con-tab { --c: var(--con-4); font-size: var(--con-size-button); }
+    .con-page-btn { --c: var(--con-5); font-size: var(--con-size-label); }
+    .con .con-tab.is-disabled, .con .con-page-btn.is-disabled { --c: var(--con-dim); --hover: var(--con-dim); --press: var(--con-dim); color: var(--con-soft); cursor: not-allowed; }
+
+    /* Buttons */
+    .con-btn { --c: var(--con-5); font-size: var(--con-size-button); }
+    .con-btn > .con-after { fill: var(--con-space); }
+    .con-btn--primary { --c: var(--con-1); }
+    .con-btn--danger { --c: var(--con-bad); }
+    .con-btn--text { --c: #0000; --hover: var(--con-dim); --press: var(--con-line); color: var(--con-6); }
+    .con-btn--text:active { color: var(--con-ink); }
+    .con-btn--icon { --c: var(--con-2); }
+    .con-btn--small { --c: var(--con-3); font-size: 19px; }
+    .con .con-btn.is-disabled { color: var(--con-soft); cursor: not-allowed; }
+    .con .con-btn.is-disabled > .con-face { fill: none; stroke: var(--con-line); stroke-width: 2; }
+    .con .con-btn.is-disabled > .con-after { fill: var(--con-line); }
+    .con .con-btn.is-busy { --c: var(--con-2); --hover: var(--c); --press: var(--c); cursor: progress; }
+    .con-btn.is-open > .con-icon--chevron, .con-accordion__head.is-open > .con-icon { --turn: 180deg; }
+    .con-spinner > g > .con-face { fill: var(--con-ink); animation: con-step .9s steps(1) infinite; }
+    .con-spinner > g:nth-child(2) > .con-face { animation-delay: .3s; } .con-spinner > g:nth-child(3) > .con-face { animation-delay: .6s; }
+    @keyframes con-step { 0% { opacity: 1; } 34% { opacity: .22; } }
+
+    /* Fields */
+    .con-label, .con-legend { font-size: var(--con-size-label); color: var(--con-6); }
+    .con-note { color: var(--con-1); }
+    .con-required { color: var(--con-7); }
+    .con-error { color: var(--con-bad); font-weight: 600; }
+    .con-box { --c: var(--con-1); --edge: var(--con-line); --well: var(--con-well); cursor: text; }
+    .con-box > .con-face { fill: var(--well); stroke: var(--edge); stroke-width: 2; }
+    .con-box:hover, .con-box:has(> .is-hover) { --edge: var(--con-2); --well: var(--con-dim); }
+    .con-box:active, .con-box:has(> .is-active) { --edge: var(--con-on); --well: color-mix(in srgb, var(--con-dim), var(--con-line) 24%); }
+    .con-box.is-invalid { --c: var(--con-bad); --edge: var(--con-bad); }
+    .con-box.is-invalid > .con-face { stroke-width: 3; }
+    .con-box:has(> .is-readonly) { --edge: var(--con-line); --well: #0000; color: var(--con-soft); }
+    .con-box:has(> .is-readonly):hover { --well: var(--con-dim); }
+    .con-box:has(> .is-readonly):active { --well: color-mix(in srgb, var(--con-dim), var(--con-line) 24%); color: var(--con-text); }
+    .con-box:has(> .is-readonly) > .con-before { fill: none; stroke: var(--con-line); stroke-width: 2; }
+    .con-box:has(> .is-disabled) { --c: var(--con-dim); --edge: var(--con-dim); --well: #0000; color: var(--con-soft); cursor: not-allowed; }
+    .con-box > .con-icon { color: var(--con-6); }
+    .con-inset { --c: var(--con-4); }
+    .con-select { cursor: pointer; }
+    .con-select:hover > .con-inset > .con-face { fill: var(--hover); }
+    .con-tag { --c: var(--con-6); color: var(--con-ink); }
+    .con-tag > .con-inset { --c: var(--con-5); }
+    .con-swatch, .con-range, .con-choice, .con-drop { cursor: pointer; }
+    .con-swatch:hover > .con-swatch__ball { stroke: var(--con-2); stroke-width: 2; }
+    .con-swatch:active > .con-swatch__ball { stroke: var(--con-on); stroke-width: 3; }
+    .con-drop { --c: var(--con-4); }
+    .con-drop:hover { --c: var(--con-2); }
+    .con-drop:active { --c: var(--con-on); }
+    .con-drop > .con-icon, .con-drop b { color: var(--con-1); }
+    .con-hit { fill: #0000; }
+    .con-range__track { fill: var(--con-line); }
+    .con-range__fill { fill: var(--con-1); }
+    .con-thumb-cut { fill: var(--con-space); }
+    .con-thumb { fill: var(--thumb, var(--con-2)); }
+    .con-range:hover { --thumb: var(--con-on); }
+    .con-range:active { --thumb: #fff; }
+
+    /* Choices. --edge is the line, --well the inside and --mark the sign in it */
+    .con-check, .con-radio, .con-switch { --edge: var(--con-line); --well: var(--con-well); --mark: var(--con-1); }
+    .con-mark-line { stroke: var(--edge); stroke-width: 2; fill: var(--well); }
+    .con-mark { fill: var(--mark); }
+    .con-tick { fill: none; stroke: var(--mark); stroke-width: 3; }
+    .con-check:is(.is-on, .is-mixed) { --edge: var(--con-1); --well: var(--con-1); --mark: var(--con-ink); }
+    .con-radio.is-on, .con-switch.is-on { --edge: var(--con-1); }
+    .con-switch.is-off { --mark: var(--con-line); }
+    .con-choice:hover > g { --edge: var(--con-2); --well: var(--con-dim); }
+    .con-choice:active > g { --edge: var(--con-on); --well: var(--con-line); }
+    .con-choice:hover > .con-check:is(.is-on, .is-mixed) { --edge: var(--con-2); --well: var(--con-2); }
+    .con-choice:active > .con-check:is(.is-on, .is-mixed) { --edge: var(--con-on); --well: var(--con-on); }
+    .con-choice.is-disabled { color: var(--con-soft); cursor: not-allowed; }
+    .con-choice.is-disabled > * { --edge: var(--con-dim); --well: #0000; --mark: var(--con-dim); }
+    .con-segmented { font-size: var(--con-size-label); }
+    .con-segmented > g { --c: var(--con-5); }
+    .con-segmented > g > .con-before { fill: var(--con-ink); }
+
+    /* Table */
+    .con-table__head { font-size: var(--con-size-label); }
+    .con-sort, .con-cell { --c: var(--con-3); color: var(--con-ink); }
+    .con-sort > .con-icon { opacity: .4; }
+    .con-sort:hover > .con-icon, .is-sorted > .con-sort > .con-icon { opacity: 1; }
+    .is-ascending > .con-sort > .con-icon { --turn: 180deg; }
+    .con-line-row { --row: var(--con-space); }
+    .con-line-row > g > .con-face { fill: var(--row); }
+    .con-line-row:hover { --row: var(--con-dim); }
+    .con-line-row.is-selected { --row: var(--con-on); }
+    .con-line-row.is-selected:hover { --row: color-mix(in srgb, var(--con-on), #000 10%); }
+    .con .con-line-row.is-selected > g { color: var(--con-ink); }
+    .con-cell .con-choice > .con-check, .con-line-row.is-selected .con-choice > .con-check { --edge: var(--con-ink); --well: var(--con-ink); --mark: var(--con-on); }
+    .con-cell .con-choice:hover > .con-check { --edge: var(--con-on); }
+    .con-cell .con-choice:active > .con-check { --edge: #fff; --well: #5c5c5c; }
+    .con-line-row.is-selected .con-choice:hover > .con-check { --well: #4a4a4a; }
+    .con-line-row.is-selected .con-choice:active > .con-check { --well: #707070; }
+    .con-cell .con-ring, .con-line-row.is-selected .con-ring { stroke: var(--con-ink); }
+
+    /* Messages and overlays */
+    .con-alert { --c: var(--con-6); }
+    .con-alert--success { --c: var(--con-good); }
+    .con-alert--warning { --c: var(--con-warn); }
+    .con-alert--error { --c: var(--con-bad); }
+    .con-alert__cap { color: var(--con-ink); }
+    .con-alert__title { color: var(--c); font: 400 27px var(--con-display); letter-spacing: .03em; }
+    .con-tooltip { --c: var(--con-6); color: var(--con-ink); }
+    .con-menu { --c: var(--con-space); font-size: var(--con-size-button); }
+    .con-menu > .con-before, .con-divider > .con-face { fill: var(--con-5); }
+    .con-menu > [role="menuitem"] { --c: var(--con-2); }
+    .con-menu > .con-menu__danger { --c: var(--con-bad); }
+    .con-shade { fill: var(--con-shade); }
+    .con-accordion__head { --c: var(--con-3); font-size: var(--con-size-button); }
+    .con-accordion__head > .con-after { fill: var(--con-space); }
+    .con-accordion__body { --c: var(--con-3); }
+
+    /* Colours for any block, beam, badge, button or gauge */
+    .con .con-c1 { --c: var(--con-1); } .con .con-c2 { --c: var(--con-2); } .con .con-c3 { --c: var(--con-3); } .con .con-c4 { --c: var(--con-4); }
+    .con .con-c5 { --c: var(--con-5); } .con .con-c6 { --c: var(--con-6); } .con .con-c7 { --c: var(--con-7); } .con .con-c0 { --c: var(--con-dim); }
+    .con .con-good { --c: var(--con-good); } .con .con-warn { --c: var(--con-warn); } .con .con-bad { --c: var(--con-bad); }
+
+    /* Motion: light eases on and off, by the transitions above. The cap moves off a little, a beat later, and a press is a small dip */
+    @media (prefers-reduced-motion: no-preference) {
+      .con-btn:is(:hover, .is-hover):not(.is-disabled) > .con-after { scale: 1.8 1; transition-delay: calc(var(--con-beat) * 2); }
+      .con-box:is(:hover, :focus-within):not(:has(> .is-disabled)) > .con-before { translate: -3px 0; transition-delay: calc(var(--con-beat) * 2); }
+      .con-btn > .con-face, .con-inset > .con-face, .con-page-btn > .con-face { transform-box: fill-box; transform-origin: center; }
+      :is(.con-btn, .con-inset, .con-page-btn):not(.is-disabled, .is-busy):active > .con-face { scale: .97; }
+    }
+    /* The frames wake up once, when the picture is shown. Their labels do not wait for it */
+    :is(.con-seg, .con-cap, .con-elbow, .con-rail > .con-block:not(.con-nav__link), .con-gauge__cell.is-on) > .con-face { animation: con-wake var(--con-slow) ease-out backwards; }
+    @keyframes con-wake { from { opacity: .4; } }
+    :is(.con-seg, .con-cap, .con-elbow, .con-block, .con-gauge__cell):nth-child(2) > .con-face { animation-delay: calc(var(--con-beat) * 2); }
+    :is(.con-seg, .con-cap, .con-elbow, .con-block, .con-gauge__cell):nth-child(3) > .con-face { animation-delay: calc(var(--con-beat) * 4); }
+    :is(.con-seg, .con-cap, .con-elbow, .con-block, .con-gauge__cell):nth-child(4) > .con-face { animation-delay: calc(var(--con-beat) * 6); }
+    :is(.con-seg, .con-cap, .con-elbow, .con-block, .con-gauge__cell):nth-child(5) > .con-face { animation-delay: calc(var(--con-beat) * 8); }
+    :is(.con-seg, .con-cap, .con-elbow, .con-block, .con-gauge__cell):nth-child(6) > .con-face { animation-delay: calc(var(--con-beat) * 10); }
+    :is(.con-seg, .con-cap, .con-elbow, .con-block, .con-gauge__cell):nth-child(7) > .con-face { animation-delay: calc(var(--con-beat) * 12); }
+    :is(.con-seg, .con-cap, .con-elbow, .con-block, .con-gauge__cell):nth-child(8) > .con-face { animation-delay: calc(var(--con-beat) * 14); }
+
+    @media (prefers-reduced-motion: reduce) {
+      :root { --con-motion: 0; transition: none !important; }
+      .con * { animation: none !important; transition: none !important; } }
+  </style>
+  <defs>
+    <symbol id="con-icon-search" viewBox="0 0 20 20"><g class="con-line"><circle cx="8.2" cy="8.2" r="5.2"/><path d="M12 12l6 6"/></g></symbol>
+    <symbol id="con-icon-eye" viewBox="0 0 20 20"><g class="con-line"><path d="M1.8 10C4 6.3 6.8 4.7 10 4.7s6 1.6 8.2 5.3c-2.2 3.7-5 5.3-8.2 5.3S4 13.7 1.8 10Z"/><circle cx="10" cy="10" r="1.8"/></g></symbol>
+    <symbol id="con-icon-eye-off" viewBox="0 0 20 20"><g class="con-line"><path d="M1.8 10C4 6.3 6.8 4.7 10 4.7s6 1.6 8.2 5.3c-2.2 3.7-5 5.3-8.2 5.3S4 13.7 1.8 10Z"/><circle cx="10" cy="10" r="1.8"/><path d="M4 17.5 16 2.5"/></g></symbol>
+    <symbol id="con-icon-calendar" viewBox="0 0 20 20"><g class="con-line"><path d="M3 5h14v12H3ZM3 9.4h14M7 2v4M13 2v4"/></g></symbol>
+    <symbol id="con-icon-clock" viewBox="0 0 20 20"><g class="con-line"><circle cx="10" cy="10" r="7.2"/><path d="M10 5.4v5.2h4"/></g></symbol>
+    <symbol id="con-icon-close" viewBox="0 0 20 20"><g class="con-line"><path d="M4.5 4.5l11 11M15.5 4.5l-11 11"/></g></symbol>
+    <symbol id="con-icon-minus" viewBox="0 0 20 20"><g class="con-line"><path d="M4 10h12"/></g></symbol>
+    <symbol id="con-icon-plus" viewBox="0 0 20 20"><g class="con-line"><path d="M4 10h12M10 4v12"/></g></symbol>
+    <symbol id="con-icon-alert" viewBox="0 0 20 20"><g class="con-line"><path d="M10 2.5v10M10 14.5v3"/></g></symbol>
+    <symbol id="con-icon-info" viewBox="0 0 20 20"><g class="con-line"><path d="M10 7.5v10M10 2.5v3"/></g></symbol>
+    <symbol id="con-icon-check" viewBox="0 0 20 20"><g class="con-line"><path d="M3.2 10.4 8 15.2 16.8 5"/></g></symbol>
+    <symbol id="con-icon-edit" viewBox="0 0 20 20"><g class="con-line"><path d="M3.5 16.5v-3.4L13 3.6 16.4 7l-9.5 9.5z"/></g></symbol>
+    <symbol id="con-icon-copy" viewBox="0 0 20 20"><g class="con-line"><path d="M7.5 7.5h9.4v9.4H7.5zM4.6 12.5H3.1V3.1h9.4v1.5"/></g></symbol>
+    <symbol id="con-icon-trash" viewBox="0 0 20 20"><g class="con-line"><path d="M2.5 6h15M7.5 6V3h5v3M5 6l.8 11h8.4L15 6"/></g></symbol>
+    <symbol id="con-icon-folder" viewBox="0 0 20 20"><g class="con-line"><path d="M2.6 4.6h5l2 2.6h7.8v8.8H2.6z"/></g></symbol>
+    <symbol id="con-icon-upload" viewBox="0 0 20 20"><g class="con-line"><path d="M3 17h14M10 14V8"/><path class="con-solid" d="M4 9.4 10 2.4l6 7z"/></g></symbol>
+    <symbol id="con-icon-chevron" viewBox="0 0 20 20"><g class="con-line"><path class="con-solid" d="M3.5 6.5h13L10 14.5z"/></g></symbol>
+    <symbol id="con-icon-sort" viewBox="0 0 20 20"><g class="con-line"><path class="con-solid" d="M4 6h12l-6 8.5z"/></g></symbol>
+    <symbol id="con-dot" viewBox="0 0 9 11"><path fill="currentColor" d="M4.5 0 9 5.5 4.5 11 0 5.5z"/></symbol>
+    <symbol id="con-tooltip-after" viewBox="0 0 10 12"><path fill="var(--c)" d="M5 0 10 6 5 12 0 6z"/></symbol>
+    <symbol id="con-check-off" viewBox="0 0 26 26"><rect class="con-mark-line" x="1" y="1" width="24" height="24"/></symbol>
+    <symbol id="con-check-on" viewBox="0 0 26 26"><rect class="con-mark-line" x="1" y="1" width="24" height="24"/><path class="con-tick" d="M6.2 13.4 11 18.2 19.8 8"/></symbol>
+    <symbol id="con-check-mixed" viewBox="0 0 26 26"><rect class="con-mark-line" x="1" y="1" width="24" height="24"/><path class="con-tick" d="M7 13H19"/></symbol>
+    <symbol id="con-check-disabled" viewBox="0 0 26 26"><rect class="con-mark-line" x="1" y="1" width="24" height="24"/></symbol>
+    <symbol id="con-radio-off" viewBox="0 0 26 26"><circle class="con-mark-line" cx="13" cy="13" r="12"/></symbol>
+    <symbol id="con-radio-on" viewBox="0 0 26 26"><circle class="con-mark-line" cx="13" cy="13" r="12"/><circle class="con-mark" cx="13" cy="13" r="7"/></symbol>
+    <symbol id="con-radio-disabled" viewBox="0 0 26 26"><circle class="con-mark-line" cx="13" cy="13" r="12"/></symbol>
+    <symbol id="con-switch-off" viewBox="0 0 58 26"><rect class="con-mark-line" x="1" y="1" width="56" height="24" rx="12"/><path class="con-mark" d="M27 5V21H13a8 8 0 0 1-8-8a8 8 0 0 1 8-8z"/></symbol>
+    <symbol id="con-switch-on" viewBox="0 0 58 26"><rect class="con-mark-line" x="1" y="1" width="56" height="24" rx="12"/><path class="con-mark" d="M31 5V21H45a8 8 0 0 0 8-8a8 8 0 0 0-8-8z"/></symbol>
+    <symbol id="con-switch-disabled" viewBox="0 0 58 26"><rect class="con-mark-line" x="1" y="1" width="56" height="24" rx="12"/><path class="con-mark" d="M27 5V21H13a8 8 0 0 1-8-8a8 8 0 0 1 8-8z"/></symbol>
+    <symbol id="con-range-thumb" viewBox="0 0 22 22" overflow="visible"><rect class="con-thumb-cut" y="-7" width="22" height="36"/><rect class="con-thumb" x="4" y="-7" width="14" height="36"/></symbol>
+  </defs>
+
+  <rect id="wall" class="con-wall" width="1280" height="3291"/>
+  <g id="page">
+    <g class="con-page">
+      <g id="app-bar" data-demo="app-bar" class="con-bar con-bar--app" transform="translate(24 24)">
+        <g class="con-cap con-cap--left con-c1">
+          <path class="con-face" d="M22 0h22v44h-22a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+        </g>
+        <g class="con-seg con-c1" transform="translate(50 0)">
+          <rect class="con-face" x="0" y="0" width="732.8" height="44"/>
+        </g>
+        <g class="con-seg con-c3" transform="translate(788.8 0)">
+          <rect class="con-face" x="0" y="0" width="81.4" height="44"/>
+        </g>
+        <text class="con-beam__title con-t5" x="882.2" y="44">Placeholder App</text>
+        <g class="con-avatar" transform="translate(1170.4 0)" role="img" aria-label="Alex Sample">
+          <path class="con-face" d="M0 0h39.6a22 22 0 0 1 22 22v0a22 22 0 0 1 -22 22h-39.6v-44z"/>
+          <text x="30.8" y="30.5" text-anchor="middle">AS</text>
+        </g>
+      </g>
+      <g class="con-frame con-frame--nav">
+        <g id="nav" data-demo="nav" class="con-rail" transform="translate(24 90)" role="group" aria-label="Main">
+          <a class="con-block con-nav__link con-c4" href="#">
+            <rect class="con-face" x="0" y="0" width="176" height="52"/>
+            <text x="136.4" y="41">Home</text>
+            <rect class="con-ring" x="-3.5" y="-3.5" width="183" height="59"/>
+          </a>
+          <a class="con-block con-nav__link" transform="translate(0 58)" href="#">
+            <rect class="con-face" x="0" y="0" width="176" height="64"/>
+            <text x="109.9" y="53">Projects</text>
+            <rect class="con-ring" x="-3.5" y="-3.5" width="183" height="71"/>
+          </a>
+          <a class="con-block con-nav__link is-current" transform="translate(0 128)" aria-current="page" href="#">
+            <rect class="con-face" x="0" y="0" width="176" height="58"/>
+            <text x="122.2" y="47">Profile</text>
+            <path class="con-after" d="M182 0h0a18 18 0 0 1 18 18v22a18 18 0 0 1 -18 18h0v-58z"/>
+            <rect class="con-ring" x="-3.5" y="-3.5" width="183" height="65"/>
+          </a>
+          <a class="con-block con-nav__link con-c2" transform="translate(0 192)" href="#">
+            <rect class="con-face" x="0" y="0" width="176" height="44"/>
+            <text x="139.3" y="33">Help</text>
+            <rect class="con-ring" x="-3.5" y="-3.5" width="183" height="51"/>
+          </a>
+        </g>
+        <g class="con-beam con-beam--bottom">
+          <g class="con-elbow con-elbow--bl con-c3" transform="translate(24 332)">
+            <path class="con-face" d="M0 0V58A88 88 0 0 0 88 146H308V118H210A34 34 0 0 1 176 84V0z"/>
+            <text class="con-code" x="134.1" y="23">03-118</text>
+          </g>
+          <g class="con-seg con-c5" transform="translate(338 450)">
+            <rect class="con-face" x="0" y="0" width="323.8" height="28"/>
+          </g>
+          <g class="con-seg con-c1" transform="translate(667.8 450)">
+            <rect class="con-face" x="0" y="0" width="32.4" height="28"/>
+          </g>
+          <g class="con-seg con-c4" transform="translate(706.1 450)">
+            <rect class="con-face" x="0" y="0" width="155.4" height="28"/>
+          </g>
+          <g class="con-seg con-c3" transform="translate(867.5 450)">
+            <rect class="con-face" x="0" y="0" width="388.5" height="28"/>
+          </g>
+        </g>
+        <g class="con-main">
+          <g id="search" data-demo="search" class="con-box" transform="translate(256 118)">
+            <rect class="con-face" x="1" y="1" width="308" height="42"/>
+            <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+            <use class="con-icon con-icon--search" href="#con-icon-search" x="13" y="12" width="20" height="20"/>
+            <g class="con-input" transform="translate(33 2)" role="searchbox" tabindex="0" aria-label="Search">
+              <text class="con-placeholder" x="12" y="25">Search</text>
+            </g>
+            <rect class="con-ring" x="-3.5" y="-3.5" width="317" height="51"/>
+          </g>
+          <g id="breadcrumb" data-demo="breadcrumb" class="con-breadcrumb" transform="translate(1072.1 128.1)" role="group" aria-label="Breadcrumb">
+            <a class="con-link" transform="translate(-3 -1)" href="#">
+              <rect class="con-face" x="0" y="0" width="43.5" height="25"/>
+              <text x="21.8" y="18" text-anchor="middle">Home</text>
+              <rect class="con-ring" x="-3.5" y="-3.5" width="50.5" height="32"/>
+            </a>
+            <use class="con-dot" href="#con-dot" x="47.5" y="6.4" width="9" height="11"/>
+            <a class="con-link" transform="translate(63.5 -1)" href="#">
+              <rect class="con-face" x="0" y="0" width="54.6" height="25"/>
+              <text x="27.3" y="18" text-anchor="middle">Account</text>
+              <rect class="con-ring" x="-3.5" y="-3.5" width="61.6" height="32"/>
+            </a>
+            <use class="con-dot" href="#con-dot" x="125.1" y="6.4" width="9" height="11"/>
+            <text x="144.1" y="17">Profile</text>
+          </g>
+          <g id="summary">
+            <g id="avatar" data-demo="avatar" class="con-avatar con-avatar--large" transform="translate(228 204.3)" role="img" aria-label="Picture placeholder">
+              <svg viewBox="0 0 184 184" aria-hidden="true" x="0" y="0" width="184" height="184">
+                <circle class="con-s1" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="79.5 423.2" stroke-dashoffset="0.0" transform="rotate(-90 92 92)"/>
+                <circle class="con-s3" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="24.2 478.5" stroke-dashoffset="-85.5" transform="rotate(-90 92 92)"/>
+                <circle class="con-s4" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="49.3 453.4" stroke-dashoffset="-115.6" transform="rotate(-90 92 92)"/>
+                <circle class="con-s5" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="109.6 393.0" stroke-dashoffset="-170.9" transform="rotate(-90 92 92)"/>
+                <circle class="con-s7" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="14.1 488.5" stroke-dashoffset="-286.5" transform="rotate(-90 92 92)"/>
+                <circle class="con-s2" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="39.2 463.4" stroke-dashoffset="-306.6" transform="rotate(-90 92 92)"/>
+                <circle class="con-s3" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="89.5 413.2" stroke-dashoffset="-351.9" transform="rotate(-90 92 92)"/>
+                <circle class="con-s6" cx="92" cy="92" r="80" stroke-width="24" stroke-dasharray="49.3 453.4" stroke-dashoffset="-447.4" transform="rotate(-90 92 92)"/>
+                <circle class="con-s6" cx="92" cy="92" r="60" stroke-width="5" stroke-dasharray="145.8 231.2" stroke-dashoffset="0.0" transform="rotate(-90 92 92)"/>
+                <circle class="con-s1" cx="92" cy="92" r="60" stroke-width="5" stroke-dasharray="25.2 351.8" stroke-dashoffset="-150.8" transform="rotate(-90 92 92)"/>
+                <circle class="con-s4" cx="92" cy="92" r="60" stroke-width="5" stroke-dasharray="191.0 186.0" stroke-dashoffset="-181.0" transform="rotate(-90 92 92)"/>
+              </svg>
+              <text x="65.5" y="117">AS</text>
+            </g>
+            <g id="heading" data-demo="heading" transform="translate(446 221.7)">
+              <text id="name" class="con-hero" x="0" y="70">Alex Sample</text>
+              <text x="0" y="102.4">Product designer, Example City</text>
+            </g>
+            <g id="badges" data-demo="badges" class="con-row" transform="translate(446 344.9)">
+              <g class="con-badge con-good">
+                <path class="con-face" d="M0 0h44.6a13 13 0 0 1 13 13v0a13 13 0 0 1 -13 13h-44.6v-26z"/>
+                <text x="9" y="19">Active</text>
+              </g>
+              <g class="con-badge" transform="translate(65.6 0)">
+                <path class="con-face" d="M0 0h58.5a13 13 0 0 1 13 13v0a13 13 0 0 1 -13 13h-58.5v-26z"/>
+                <text x="9" y="19">Pro plan</text>
+              </g>
+              <g class="con-badge con-c1" transform="translate(145.1 0)">
+                <path class="con-face" d="M0 0h40.3a13 13 0 0 1 13 13v0a13 13 0 0 1 -13 13h-40.3v-26z"/>
+                <text x="9" y="19">3 new</text>
+              </g>
+            </g>
+            <g class="con-data">
+              <g class="con-t4">
+                <text x="856" y="205">341926</text>
+                <text x="856" y="228.1">504362</text>
+                <text x="856" y="251.2">823656</text>
+                <text x="856" y="274.3">390231</text>
+                <text x="856" y="297.4">867163</text>
+              </g>
+              <g class="con-t2">
+                <text x="921.7" y="205">1152</text>
+                <text x="921.7" y="228.1">1300</text>
+                <text x="921.7" y="251.2">3540</text>
+                <text x="921.7" y="274.3">6224</text>
+                <text x="921.7" y="297.4">9664</text>
+              </g>
+              <g class="con-t1">
+                <text x="975.8" y="205">79887228</text>
+                <text x="975.8" y="228.1">38827393</text>
+                <text x="975.8" y="251.2">38974030</text>
+                <text x="975.8" y="274.3">49345988</text>
+                <text x="975.8" y="297.4">26777724</text>
+              </g>
+              <g class="con-t1">
+                <text x="1053.1" y="205">118</text>
+                <text x="1053.1" y="228.1">945</text>
+                <text x="1053.1" y="251.2">932</text>
+                <text x="1053.1" y="274.3">154</text>
+                <text x="1053.1" y="297.4">330</text>
+              </g>
+              <g class="con-t6">
+                <text x="1101.5" y="205">89718</text>
+                <text x="1101.5" y="228.1">67002</text>
+                <text x="1101.5" y="251.2">17522</text>
+                <text x="1101.5" y="274.3">29124</text>
+                <text x="1101.5" y="297.4">13257</text>
+              </g>
+              <g class="con-t4">
+                <text x="1161.4" y="205">9275605</text>
+                <text x="1161.4" y="228.1">4865525</text>
+                <text x="1161.4" y="251.2">2364073</text>
+                <text x="1161.4" y="274.3">6841800</text>
+                <text x="1161.4" y="297.4">5693359</text>
+              </g>
+              <g class="con-t1">
+                <text x="1232.9" y="205">1233</text>
+                <text x="1232.9" y="228.1">6273</text>
+                <text x="1232.9" y="251.2">1176</text>
+                <text x="1232.9" y="274.3">2791</text>
+                <text x="1232.9" y="297.4">3091</text>
+              </g>
+            </g>
+            <g id="progress" data-demo="progress" transform="translate(856 325.5)">
+              <text id="progress-label" class="con-gauge__label" x="0" y="17">Profile 70% complete</text>
+              <g class="con-gauge">
+                <g class="con-gauge__cell is-on" transform="translate(0 28)">
+                  <path class="con-face" d="M15 1h20.4v28h-20.4a14 14 0 0 1 -14 -14v0a14 14 0 0 1 14 -14z"/>
+                </g>
+                <g class="con-gauge__cell is-on" transform="translate(40.4 28)">
+                  <rect class="con-face" x="1" y="1" width="34.4" height="28"/>
+                </g>
+                <g class="con-gauge__cell is-on" transform="translate(80.8 28)">
+                  <rect class="con-face" x="1" y="1" width="34.4" height="28"/>
+                </g>
+                <g class="con-gauge__cell is-on" transform="translate(121.2 28)">
+                  <rect class="con-face" x="1" y="1" width="34.4" height="28"/>
+                </g>
+                <g class="con-gauge__cell is-on" transform="translate(161.6 28)">
+                  <rect class="con-face" x="1" y="1" width="34.4" height="28"/>
+                </g>
+                <g class="con-gauge__cell is-on" transform="translate(202 28)">
+                  <rect class="con-face" x="1" y="1" width="34.4" height="28"/>
+                </g>
+                <g class="con-gauge__cell con-c7 is-on" transform="translate(242.4 28)">
+                  <rect class="con-face" x="1" y="1" width="34.4" height="28"/>
+                </g>
+                <g class="con-gauge__cell" transform="translate(282.8 28)">
+                  <rect class="con-face" x="1" y="1" width="34.4" height="28"/>
+                </g>
+                <g class="con-gauge__cell" transform="translate(323.2 28)">
+                  <rect class="con-face" x="1" y="1" width="34.4" height="28"/>
+                </g>
+                <g class="con-gauge__cell" transform="translate(363.6 28)">
+                  <path class="con-face" d="M1 1h20.4a14 14 0 0 1 14 14v0a14 14 0 0 1 -14 14h-20.4v-28z"/>
+                </g>
+              </g>
+              <g class="con-scale">
+                <text x="0" y="76">0</text>
+                <text x="72.2" y="76">20</text>
+                <text x="149.9" y="76">40</text>
+                <text x="227.7" y="76">60</text>
+                <text x="305.4" y="76">80</text>
+                <text x="383.2" y="76">100</text>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g class="con-frame con-frame--arch">
+        <g class="con-beam con-beam--tabs">
+          <g class="con-elbow con-elbow--tl con-c1" transform="translate(24 484)">
+            <path class="con-face" d="M0 196V88A88 88 0 0 1 88 0H308V64H210A34 34 0 0 0 176 98V196z"/>
+            <text class="con-code" x="134.1" y="185">04-562</text>
+          </g>
+          <g id="tabs" data-demo="tabs" class="con-tabs" transform="translate(338 484)" role="tablist" aria-label="Account">
+            <g id="tab-profile" class="con-tab is-selected" role="tab" tabindex="0" aria-selected="true">
+              <rect class="con-face" x="0" y="0" width="186.8" height="80"/>
+              <text x="124.4" y="64">Profile</text>
+              <rect class="con-ring" x="-3.5" y="-3.5" width="193.8" height="87"/>
+            </g>
+            <g id="tab-security" class="con-tab con-c5" transform="translate(192.8 0)" role="tab" tabindex="0" aria-selected="false">
+              <rect class="con-face" x="0" y="0" width="197.7" height="64"/>
+              <text x="124.4" y="51">Security</text>
+              <rect class="con-ring" x="-3.5" y="-3.5" width="204.7" height="71"/>
+            </g>
+            <g id="tab-notifications" class="con-tab con-c2" transform="translate(396.4 0)" role="tab" tabindex="0" aria-selected="false">
+              <rect class="con-face" x="0" y="0" width="231.4" height="64"/>
+              <text x="124.4" y="51">Notifications</text>
+              <rect class="con-ring" x="-3.5" y="-3.5" width="238.4" height="71"/>
+            </g>
+            <g id="tab-billing" class="con-tab is-disabled" transform="translate(633.8 0)" aria-disabled="true">
+              <rect class="con-face" x="0" y="0" width="184.2" height="64"/>
+              <text x="124.4" y="51">Billing</text>
+            </g>
+          </g>
+          <g class="con-elbow con-elbow--tr con-elbow--thin con-c3" transform="translate(1162 484)">
+            <path class="con-face" d="M94 196V64A64 64 0 0 0 30 0H0V64H30A30 30 0 0 1 60 94V196z"/>
+          </g>
+        </g>
+        <g class="con-rail">
+          <g class="con-block con-c3" transform="translate(24 686)">
+            <rect class="con-face" x="0" y="0" width="176" height="220"/>
+            <text class="con-code" x="134.1" y="209">04-907</text>
+          </g>
+          <g class="con-block con-c5" transform="translate(24 912)">
+            <rect class="con-face" x="0" y="0" width="176" height="78.7"/>
+            <text class="con-code" x="134.1" y="67.7">04-233</text>
+          </g>
+          <g class="con-block con-c4" transform="translate(24 996.7)">
+            <rect class="con-face" x="0" y="0" width="176" height="145.6"/>
+            <text class="con-code" x="134.1" y="134.6">04-618</text>
+          </g>
+          <g class="con-block con-c1" transform="translate(24 1148.3)">
+            <rect class="con-face" x="0" y="0" width="176" height="52.6"/>
+            <text class="con-code" x="134.1" y="41.6">04-774</text>
+          </g>
+          <g class="con-block con-c2" transform="translate(24 1206.9)">
+            <rect class="con-face" x="0" y="0" width="176" height="182.8"/>
+            <text class="con-code" x="134.1" y="171.8">05-120</text>
+          </g>
+          <g class="con-block con-c3" transform="translate(24 1395.8)">
+            <rect class="con-face" x="0" y="0" width="176" height="108.4"/>
+            <text class="con-code" x="134.1" y="97.4">05-386</text>
+          </g>
+        </g>
+        <g class="con-rail con-rail--thin">
+          <g class="con-block con-c4" transform="translate(1222 686)">
+            <rect class="con-face" x="0" y="0" width="34" height="160.9"/>
+          </g>
+          <g class="con-block con-c3" transform="translate(1222 852.9)">
+            <rect class="con-face" x="0" y="0" width="34" height="330.1"/>
+          </g>
+          <g class="con-block con-c6" transform="translate(1222 1189)">
+            <rect class="con-face" x="0" y="0" width="34" height="63.6"/>
+          </g>
+          <g class="con-block con-c5" transform="translate(1222 1258.7)">
+            <rect class="con-face" x="0" y="0" width="34" height="245.5"/>
+          </g>
+        </g>
+        <g class="con-beam con-beam--bottom">
+          <g class="con-elbow con-elbow--bl con-c3" transform="translate(24 1510.2)">
+            <path class="con-face" d="M0 0V58A88 88 0 0 0 88 146H308V118H210A34 34 0 0 1 176 84V0z"/>
+            <text class="con-code" x="134.1" y="23">05-441</text>
+          </g>
+          <g class="con-seg con-c3" transform="translate(338 1628.2)">
+            <rect class="con-face" x="0" y="0" width="249.8" height="28"/>
+          </g>
+          <g class="con-seg con-c6" transform="translate(593.8 1628.2)">
+            <rect class="con-face" x="0" y="0" width="33.3" height="28"/>
+          </g>
+          <g class="con-seg con-c1" transform="translate(633.1 1628.2)">
+            <rect class="con-face" x="0" y="0" width="416.3" height="28"/>
+          </g>
+          <g class="con-seg con-c4" transform="translate(1055.5 1628.2)">
+            <rect class="con-face" x="0" y="0" width="166.5" height="28"/>
+          </g>
+          <g class="con-cap con-c4" transform="translate(1228 1628.2)">
+            <path class="con-face" d="M0 0h14a14 14 0 0 1 14 14v0a14 14 0 0 1 -14 14h-14v-28z"/>
+          </g>
+        </g>
+        <g class="con-main">
+          <g id="panel-security" display="none">
+            <text x="228" y="613">Placeholder for the security settings.</text>
+          </g>
+          <g id="panel-notifications" display="none">
+            <text x="228" y="613">Placeholder for the notification settings.</text>
+          </g>
+          <g id="panel-profile" class="con-columns">
+            <g id="personal">
+              <g class="con-bar">
+                <text id="h-personal" class="con-beam__title" x="228" y="622">Personal details</text>
+                <g class="con-seg con-c5" transform="translate(408.1 596)">
+                  <rect class="con-face" x="0" y="0" width="194.3" height="26"/>
+                </g>
+                <g class="con-seg con-c4" transform="translate(608.4 596)">
+                  <rect class="con-face" x="0" y="0" width="48.6" height="26"/>
+                </g>
+                <g class="con-cap con-c1" transform="translate(663 596)">
+                  <path class="con-face" d="M0 0h13a13 13 0 0 1 13 13v0a13 13 0 0 1 -13 13h-13v-26z"/>
+                </g>
+              </g>
+              <g class="con-form">
+                <g id="text" data-demo="text" class="con-field con-field--wide" transform="translate(228 642)">
+                  <g class="con-label">
+                    <text x="0" y="17">Full name</text>
+                    <text class="con-required" x="64.3" y="17">*</text>
+                  </g>
+                  <g class="con-box" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="431" height="42"/>
+                    <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                    <g id="f-name" class="con-input" transform="translate(2 2)" role="textbox" tabindex="0" aria-label="Full name *">
+                      <text x="12" y="25">Alex Sample</text>
+                    </g>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="440" height="51"/>
+                  </g>
+                </g>
+                <g id="email" data-demo="email" class="con-field con-field--wide" transform="translate(228 734)">
+                  <text class="con-label" x="0" y="17">Email</text>
+                  <g class="con-box" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="431" height="42"/>
+                    <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                    <g id="f-email" class="con-input" transform="translate(2 2)" role="textbox" tabindex="0" aria-label="Email">
+                      <text x="12" y="25">alex@example.com</text>
+                    </g>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="440" height="51"/>
+                  </g>
+                  <text id="f-email-help" class="con-help" x="0" y="95">We never share it.</text>
+                </g>
+                <g id="password" data-demo="password" class="con-field" transform="translate(228 855.8)">
+                  <text class="con-label" x="0" y="17">Password</text>
+                  <g class="con-box" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="188.5" height="42"/>
+                    <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                    <g id="f-password" class="con-input" transform="translate(2 2)" role="textbox" tabindex="0" aria-label="Password">
+                      <text x="12" y="25">•••••••••••</text>
+                    </g>
+                    <g class="con-inset" transform="translate(146.5 6)" role="button" tabindex="0" aria-label="Show password" aria-pressed="false">
+                      <rect class="con-face" x="0" y="0" width="38" height="32"/>
+                      <use class="con-icon con-icon--eye" href="#con-icon-eye" x="9" y="6" width="20" height="20"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="45" height="39"/>
+                    </g>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="197.5" height="51"/>
+                  </g>
+                </g>
+                <g id="tel" data-demo="tel" class="con-field" transform="translate(470.5 855.8)">
+                  <text class="con-label" x="0" y="17">Phone</text>
+                  <g class="con-box" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="188.5" height="42"/>
+                    <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                    <g id="f-tel" class="con-input" transform="translate(2 2)" role="textbox" tabindex="0" aria-label="Phone">
+                      <text class="con-placeholder" x="12" y="25">000 000 0000</text>
+                    </g>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="197.5" height="51"/>
+                  </g>
+                </g>
+                <g id="url" data-demo="url" class="con-field con-field--wide" transform="translate(228 947.8)">
+                  <text class="con-label" x="0" y="17">Website</text>
+                  <g class="con-box is-invalid" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="431" height="42"/>
+                    <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                    <g id="f-url" class="con-input is-invalid" transform="translate(2 2)" role="textbox" tabindex="0" aria-invalid="true" aria-label="Website">
+                      <text x="12" y="25">not a link</text>
+                    </g>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="440" height="51"/>
+                  </g>
+                  <g id="f-url-error" class="con-error">
+                    <use class="con-icon con-icon--alert" href="#con-icon-alert" x="0" y="82" width="16" height="16"/>
+                    <text x="24" y="95">Enter a full address, such as https://example.com</text>
+                  </g>
+                </g>
+                <g id="date" data-demo="date" class="con-field" transform="translate(228 1069.6)">
+                  <text class="con-label" x="0" y="17">Date of birth</text>
+                  <g class="con-box" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="188.5" height="42"/>
+                    <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                    <g id="f-date" class="con-input" transform="translate(2 2)" role="textbox" tabindex="0" aria-label="Date of birth">
+                      <text x="12" y="25">01/01/1990</text>
+                    </g>
+                    <use class="con-icon con-icon--calendar" href="#con-icon-calendar" x="157.5" y="12" width="20" height="20"/>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="197.5" height="51"/>
+                  </g>
+                </g>
+                <g id="readonly" data-demo="readonly" class="con-field" transform="translate(470.5 1069.6)">
+                  <text class="con-label" x="0" y="17">Member ID</text>
+                  <g class="con-box" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="188.5" height="42"/>
+                    <path class="con-before" d="M-6 1h-1v42h1a21 21 0 0 1 -21 -21v0a21 21 0 0 1 21 -21z"/>
+                    <g id="f-id" class="con-input is-readonly" transform="translate(2 2)" role="textbox" tabindex="0" aria-label="Member ID">
+                      <text x="12" y="25">000-000</text>
+                    </g>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="197.5" height="51"/>
+                  </g>
+                </g>
+                <g id="disabled-field" data-demo="disabled-field" class="con-field con-field--wide" transform="translate(228 1161.6)">
+                  <text class="con-label" x="0" y="17">Company</text>
+                  <g class="con-box" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="431" height="42"/>
+                    <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                    <text id="f-company" class="con-input is-disabled" aria-disabled="true" x="14" y="27">Set by your admin</text>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="440" height="51"/>
+                  </g>
+                </g>
+                <g id="textarea" data-demo="textarea" class="con-field con-field--wide" transform="translate(228 1253.6)">
+                  <g class="con-label">
+                    <text x="0" y="17">Bio</text>
+                    <text class="con-note" x="411.2" y="17">66 / 160</text>
+                  </g>
+                  <g class="con-box" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="431" height="186.6"/>
+                    <path class="con-before" d="M-6 0h0v188.6h0a22 22 0 0 1 -22 -22v-144.6a22 22 0 0 1 22 -22z"/>
+                    <g id="f-bio" class="con-input" transform="translate(2 2)" role="textbox" tabindex="0" aria-label="Bio66 / 160">
+                      <text x="12" y="26">Placeholder text about Alex. Replace it with a short introduction.</text>
+                    </g>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="440" height="195.6"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g id="preferences">
+              <g class="con-bar">
+                <text id="h-preferences" class="con-beam__title" x="733" y="622">Preferences</text>
+                <g class="con-seg con-c3" transform="translate(863.9 596)">
+                  <rect class="con-face" x="0" y="0" width="48.7" height="26"/>
+                </g>
+                <g class="con-seg con-c4" transform="translate(918.6 596)">
+                  <rect class="con-face" x="0" y="0" width="243.4" height="26"/>
+                </g>
+                <g class="con-cap con-c1" transform="translate(1168 596)">
+                  <path class="con-face" d="M0 0h13a13 13 0 0 1 13 13v0a13 13 0 0 1 -13 13h-13v-26z"/>
+                </g>
+              </g>
+              <g class="con-form">
+                <g id="select" data-demo="select" class="con-field" transform="translate(733 642)">
+                  <text class="con-label" x="0" y="17">Country</text>
+                  <g class="con-box con-select" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="188.5" height="42"/>
+                    <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                    <g id="f-country" class="con-input" transform="translate(2 2)" role="combobox" tabindex="0" aria-label="Country">
+                      <text x="12" y="25">Example Land</text>
+                    </g>
+                    <g class="con-inset" transform="translate(146.5 6)">
+                      <rect class="con-face" x="0" y="0" width="38" height="32"/>
+                      <use class="con-icon con-icon--chevron" href="#con-icon-chevron" x="9" y="6" width="20" height="20"/>
+                    </g>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="197.5" height="51"/>
+                  </g>
+                </g>
+                <g id="combobox" data-demo="combobox" class="con-field" transform="translate(975.5 642)">
+                  <text class="con-label" x="0" y="17">Time zone</text>
+                  <g class="con-box" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="188.5" height="42"/>
+                    <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                    <g id="f-zone" class="con-input" transform="translate(2 2)" role="combobox" tabindex="0" aria-expanded="false" aria-label="Time zone">
+                      <text x="12" y="25">UTC+00:00</text>
+                    </g>
+                    <g class="con-inset" transform="translate(146.5 6)" role="button" tabindex="0" aria-label="Show time zones">
+                      <rect class="con-face" x="0" y="0" width="38" height="32"/>
+                      <use class="con-icon con-icon--chevron" href="#con-icon-chevron" x="9" y="6" width="20" height="20"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="45" height="39"/>
+                    </g>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="197.5" height="51"/>
+                  </g>
+                </g>
+                <g id="multiselect" data-demo="multiselect" class="con-field con-field--wide" transform="translate(733 734)">
+                  <text class="con-label" x="0" y="17">Skills</text>
+                  <g class="con-box con-tags" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="431" height="76"/>
+                    <path class="con-before" d="M-6 0h0v78h0a22 22 0 0 1 -22 -22v-34a22 22 0 0 1 22 -22z"/>
+                    <g class="con-tag">
+                      <g transform="translate(8 8)">
+                        <path class="con-face" d="M14 0h61.9v28h-61.9a14 14 0 0 1 -14 -14v0a14 14 0 0 1 14 -14z"/>
+                        <text x="12" y="19.1">Research</text>
+                      </g>
+                      <g class="con-inset" transform="translate(87.9 8)" role="button" tabindex="0" aria-label="Remove Research">
+                        <path class="con-face" d="M0 0h18a14 14 0 0 1 14 14v0a14 14 0 0 1 -14 14h-18v-28z"/>
+                        <use class="con-icon con-icon--close" href="#con-icon-close" x="9" y="7" width="14" height="14"/>
+                        <path class="con-ring" d="M-3.5 -3.5h21.5a17.5 17.5 0 0 1 17.5 17.5v0a17.5 17.5 0 0 1 -17.5 17.5h-21.5v-35z"/>
+                      </g>
+                    </g>
+                    <g class="con-tag">
+                      <g transform="translate(125.9 8)">
+                        <path class="con-face" d="M14 0h79.1v28h-79.1a14 14 0 0 1 -14 -14v0a14 14 0 0 1 14 -14z"/>
+                        <text x="12" y="19.1">Prototyping</text>
+                      </g>
+                      <g class="con-inset" transform="translate(223 8)" role="button" tabindex="0" aria-label="Remove Prototyping">
+                        <path class="con-face" d="M0 0h18a14 14 0 0 1 14 14v0a14 14 0 0 1 -14 14h-18v-28z"/>
+                        <use class="con-icon con-icon--close" href="#con-icon-close" x="9" y="7" width="14" height="14"/>
+                        <path class="con-ring" d="M-3.5 -3.5h21.5a17.5 17.5 0 0 1 17.5 17.5v0a17.5 17.5 0 0 1 -17.5 17.5h-21.5v-35z"/>
+                      </g>
+                    </g>
+                    <g class="con-tag">
+                      <g transform="translate(261 8)">
+                        <path class="con-face" d="M14 0h53v28h-53a14 14 0 0 1 -14 -14v0a14 14 0 0 1 14 -14z"/>
+                        <text x="12" y="19.1">Writing</text>
+                      </g>
+                      <g class="con-inset" transform="translate(332.1 8)" role="button" tabindex="0" aria-label="Remove Writing">
+                        <path class="con-face" d="M0 0h18a14 14 0 0 1 14 14v0a14 14 0 0 1 -14 14h-18v-28z"/>
+                        <use class="con-icon con-icon--close" href="#con-icon-close" x="9" y="7" width="14" height="14"/>
+                        <path class="con-ring" d="M-3.5 -3.5h21.5a17.5 17.5 0 0 1 17.5 17.5v0a17.5 17.5 0 0 1 -17.5 17.5h-21.5v-35z"/>
+                      </g>
+                    </g>
+                    <g id="f-skills" class="con-input" transform="translate(8 42)" role="textbox" tabindex="0" aria-label="Skills">
+                      <text class="con-placeholder" x="6" y="19">Add a skill</text>
+                    </g>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="440" height="85"/>
+                  </g>
+                </g>
+                <g id="number" data-demo="number" class="con-field" transform="translate(733 860)">
+                  <text class="con-label" x="0" y="17">Weekly hours</text>
+                  <g class="con-box" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="188.5" height="42"/>
+                    <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                    <g class="con-inset" transform="translate(6 6)" role="button" tabindex="0" aria-label="Fewer hours">
+                      <rect class="con-face" x="0" y="0" width="38" height="32"/>
+                      <use class="con-icon con-icon--minus" href="#con-icon-minus" x="9" y="6" width="20" height="20"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="45" height="39"/>
+                    </g>
+                    <g id="f-hours" class="con-input" transform="translate(44 2)" role="spinbutton" tabindex="0" aria-label="Weekly hours">
+                      <text x="51.2" y="25" text-anchor="middle">32</text>
+                    </g>
+                    <g class="con-inset" transform="translate(146.5 6)" role="button" tabindex="0" aria-label="More hours">
+                      <rect class="con-face" x="0" y="0" width="38" height="32"/>
+                      <use class="con-icon con-icon--plus" href="#con-icon-plus" x="9" y="6" width="20" height="20"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="45" height="39"/>
+                    </g>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="197.5" height="51"/>
+                  </g>
+                </g>
+                <g id="range" data-demo="range" class="con-field" transform="translate(975.5 860)">
+                  <g class="con-label">
+                    <text x="0" y="17">Text size</text>
+                    <text class="con-note" x="185.7" y="17">16 px</text>
+                  </g>
+                  <g id="f-size" class="con-range" transform="translate(0 28)" role="slider" tabindex="0" aria-valuemin="12" aria-valuemax="24" aria-valuenow="16" aria-label="Text size16 px">
+                    <rect class="con-hit" x="0" y="0" width="218.5" height="44" rx="22"/>
+                    <rect class="con-range__track" x="0.5" y="14" width="217.5" height="16" rx="0"/>
+                    <rect class="con-range__fill" x="0.5" y="14" width="76.5" height="16" rx="0"/>
+                    <use href="#con-range-thumb" x="65.5" y="11" width="22" height="22"/>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="225.5" height="51"/>
+                  </g>
+                  <g class="con-scale">
+                    <text x="0" y="90">12</text>
+                    <text x="51.8" y="90">15</text>
+                    <text x="103.7" y="90">18</text>
+                    <text x="155.5" y="90">21</text>
+                    <text x="207.3" y="90">24</text>
+                  </g>
+                </g>
+                <g id="color" data-demo="color" class="con-field" transform="translate(733 973)">
+                  <text class="con-label" x="0" y="17">Accent colour</text>
+                  <g class="con-box" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="188.5" height="42"/>
+                    <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                    <g id="f-color" class="con-swatch" transform="translate(6 6)" role="button" tabindex="0" aria-label="Accent colour">
+                      <rect class="con-swatch__ball" width="74" height="32" fill="#ff9d1e"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="81" height="39"/>
+                    </g>
+                    <text x="92" y="27.1">#ff9d1e</text>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="197.5" height="51"/>
+                  </g>
+                </g>
+                <g id="time" data-demo="time" class="con-field" transform="translate(975.5 973)">
+                  <text class="con-label" x="0" y="17">Daily summary at</text>
+                  <g class="con-box" transform="translate(28 28)">
+                    <rect class="con-face" x="1" y="1" width="188.5" height="42"/>
+                    <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                    <g id="f-time" class="con-input" transform="translate(2 2)" role="textbox" tabindex="0" aria-label="Daily summary at">
+                      <text x="12" y="25">09:00</text>
+                    </g>
+                    <use class="con-icon con-icon--clock" href="#con-icon-clock" x="157.5" y="12" width="20" height="20"/>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="197.5" height="51"/>
+                  </g>
+                </g>
+                <g id="file" data-demo="file" class="con-field con-field--wide" transform="translate(733 1065)">
+                  <text class="con-label" x="0" y="17">Profile picture</text>
+                  <g class="con-bracket con-drop" transform="translate(0 28)">
+                    <rect class="con-face" x="4" y="4" width="453" height="79.6" rx="22"/>
+                    <rect class="con-before" x="123.7" y="-1" width="213.6" height="89.6"/>
+                    <use class="con-icon con-icon--upload" href="#con-icon-upload" x="26" y="26.8" width="34" height="34"/>
+                    <text class="con-t1" x="76" y="37">Choose a file</text>
+                    <text x="157.7" y="37">or drop it here</text>
+                    <text class="con-soft" x="76" y="60.8">No file chosen</text>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="468" height="94.6" rx="29.5"/>
+                  </g>
+                </g>
+                <g id="radio" data-demo="radio" class="con-choices" transform="translate(733 1200.6)">
+                  <text class="con-legend" x="0" y="17">Visibility</text>
+                  <g class="con-choice">
+                    <g class="con-radio is-off" transform="translate(0 32)" role="radio" tabindex="0" aria-checked="false" aria-label="Public">
+                      <use href="#con-radio-off" x="0" y="0" width="26" height="26"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="33" height="33" rx="16.5"/>
+                    </g>
+                    <text x="38" y="50.1">Public</text>
+                  </g>
+                  <g class="con-choice is-selected">
+                    <g class="con-radio is-on" transform="translate(0 70)" role="radio" tabindex="0" aria-checked="true" aria-label="Team only">
+                      <use href="#con-radio-on" x="0" y="0" width="26" height="26"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="33" height="33" rx="16.5"/>
+                    </g>
+                    <text x="38" y="88.1">Team only</text>
+                  </g>
+                  <g class="con-choice">
+                    <g class="con-radio is-off" transform="translate(0 108)" role="radio" tabindex="0" aria-checked="false" aria-label="Private">
+                      <use href="#con-radio-off" x="0" y="0" width="26" height="26"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="33" height="33" rx="16.5"/>
+                    </g>
+                    <text x="38" y="126.1">Private</text>
+                  </g>
+                </g>
+                <g id="checkbox" data-demo="checkbox" class="con-choices" transform="translate(975.5 1200.6)">
+                  <text class="con-legend" x="0" y="17">Email me about</text>
+                  <g class="con-choice is-selected">
+                    <g class="con-check is-on" transform="translate(0 32)" role="checkbox" tabindex="0" aria-checked="true" aria-label="Comments">
+                      <use href="#con-check-on" x="0" y="0" width="26" height="26"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="33" height="33"/>
+                    </g>
+                    <text x="38" y="50.1">Comments</text>
+                  </g>
+                  <g class="con-choice">
+                    <g class="con-check is-off" transform="translate(0 70)" role="checkbox" tabindex="0" aria-checked="false" aria-label="Mentions">
+                      <use href="#con-check-off" x="0" y="0" width="26" height="26"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="33" height="33"/>
+                    </g>
+                    <text x="38" y="88.1">Mentions</text>
+                  </g>
+                  <g class="con-choice">
+                    <g class="con-check is-mixed" transform="translate(0 108)" role="checkbox" tabindex="0" aria-checked="mixed" aria-label="All updates">
+                      <use href="#con-check-mixed" x="0" y="0" width="26" height="26"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="33" height="33"/>
+                    </g>
+                    <text x="38" y="126.1">All updates</text>
+                  </g>
+                  <g class="con-choice is-disabled" aria-disabled="true">
+                    <use class="con-check is-disabled is-off" aria-disabled="true" href="#con-check-disabled" x="0" y="146" width="26" height="26"/>
+                    <text x="38" y="164.1">Offers</text>
+                  </g>
+                </g>
+                <g id="switch" data-demo="switch" class="con-choices" transform="translate(733 1396.6)">
+                  <g class="con-choice is-selected">
+                    <g class="con-switch is-on" transform="translate(0 4)" role="switch" tabindex="0" aria-checked="true" aria-label="Two-step sign-in">
+                      <use href="#con-switch-on" x="0" y="0" width="58" height="26"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="65" height="33" rx="16.5"/>
+                    </g>
+                    <text x="70" y="22.1">Two-step sign-in</text>
+                  </g>
+                  <g class="con-choice">
+                    <g class="con-switch is-off" transform="translate(0 42)" role="switch" tabindex="0" aria-checked="false" aria-label="Beta features">
+                      <use href="#con-switch-off" x="0" y="0" width="58" height="26"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="65" height="33" rx="16.5"/>
+                    </g>
+                    <text x="70" y="60.1">Beta features</text>
+                  </g>
+                </g>
+                <g id="segmented" data-demo="segmented" transform="translate(975.5 1396.6)">
+                  <text class="con-legend" x="0" y="17">Theme</text>
+                  <g class="con-segmented">
+                    <g transform="translate(0 28)">
+                      <path class="con-face" d="M20 0h48.8v40h-48.8a20 20 0 0 1 -20 -20v0a20 20 0 0 1 20 -20z"/>
+                      <text x="25.8" y="30">Light</text>
+                      <path class="con-ring" d="M20 -3.5h52.3v47h-52.3a23.5 23.5 0 0 1 -23.5 -23.5v0a23.5 23.5 0 0 1 23.5 -23.5z"/>
+                    </g>
+                    <g transform="translate(74.8 28)">
+                      <rect class="con-face" x="0" y="0" width="68.8" height="40"/>
+                      <text x="26.9" y="30">Dark</text>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="75.8" height="47"/>
+                    </g>
+                    <g class="is-selected" transform="translate(149.7 28)">
+                      <path class="con-face" d="M0 0h48.8a20 20 0 0 1 20 20v0a20 20 0 0 1 -20 20h-48.8v-40z"/>
+                      <text x="27.7" y="30">Auto</text>
+                      <rect class="con-before" x="11" y="0" width="5" height="40"/>
+                      <path class="con-ring" d="M-3.5 -3.5h52.3a23.5 23.5 0 0 1 23.5 23.5v0a23.5 23.5 0 0 1 -23.5 23.5h-52.3v-47z"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g id="buttons">
+            <g class="con-bar">
+              <text id="h-buttons" class="con-beam__title" x="228" y="1536.2">Buttons</text>
+              <g class="con-seg con-c2" transform="translate(320.1 1510.2)">
+                <rect class="con-face" x="0" y="0" width="83" height="26"/>
+              </g>
+              <g class="con-seg con-c3" transform="translate(409.1 1510.2)">
+                <rect class="con-face" x="0" y="0" width="580.9" height="26"/>
+              </g>
+              <g class="con-seg con-c5" transform="translate(996 1510.2)">
+                <rect class="con-face" x="0" y="0" width="166" height="26"/>
+              </g>
+              <g class="con-cap con-c1" transform="translate(1168 1510.2)">
+                <path class="con-face" d="M0 0h13a13 13 0 0 1 13 13v0a13 13 0 0 1 -13 13h-13v-26z"/>
+              </g>
+            </g>
+            <g class="con-row">
+              <g id="button-primary" data-demo="button-primary" class="con-btn con-btn--primary" transform="translate(228 1556.2)" role="button" tabindex="0">
+                <path class="con-face" d="M0 0h128.5a22 22 0 0 1 22 22v0a22 22 0 0 1 -22 22h-128.5v-44z"/>
+                <text x="16" y="32">Save changes</text>
+                <rect class="con-after" x="123.5" y="-1" width="5" height="46"/>
+                <path class="con-ring" d="M-3.5 -3.5h132a25.5 25.5 0 0 1 25.5 25.5v0a25.5 25.5 0 0 1 -25.5 25.5h-132v-51z"/>
+              </g>
+              <g id="button-secondary" data-demo="button-secondary" class="con-btn" transform="translate(388.5 1556.2)" role="button" tabindex="0">
+                <rect class="con-face" x="0" y="0" width="100.5" height="44" rx="22"/>
+                <text x="30" y="32">Cancel</text>
+                <rect class="con-ring" x="-3.5" y="-3.5" width="107.5" height="51" rx="25.5"/>
+              </g>
+              <g id="button-text" data-demo="button-text" class="con-btn con-btn--text" transform="translate(499 1556.2)" role="button" tabindex="0">
+                <rect class="con-face" x="0" y="0" width="161.3" height="44"/>
+                <use class="con-dot" href="#con-dot" x="8" y="20" width="9" height="11"/>
+                <text x="26" y="32">Reset to defaults</text>
+                <rect class="con-ring" x="-3.5" y="-3.5" width="168.3" height="51"/>
+              </g>
+              <g id="button-danger" data-demo="button-danger" class="con-btn con-btn--danger" transform="translate(670.3 1556.2)" role="button" tabindex="0">
+                <path class="con-face" d="M22 0h142.1v44h-142.1a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                <text x="40" y="32">Delete account</text>
+                <rect class="con-after" x="22" y="-1" width="5" height="46"/>
+                <path class="con-ring" d="M22 -3.5h145.6v51h-145.6a25.5 25.5 0 0 1 -25.5 -25.5v0a25.5 25.5 0 0 1 25.5 -25.5z"/>
+              </g>
+              <g id="button-icon" data-demo="button-icon" class="con-btn con-btn--icon" transform="translate(844.4 1556.2)" role="button" tabindex="0" aria-label="Edit profile">
+                <path class="con-face" d="M0 0h30a22 22 0 0 1 22 22v0a22 22 0 0 1 -22 22h-30v-44z"/>
+                <use class="con-icon con-icon--edit" href="#con-icon-edit" x="16" y="11.5" width="20" height="20"/>
+                <path class="con-ring" d="M-3.5 -3.5h33.5a25.5 25.5 0 0 1 25.5 25.5v0a25.5 25.5 0 0 1 -25.5 25.5h-33.5v-51z"/>
+              </g>
+              <g id="button-disabled" data-demo="button-disabled" class="con-btn con-btn--primary is-disabled" transform="translate(906.4 1556.2)" aria-disabled="true">
+                <path class="con-face" d="M1 1h109a21 21 0 0 1 21 21v0a21 21 0 0 1 -21 21h-109v-42z"/>
+                <text x="65.5" y="32" text-anchor="middle">Publish</text>
+                <rect class="con-after" x="108" y="2" width="2" height="40"/>
+              </g>
+              <g id="button-loading" data-demo="button-loading" class="con-btn con-btn--primary is-busy" transform="translate(1048.4 1556.2)" role="button" tabindex="0" aria-busy="true">
+                <path class="con-face" d="M0 0h115.5a22 22 0 0 1 22 22v0a22 22 0 0 1 -22 22h-115.5v-44z"/>
+                <g class="con-spinner">
+                  <g transform="translate(16 19)">
+                    <rect class="con-face" x="0" y="0" width="7" height="17"/>
+                  </g>
+                  <g transform="translate(26 19)">
+                    <rect class="con-face" x="0" y="0" width="7" height="17"/>
+                  </g>
+                  <g transform="translate(36 19)">
+                    <rect class="con-face" x="0" y="0" width="7" height="17"/>
+                  </g>
+                </g>
+                <text x="52" y="32">Saving</text>
+                <rect class="con-after" x="110.5" y="-1" width="5" height="46"/>
+                <path class="con-ring" d="M-3.5 -3.5h119a25.5 25.5 0 0 1 25.5 25.5v0a25.5 25.5 0 0 1 -25.5 25.5h-119v-51z"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g id="sessions" class="con-frame con-frame--right">
+        <g class="con-beam">
+          <g class="con-cap con-cap--left con-c5" transform="translate(24 1662.2)">
+            <path class="con-face" d="M14 0h14v28h-14a14 14 0 0 1 -14 -14v0a14 14 0 0 1 14 -14z"/>
+          </g>
+          <g class="con-seg con-c5" transform="translate(58 1662.2)">
+            <rect class="con-face" x="0" y="0" width="210.7" height="28"/>
+          </g>
+          <text id="h-sessions" class="con-beam__title" x="280.7" y="1690.2">Recent sessions</text>
+          <g class="con-seg con-c2" transform="translate(462 1662.2)">
+            <rect class="con-face" x="0" y="0" width="52.7" height="28"/>
+          </g>
+          <g class="con-seg con-c4" transform="translate(520.6 1662.2)">
+            <rect class="con-face" x="0" y="0" width="421.4" height="28"/>
+          </g>
+          <g class="con-elbow con-elbow--tr con-c5" transform="translate(948 1662.2)">
+            <path class="con-face" d="M308 146V88A88 88 0 0 0 220 0H0V28H98A34 34 0 0 1 132 62V146z"/>
+            <text class="con-code" x="266.1" y="135">06-029</text>
+          </g>
+        </g>
+        <g class="con-rail">
+          <g class="con-block con-c4" transform="translate(1080 1814.2)">
+            <rect class="con-face" x="0" y="0" width="176" height="40.4"/>
+            <text class="con-code" x="134.1" y="29.4">06-350</text>
+          </g>
+          <g class="con-block con-c1" transform="translate(1080 1860.5)">
+            <rect class="con-face" x="0" y="0" width="176" height="50.5"/>
+            <text class="con-code" x="134.1" y="39.5">06-811</text>
+          </g>
+          <g class="con-block con-c3" transform="translate(1080 1917.1)">
+            <rect class="con-face" x="0" y="0" width="176" height="39.1"/>
+            <text class="con-code" x="134.1" y="28.1">06-492</text>
+          </g>
+        </g>
+        <g class="con-beam con-beam--bottom">
+          <g class="con-cap con-cap--left con-c1" transform="translate(24 2080.2)">
+            <path class="con-face" d="M14 0h14v28h-14a14 14 0 0 1 -14 -14v0a14 14 0 0 1 14 -14z"/>
+          </g>
+          <g class="con-seg con-c1" transform="translate(58 2080.2)">
+            <rect class="con-face" x="0" y="0" width="96.9" height="28"/>
+          </g>
+          <g class="con-seg con-c3" transform="translate(160.9 2080.2)">
+            <rect class="con-face" x="0" y="0" width="581.3" height="28"/>
+          </g>
+          <g class="con-seg con-c5" transform="translate(748.2 2080.2)">
+            <rect class="con-face" x="0" y="0" width="193.8" height="28"/>
+          </g>
+          <g class="con-elbow con-elbow--br con-c3" transform="translate(948 1962.2)">
+            <path class="con-face" d="M308 0V58A88 88 0 0 1 220 146H0V118H98A34 34 0 0 0 132 84V0z"/>
+            <text class="con-code" x="266.1" y="23">06-774</text>
+          </g>
+        </g>
+        <g class="con-main">
+          <g class="con-table-wrap">
+            <g id="table" data-demo="table" class="con-table" transform="translate(24 1718.2)">
+              <g class="con-table__head">
+                <g class="con-cell con-c4" transform="translate(4 4)">
+                  <rect class="con-face" x="0" y="0" width="135.6" height="36"/>
+                  <g class="con-choice">
+                    <g class="con-check is-mixed" transform="translate(10 8)" role="checkbox" tabindex="0" aria-label="Select all sessions" aria-checked="mixed">
+                      <use href="#con-check-mixed" x="0" y="0" width="22" height="22"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="29" height="29"/>
+                    </g>
+                    <text x="40" y="26">Select</text>
+                  </g>
+                </g>
+                <g class="con-sort" transform="translate(143.6 4)" role="button" tabindex="0">
+                  <rect class="con-face" x="0" y="0" width="199" height="36"/>
+                  <text x="10" y="27">Device</text>
+                  <use class="con-icon con-icon--sort" href="#con-icon-sort" x="175" y="14" width="14" height="14"/>
+                  <rect class="con-ring" x="-3.5" y="-3.5" width="206" height="43"/>
+                </g>
+                <g class="con-sort con-c2" transform="translate(346.6 4)" role="button" tabindex="0">
+                  <rect class="con-face" x="0" y="0" width="178.8" height="36"/>
+                  <text x="10" y="27">Place</text>
+                  <use class="con-icon con-icon--sort" href="#con-icon-sort" x="154.8" y="14" width="14" height="14"/>
+                  <rect class="con-ring" x="-3.5" y="-3.5" width="185.8" height="43"/>
+                </g>
+                <g class="is-sorted is-descending">
+                  <g class="con-sort" transform="translate(529.5 4)" role="button" tabindex="0">
+                    <rect class="con-face" x="0" y="0" width="202.6" height="36"/>
+                    <text x="10" y="27">Last active</text>
+                    <use class="con-icon con-icon--sort" href="#con-icon-sort" x="178.6" y="14" width="14" height="14"/>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="209.6" height="43"/>
+                  </g>
+                </g>
+                <g class="con-sort con-c5" transform="translate(736 4)" role="button" tabindex="0">
+                  <rect class="con-face" x="0" y="0" width="131.7" height="36"/>
+                  <text x="10" y="27">Status</text>
+                  <use class="con-icon con-icon--sort" href="#con-icon-sort" x="107.7" y="14" width="14" height="14"/>
+                  <rect class="con-ring" x="-3.5" y="-3.5" width="138.7" height="43"/>
+                </g>
+                <g class="con-cell" transform="translate(871.8 4)">
+                  <rect class="con-face" x="0" y="0" width="152.2" height="36"/>
+                  <text x="10" y="27">Actions</text>
+                </g>
+              </g>
+              <g class="con-line-row">
+                <g transform="translate(4 44)">
+                  <rect class="con-face" x="0" y="0" width="135.6" height="42"/>
+                  <g class="con-choice">
+                    <g class="con-check is-off" transform="translate(10 6.6)" role="checkbox" tabindex="0" aria-label="Select Example laptop" aria-checked="false">
+                      <use href="#con-check-off" x="0" y="0" width="26" height="26"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="33" height="33"/>
+                    </g>
+                  </g>
+                </g>
+                <g class="con-t2" transform="translate(143.6 44)">
+                  <rect class="con-face" x="0" y="0" width="199" height="42"/>
+                  <text x="10" y="26.1">Example laptop</text>
+                </g>
+                <g class="con-t4" transform="translate(346.6 44)">
+                  <rect class="con-face" x="0" y="0" width="178.8" height="42"/>
+                  <text x="10" y="26.1">Example City</text>
+                </g>
+                <g class="con-t6" transform="translate(529.5 44)">
+                  <rect class="con-face" x="0" y="0" width="202.6" height="42"/>
+                  <text x="10" y="26.1">2025-01-05 09:30</text>
+                </g>
+                <g transform="translate(736 44)">
+                  <rect class="con-face" x="0" y="0" width="131.7" height="42"/>
+                  <g class="con-badge con-good" transform="translate(10 8)">
+                    <path class="con-face" d="M0 0h44.6a13 13 0 0 1 13 13v0a13 13 0 0 1 -13 13h-44.6v-26z"/>
+                    <text x="9" y="19">Active</text>
+                  </g>
+                </g>
+                <g transform="translate(871.8 44)">
+                  <rect class="con-face" x="0" y="0" width="152.2" height="42"/>
+                  <g class="con-btn con-btn--small" transform="translate(10 5)" role="button" tabindex="0" aria-label="Sign out Example laptop">
+                    <rect class="con-face" x="0" y="0" width="80.6" height="32" rx="16"/>
+                    <text x="18" y="24">Sign out</text>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="87.6" height="39" rx="19.5"/>
+                  </g>
+                </g>
+              </g>
+              <g class="con-line-row is-selected">
+                <g transform="translate(4 90)">
+                  <rect class="con-face" x="0" y="0" width="135.6" height="42"/>
+                  <g class="con-choice is-selected">
+                    <g class="con-check is-on" transform="translate(10 6.6)" role="checkbox" tabindex="0" aria-label="Select Example phone" aria-checked="true">
+                      <use href="#con-check-on" x="0" y="0" width="26" height="26"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="33" height="33"/>
+                    </g>
+                  </g>
+                </g>
+                <g class="con-t2" transform="translate(143.6 90)">
+                  <rect class="con-face" x="0" y="0" width="199" height="42"/>
+                  <text x="10" y="26.1">Example phone</text>
+                </g>
+                <g class="con-t4" transform="translate(346.6 90)">
+                  <rect class="con-face" x="0" y="0" width="178.8" height="42"/>
+                  <text x="10" y="26.1">Example City</text>
+                </g>
+                <g class="con-t6" transform="translate(529.5 90)">
+                  <rect class="con-face" x="0" y="0" width="202.6" height="42"/>
+                  <text x="10" y="26.1">2025-01-04 18:12</text>
+                </g>
+                <g transform="translate(736 90)">
+                  <rect class="con-face" x="0" y="0" width="131.7" height="42"/>
+                  <g class="con-badge con-good" transform="translate(10 8)">
+                    <path class="con-face" d="M0 0h44.6a13 13 0 0 1 13 13v0a13 13 0 0 1 -13 13h-44.6v-26z"/>
+                    <text x="9" y="19">Active</text>
+                  </g>
+                </g>
+                <g transform="translate(871.8 90)">
+                  <rect class="con-face" x="0" y="0" width="152.2" height="42"/>
+                  <g class="con-btn con-btn--small" transform="translate(10 5)" role="button" tabindex="0" aria-label="Sign out Example phone">
+                    <rect class="con-face" x="0" y="0" width="80.6" height="32" rx="16"/>
+                    <text x="18" y="24">Sign out</text>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="87.6" height="39" rx="19.5"/>
+                  </g>
+                </g>
+              </g>
+              <g class="con-line-row">
+                <g transform="translate(4 136)">
+                  <rect class="con-face" x="0" y="0" width="135.6" height="42"/>
+                  <g class="con-choice">
+                    <g class="con-check is-off" transform="translate(10 6.6)" role="checkbox" tabindex="0" aria-label="Select Example tablet" aria-checked="false">
+                      <use href="#con-check-off" x="0" y="0" width="26" height="26"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="33" height="33"/>
+                    </g>
+                  </g>
+                </g>
+                <g class="con-t2" transform="translate(143.6 136)">
+                  <rect class="con-face" x="0" y="0" width="199" height="42"/>
+                  <text x="10" y="26.1">Example tablet</text>
+                </g>
+                <g class="con-t4" transform="translate(346.6 136)">
+                  <rect class="con-face" x="0" y="0" width="178.8" height="42"/>
+                  <text x="10" y="26.1">Sample Town</text>
+                </g>
+                <g class="con-t6" transform="translate(529.5 136)">
+                  <rect class="con-face" x="0" y="0" width="202.6" height="42"/>
+                  <text x="10" y="26.1">2025-01-03 21:45</text>
+                </g>
+                <g transform="translate(736 136)">
+                  <rect class="con-face" x="0" y="0" width="131.7" height="42"/>
+                  <g class="con-badge con-c4" transform="translate(10 8)">
+                    <path class="con-face" d="M0 0h29.6a13 13 0 0 1 13 13v0a13 13 0 0 1 -13 13h-29.6v-26z"/>
+                    <text x="9" y="19">Idle</text>
+                  </g>
+                </g>
+                <g transform="translate(871.8 136)">
+                  <rect class="con-face" x="0" y="0" width="152.2" height="42"/>
+                  <g class="con-btn con-btn--small" transform="translate(10 5)" role="button" tabindex="0" aria-label="Sign out Example tablet">
+                    <rect class="con-face" x="0" y="0" width="80.6" height="32" rx="16"/>
+                    <text x="18" y="24">Sign out</text>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="87.6" height="39" rx="19.5"/>
+                  </g>
+                </g>
+              </g>
+              <g class="con-line-row">
+                <g transform="translate(4 182)">
+                  <rect class="con-face" x="0" y="0" width="135.6" height="42"/>
+                  <g class="con-choice">
+                    <g class="con-check is-off" transform="translate(10 6.6)" role="checkbox" tabindex="0" aria-label="Select Office desktop" aria-checked="false">
+                      <use href="#con-check-off" x="0" y="0" width="26" height="26"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="33" height="33"/>
+                    </g>
+                  </g>
+                </g>
+                <g class="con-t2" transform="translate(143.6 182)">
+                  <rect class="con-face" x="0" y="0" width="199" height="42"/>
+                  <text x="10" y="26.1">Office desktop</text>
+                </g>
+                <g class="con-t4" transform="translate(346.6 182)">
+                  <rect class="con-face" x="0" y="0" width="178.8" height="42"/>
+                  <text x="10" y="26.1">Sample Town</text>
+                </g>
+                <g class="con-t6" transform="translate(529.5 182)">
+                  <rect class="con-face" x="0" y="0" width="202.6" height="42"/>
+                  <text x="10" y="26.1">2025-01-02 08:05</text>
+                </g>
+                <g transform="translate(736 182)">
+                  <rect class="con-face" x="0" y="0" width="131.7" height="42"/>
+                  <g class="con-badge con-c4" transform="translate(10 8)">
+                    <path class="con-face" d="M0 0h29.6a13 13 0 0 1 13 13v0a13 13 0 0 1 -13 13h-29.6v-26z"/>
+                    <text x="9" y="19">Idle</text>
+                  </g>
+                </g>
+                <g transform="translate(871.8 182)">
+                  <rect class="con-face" x="0" y="0" width="152.2" height="42"/>
+                  <g class="con-btn con-btn--small" transform="translate(10 5)" role="button" tabindex="0" aria-label="Sign out Office desktop">
+                    <rect class="con-face" x="0" y="0" width="80.6" height="32" rx="16"/>
+                    <text x="18" y="24">Sign out</text>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="87.6" height="39" rx="19.5"/>
+                  </g>
+                </g>
+              </g>
+              <g class="con-line-row">
+                <g transform="translate(4 228)">
+                  <rect class="con-face" x="0" y="0" width="135.6" height="42"/>
+                  <g class="con-choice">
+                    <g class="con-check is-off" transform="translate(10 6.6)" role="checkbox" tabindex="0" aria-label="Select Unknown browser" aria-checked="false">
+                      <use href="#con-check-off" x="0" y="0" width="26" height="26"/>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="33" height="33"/>
+                    </g>
+                  </g>
+                </g>
+                <g class="con-t2" transform="translate(143.6 228)">
+                  <rect class="con-face" x="0" y="0" width="199" height="42"/>
+                  <text x="10" y="26.1">Unknown browser</text>
+                </g>
+                <g class="con-t4" transform="translate(346.6 228)">
+                  <rect class="con-face" x="0" y="0" width="178.8" height="42"/>
+                  <text x="10" y="26.1">Placeholder Bay</text>
+                </g>
+                <g class="con-t6" transform="translate(529.5 228)">
+                  <rect class="con-face" x="0" y="0" width="202.6" height="42"/>
+                  <text x="10" y="26.1">2025-01-01 02:20</text>
+                </g>
+                <g transform="translate(736 228)">
+                  <rect class="con-face" x="0" y="0" width="131.7" height="42"/>
+                  <g class="con-badge con-c7" transform="translate(10 8)">
+                    <path class="con-face" d="M0 0h50a13 13 0 0 1 13 13v0a13 13 0 0 1 -13 13h-50v-26z"/>
+                    <text x="9" y="19">Expired</text>
+                  </g>
+                </g>
+                <g transform="translate(871.8 228)">
+                  <rect class="con-face" x="0" y="0" width="152.2" height="42"/>
+                  <g class="con-btn con-btn--small" transform="translate(10 5)" role="button" tabindex="0" aria-label="Sign out Unknown browser">
+                    <rect class="con-face" x="0" y="0" width="80.6" height="32" rx="16"/>
+                    <text x="18" y="24">Sign out</text>
+                    <rect class="con-ring" x="-3.5" y="-3.5" width="87.6" height="39" rx="19.5"/>
+                  </g>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g id="pagination" data-demo="pagination" class="con-pagination" transform="translate(24 2014.2)" role="group" aria-label="Pages">
+            <g class="con-page-btn is-disabled" aria-disabled="true">
+              <path class="con-face" d="M19 0h68.9v38h-68.9a19 19 0 0 1 -19 -19v0a19 19 0 0 1 19 -19z"/>
+              <text x="22" y="29">Previous</text>
+            </g>
+            <g class="con-page-btn is-current" transform="translate(93.9 0)" role="button" tabindex="0" aria-current="page">
+              <rect class="con-face" x="0" y="0" width="66" height="38"/>
+              <text x="47" y="29">1</text>
+              <rect class="con-ring" x="-3.5" y="-3.5" width="73" height="45"/>
+            </g>
+            <g class="con-page-btn" transform="translate(165.9 0)" role="button" tabindex="0">
+              <rect class="con-face" x="0" y="0" width="46" height="38"/>
+              <text x="27" y="29">2</text>
+              <rect class="con-ring" x="-3.5" y="-3.5" width="53" height="45"/>
+            </g>
+            <g class="con-page-btn" transform="translate(217.9 0)" role="button" tabindex="0">
+              <rect class="con-face" x="0" y="0" width="46" height="38"/>
+              <text x="27" y="29">3</text>
+              <rect class="con-ring" x="-3.5" y="-3.5" width="53" height="45"/>
+            </g>
+            <g class="con-page-btn" transform="translate(269.9 0)" role="button" tabindex="0">
+              <path class="con-face" d="M0 0h42.8a19 19 0 0 1 19 19v0a19 19 0 0 1 -19 19h-42.8v-38z"/>
+              <text x="12" y="29">Next</text>
+              <path class="con-ring" d="M-3.5 -3.5h46.3a22.5 22.5 0 0 1 22.5 22.5v0a22.5 22.5 0 0 1 -22.5 22.5h-46.3v-45z"/>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g class="con-frame">
+        <g class="con-beam">
+          <g class="con-elbow con-elbow--tl con-c4" transform="translate(24 2114.2)">
+            <path class="con-face" d="M0 146V88A88 88 0 0 1 88 0H308V28H210A34 34 0 0 0 176 62V146z"/>
+            <text class="con-code" x="134.1" y="135">07-105</text>
+          </g>
+          <g class="con-seg con-c4" transform="translate(338 2114.2)">
+            <rect class="con-face" x="0" y="0" width="379" height="28"/>
+          </g>
+          <g class="con-seg con-c7" transform="translate(723 2114.2)">
+            <rect class="con-face" x="0" y="0" width="47.4" height="28"/>
+          </g>
+          <g class="con-seg con-c2" transform="translate(776.3 2114.2)">
+            <rect class="con-face" x="0" y="0" width="189.5" height="28"/>
+          </g>
+          <g class="con-seg con-c5" transform="translate(971.8 2114.2)">
+            <rect class="con-face" x="0" y="0" width="284.2" height="28"/>
+          </g>
+        </g>
+        <g class="con-rail">
+          <g class="con-block con-c5" transform="translate(24 2266.2)">
+            <rect class="con-face" x="0" y="0" width="176" height="132"/>
+            <text class="con-code" x="134.1" y="121">07-266</text>
+          </g>
+          <g class="con-block con-c3" transform="translate(24 2404.2)">
+            <rect class="con-face" x="0" y="0" width="176" height="230.1"/>
+            <text class="con-code" x="134.1" y="219.1">07-913</text>
+          </g>
+          <g class="con-block con-c1" transform="translate(24 2640.3)">
+            <rect class="con-face" x="0" y="0" width="176" height="68.3"/>
+            <text class="con-code" x="134.1" y="57.3">07-038</text>
+          </g>
+          <g class="con-block con-c4" transform="translate(24 2714.6)">
+            <rect class="con-face" x="0" y="0" width="176" height="181.1"/>
+            <text class="con-code" x="134.1" y="170.1">08-547</text>
+          </g>
+          <g class="con-block con-c2" transform="translate(24 2901.7)">
+            <rect class="con-face" x="0" y="0" width="176" height="92.8"/>
+            <text class="con-code" x="134.1" y="81.8">08-180</text>
+          </g>
+          <g class="con-block con-c3" transform="translate(24 3000.5)">
+            <rect class="con-face" x="0" y="0" width="176" height="132"/>
+            <text class="con-code" x="134.1" y="121">08-629</text>
+          </g>
+        </g>
+        <g class="con-main con-stack">
+          <g id="alerts" data-demo="alerts" transform="translate(228 2170.2)" role="group" aria-label="Messages">
+            <g class="con-alert con-alert--info">
+              <g class="con-alert__cap">
+                <path class="con-face" d="M38 0h28v76h-28a38 38 0 0 1 -38 -38v0a38 38 0 0 1 38 -38z"/>
+                <use class="con-icon con-icon--info" href="#con-icon-info" x="22" y="23" width="30" height="30"/>
+              </g>
+              <text class="con-alert__title" x="84" y="33.1">Information</text>
+              <text x="84" y="59.1">Placeholder text for a neutral note.</text>
+              <g class="con-alert__end" transform="translate(485 0)">
+                <rect class="con-face" x="0" y="0" width="14" height="76"/>
+              </g>
+            </g>
+            <g class="con-alert con-alert--success">
+              <g class="con-alert__cap" transform="translate(529 0)">
+                <path class="con-face" d="M38 0h28v76h-28a38 38 0 0 1 -38 -38v0a38 38 0 0 1 38 -38z"/>
+                <use class="con-icon con-icon--check" href="#con-icon-check" x="22" y="23" width="30" height="30"/>
+              </g>
+              <text class="con-alert__title" x="613" y="33.1">Success</text>
+              <text x="613" y="59.1">Placeholder text for a finished action.</text>
+              <g class="con-alert__end" transform="translate(1014 0)">
+                <rect class="con-face" x="0" y="0" width="14" height="76"/>
+              </g>
+            </g>
+            <g class="con-alert con-alert--warning">
+              <g class="con-alert__cap" transform="translate(0 92)">
+                <path class="con-face" d="M38 0h28v76h-28a38 38 0 0 1 -38 -38v0a38 38 0 0 1 38 -38z"/>
+                <use class="con-icon con-icon--alert" href="#con-icon-alert" x="22" y="23" width="30" height="30"/>
+              </g>
+              <text class="con-alert__title" x="84" y="125.1">Warning</text>
+              <text x="84" y="151.1">Placeholder text for something to check.</text>
+              <g class="con-alert__end" transform="translate(485 92)">
+                <rect class="con-face" x="0" y="0" width="14" height="76"/>
+              </g>
+            </g>
+            <g class="con-alert con-alert--error">
+              <g class="con-alert__cap" transform="translate(529 92)">
+                <path class="con-face" d="M38 0h28v76h-28a38 38 0 0 1 -38 -38v0a38 38 0 0 1 38 -38z"/>
+                <use class="con-icon con-icon--close" href="#con-icon-close" x="22" y="23" width="30" height="30"/>
+              </g>
+              <text class="con-alert__title" x="613" y="125.1">Error</text>
+              <text x="613" y="151.1">Placeholder text for something that failed.</text>
+              <g class="con-alert__end" transform="translate(1014 92)">
+                <rect class="con-face" x="0" y="0" width="14" height="76"/>
+              </g>
+            </g>
+          </g>
+          <g class="con-columns">
+            <g id="overlays" class="con-stack">
+              <g class="con-bar">
+                <text id="h-overlays" class="con-beam__title" x="228" y="2392.2">Overlays</text>
+                <g class="con-seg con-c4" transform="translate(331.7 2366.2)">
+                  <rect class="con-face" x="0" y="0" width="210.2" height="26"/>
+                </g>
+                <g class="con-seg con-c3" transform="translate(547.9 2366.2)">
+                  <rect class="con-face" x="0" y="0" width="140.1" height="26"/>
+                </g>
+                <g class="con-cap con-c1" transform="translate(694 2366.2)">
+                  <path class="con-face" d="M0 0h13a13 13 0 0 1 13 13v0a13 13 0 0 1 -13 13h-13v-26z"/>
+                </g>
+              </g>
+              <g class="con-btn is-open" transform="translate(228 2420.2)" role="button" tabindex="0" aria-expanded="true">
+                <rect class="con-face" x="0" y="0" width="196.7" height="44" rx="22"/>
+                <text x="30" y="32">Project actions</text>
+                <use class="con-icon con-icon--chevron" href="#con-icon-chevron" x="154.7" y="15" width="20" height="20"/>
+                <rect class="con-ring" x="-3.5" y="-3.5" width="203.7" height="51" rx="25.5"/>
+              </g>
+              <g id="menu" data-demo="menu" class="con-menu" transform="translate(228 2470.2)" role="menu" aria-label="Project actions">
+                <rect class="con-face" x="0" y="0" width="236" height="148"/>
+                <path class="con-before" d="M16 0h0v148h0a16 16 0 0 1 -16 -16v-116a16 16 0 0 1 16 -16z"/>
+                <g transform="translate(22 0)" role="menuitem" tabindex="0">
+                  <rect class="con-face" x="0" y="0" width="214" height="42"/>
+                  <use class="con-icon con-icon--edit" href="#con-icon-edit" x="12" y="14" width="20" height="20"/>
+                  <text x="174.5" y="30">Edit</text>
+                  <rect class="con-ring" x="-3.5" y="-3.5" width="221" height="49"/>
+                </g>
+                <g transform="translate(22 48)" role="menuitem" tabindex="0">
+                  <rect class="con-face" x="0" y="0" width="214" height="42"/>
+                  <use class="con-icon con-icon--copy" href="#con-icon-copy" x="12" y="14" width="20" height="20"/>
+                  <text x="133.5" y="30">Duplicate</text>
+                  <rect class="con-ring" x="-3.5" y="-3.5" width="221" height="49"/>
+                </g>
+                <g class="con-divider" transform="translate(22 96)">
+                  <rect class="con-face" x="0" y="0" width="214" height="4"/>
+                </g>
+                <g class="con-menu__danger" transform="translate(22 106)" role="menuitem" tabindex="0">
+                  <rect class="con-face" x="0" y="0" width="214" height="42"/>
+                  <use class="con-icon con-icon--trash" href="#con-icon-trash" x="12" y="14" width="20" height="20"/>
+                  <text x="157.6" y="30">Delete</text>
+                  <rect class="con-ring" x="-3.5" y="-3.5" width="221" height="49"/>
+                </g>
+              </g>
+              <g id="tooltip" data-demo="tooltip" class="con-tip is-open" transform="translate(568 2496.2)">
+                <g class="con-btn con-btn--icon" role="button" tabindex="0" aria-label="Copy">
+                  <path class="con-face" d="M0 0h30a22 22 0 0 1 22 22v0a22 22 0 0 1 -22 22h-30v-44z"/>
+                  <use class="con-icon con-icon--copy" href="#con-icon-copy" x="16" y="11.5" width="20" height="20"/>
+                  <path class="con-ring" d="M-3.5 -3.5h33.5a25.5 25.5 0 0 1 25.5 25.5v0a25.5 25.5 0 0 1 -25.5 25.5h-33.5v-51z"/>
+                </g>
+                <g id="tip" class="con-tooltip" transform="translate(26 -59.8)">
+                  <path class="con-face" d="M0 0h130.1a16.9 16.9 0 0 1 16.9 16.9v0a16.9 16.9 0 0 1 -16.9 16.9h-130.1v-33.8z"/>
+                  <rect class="con-before" x="0" y="33.8" width="2" height="20"/>
+                  <text x="11" y="22">Copied to clipboard</text>
+                  <use href="#con-tooltip-after" x="-4" y="47.8" width="10" height="12"/>
+                </g>
+              </g>
+              <g id="dialog" data-demo="dialog" class="con-dialog con-frame" transform="translate(228 2646.2)">
+                <g class="con-beam">
+                  <g class="con-elbow con-elbow--tl con-bad">
+                    <path class="con-face" d="M0 78V48A48 48 0 0 1 48 0H96V24H82A20 20 0 0 0 62 44V78z"/>
+                  </g>
+                  <text id="dialog-title" class="con-beam__title" x="108" y="24">Delete account?</text>
+                  <g class="con-seg con-c3" transform="translate(268.5 0)">
+                    <rect class="con-face" x="0" y="0" width="181.5" height="24"/>
+                  </g>
+                  <g class="con-cap con-c1" transform="translate(456 0)">
+                    <path class="con-face" d="M0 0h12a12 12 0 0 1 12 12v0a12 12 0 0 1 -12 12h-12v-24z"/>
+                  </g>
+                </g>
+                <g class="con-rail">
+                  <g class="con-block con-c2" transform="translate(0 84)">
+                    <rect class="con-face" x="0" y="0" width="62" height="34"/>
+                    <use class="con-icon con-icon--trash" href="#con-icon-trash" x="18" y="4" width="26" height="26"/>
+                  </g>
+                </g>
+                <g class="con-beam con-beam--bottom">
+                  <g class="con-elbow con-elbow--bl con-c3" transform="translate(0 124)">
+                    <path class="con-face" d="M0 0V30A48 48 0 0 0 48 78H96V54H82A20 20 0 0 1 62 34V0z"/>
+                  </g>
+                  <g class="con-seg con-c4" transform="translate(102 178)">
+                    <rect class="con-face" x="0" y="0" width="279" height="24"/>
+                  </g>
+                  <g class="con-seg con-c1" transform="translate(387 178)">
+                    <rect class="con-face" x="0" y="0" width="93" height="24"/>
+                  </g>
+                </g>
+                <g class="con-main">
+                  <text id="dialog-text" x="84" y="63">This removes the placeholder account.</text>
+                  <g class="con-row">
+                    <g class="con-btn" transform="translate(84 91.8)" role="button" tabindex="0">
+                      <rect class="con-face" x="0" y="0" width="100.5" height="44" rx="22"/>
+                      <text x="30" y="32">Cancel</text>
+                      <rect class="con-ring" x="-3.5" y="-3.5" width="107.5" height="51" rx="25.5"/>
+                    </g>
+                    <g class="con-btn con-btn--danger" transform="translate(194.5 91.8)" role="button" tabindex="0">
+                      <path class="con-face" d="M22 0h78.4v44h-78.4a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                      <text x="40" y="32">Delete</text>
+                      <rect class="con-after" x="22" y="-1" width="5" height="46"/>
+                      <path class="con-ring" d="M22 -3.5h81.9v51h-81.9a25.5 25.5 0 0 1 -25.5 -25.5v0a25.5 25.5 0 0 1 25.5 -25.5z"/>
+                    </g>
+                  </g>
+                </g>
+              </g>
+            </g>
+            <g class="con-stack">
+              <g id="accordion" data-demo="accordion" class="con-accordion" transform="translate(764 2366.2)">
+                <g class="con-accordion__item">
+                  <g class="con-accordion__head is-open" role="button" tabindex="0" aria-expanded="true">
+                    <path class="con-face" d="M22 0h470v44h-470a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                    <text x="42" y="32">First section</text>
+                    <use class="con-icon con-icon--chevron" href="#con-icon-chevron" x="461" y="17" width="17" height="17"/>
+                    <rect class="con-after" x="22" y="-1" width="5" height="46"/>
+                    <path class="con-ring" d="M22 -3.5h473.5v51h-473.5a25.5 25.5 0 0 1 -25.5 -25.5v0a25.5 25.5 0 0 1 25.5 -25.5z"/>
+                  </g>
+                  <g class="con-accordion__body">
+                    <path class="con-before" d="M0 50h22v51.8h0a22 22 0 0 1 -22 -22v-29.8z"/>
+                    <text x="42" y="81">Placeholder text of the first section. It is open when the page loads.</text>
+                  </g>
+                </g>
+                <g class="con-accordion__item">
+                  <g class="con-accordion__head" transform="translate(0 107.8)" role="button" tabindex="0" aria-expanded="false">
+                    <path class="con-face" d="M22 0h470v44h-470a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                    <text x="42" y="32">Second section</text>
+                    <use class="con-icon con-icon--chevron" href="#con-icon-chevron" x="461" y="17" width="17" height="17"/>
+                    <rect class="con-after" x="22" y="-1" width="5" height="46"/>
+                    <path class="con-ring" d="M22 -3.5h473.5v51h-473.5a25.5 25.5 0 0 1 -25.5 -25.5v0a25.5 25.5 0 0 1 25.5 -25.5z"/>
+                  </g>
+                </g>
+              </g>
+              <g id="empty-state" data-demo="empty-state" class="con-bracket con-empty" transform="translate(764 2546)" role="group" aria-label="Projects">
+                <rect class="con-face" x="4" y="4" width="484" height="346.6" rx="22"/>
+                <rect class="con-before" x="131.8" y="-1" width="228.5" height="356.6"/>
+                <svg class="con-plot" viewBox="0 0 400 170" aria-hidden="true" x="30" y="30" width="432" height="183.6">
+                  <g class="con-s4" stroke-width="2">
+                  <ellipse cx="200" cy="85" rx="150" ry="62"/>
+                  <ellipse cx="200" cy="85" rx="96" ry="38"/>
+                  </g>
+                  <g class="con-s0" stroke-width="2">
+                  <path d="M20 85H380M200 8V162"/>
+                  </g>
+                  <circle class="con-f1" cx="200" cy="85" r="22"/>
+                  <circle class="con-f6" cx="118" cy="65" r="9"/>
+                  <circle class="con-f7" cx="326" cy="118" r="12"/>
+                  <g class="con-s2" stroke-width="2">
+                  <path d="M118 65V22H72M326 118V148H354M212 73 244 22H292"/>
+                  </g>
+                  <g class="con-f2">
+                  <path d="M72 15l6 7-6 7-6-7zM354 141l6 7-6 7-6-7zM292 15l6 7-6 7-6-7z"/>
+                  </g>
+                  <g class="con-f6">
+                  <text x="24" y="29">41-7</text>
+                  <text x="304" y="29">08-2</text>
+                  <text x="366" y="155">63-5</text>
+                  </g>
+                </svg>
+                <text class="con-title" x="160.5" y="260.6">No projects yet</text>
+                <g class="con-btn con-btn--primary" transform="translate(164.7 280.6)" role="button" tabindex="0">
+                  <path class="con-face" d="M0 0h140.7a22 22 0 0 1 22 22v0a22 22 0 0 1 -22 22h-140.7v-44z"/>
+                  <text x="16" y="32">Create project</text>
+                  <rect class="con-after" x="135.7" y="-1" width="5" height="46"/>
+                  <path class="con-ring" d="M-3.5 -3.5h144.2a25.5 25.5 0 0 1 25.5 25.5v0a25.5 25.5 0 0 1 -25.5 25.5h-144.2v-51z"/>
+                </g>
+              </g>
+            </g>
+          </g>
+          <g id="state-samples">
+            <g class="con-bar">
+              <text id="h-states" class="con-beam__title" x="228" y="2954.6">States</text>
+              <g class="con-seg con-c5" transform="translate(307.2 2928.6)">
+                <rect class="con-face" x="0" y="0" width="100.5" height="26"/>
+              </g>
+              <g class="con-seg con-c2" transform="translate(413.7 2928.6)">
+                <rect class="con-face" x="0" y="0" width="301.6" height="26"/>
+              </g>
+              <g class="con-seg con-c3" transform="translate(721.3 2928.6)">
+                <rect class="con-face" x="0" y="0" width="502.7" height="26"/>
+              </g>
+              <g class="con-cap con-c1" transform="translate(1230 2928.6)">
+                <path class="con-face" d="M0 0h13a13 13 0 0 1 13 13v0a13 13 0 0 1 -13 13h-13v-26z"/>
+              </g>
+            </g>
+            <g id="states" data-demo="states" transform="translate(228 2974.6)">
+              <text class="con-label" x="0" y="17">Normal</text>
+              <g class="con-box" transform="translate(28 28)">
+                <rect class="con-face" x="1" y="1" width="158" height="42"/>
+                <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                <g class="con-input" transform="translate(2 2)" role="textbox" tabindex="0" aria-label="Normal field">
+                  <text x="12" y="25">Text</text>
+                </g>
+                <rect class="con-ring" x="-3.5" y="-3.5" width="167" height="51"/>
+              </g>
+              <g class="con-btn con-btn--primary" transform="translate(0 86)" role="button" tabindex="0">
+                <path class="con-face" d="M0 0h110a22 22 0 0 1 22 22v0a22 22 0 0 1 -22 22h-110v-44z"/>
+                <text x="44.9" y="32">Button</text>
+                <rect class="con-after" x="105" y="-1" width="5" height="46"/>
+                <path class="con-ring" d="M-3.5 -3.5h113.5a25.5 25.5 0 0 1 25.5 25.5v0a25.5 25.5 0 0 1 -25.5 25.5h-113.5v-51z"/>
+              </g>
+              <text class="con-label" x="210" y="17">Hover</text>
+              <g class="con-box" transform="translate(238 28)">
+                <rect class="con-face" x="1" y="1" width="158" height="42"/>
+                <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                <g class="con-input is-hover" transform="translate(2 2)" role="textbox" tabindex="0" aria-label="Hover field">
+                  <text x="12" y="25">Text</text>
+                </g>
+                <rect class="con-ring" x="-3.5" y="-3.5" width="167" height="51"/>
+              </g>
+              <g class="con-btn con-btn--primary is-hover" transform="translate(210 86)" role="button" tabindex="0">
+                <path class="con-face" d="M0 0h110a22 22 0 0 1 22 22v0a22 22 0 0 1 -22 22h-110v-44z"/>
+                <text x="44.9" y="32">Button</text>
+                <rect class="con-after" x="105" y="-1" width="5" height="46"/>
+                <path class="con-ring" d="M-3.5 -3.5h113.5a25.5 25.5 0 0 1 25.5 25.5v0a25.5 25.5 0 0 1 -25.5 25.5h-113.5v-51z"/>
+              </g>
+              <text class="con-label" x="420" y="17">Focus</text>
+              <g class="con-box" transform="translate(448 28)">
+                <rect class="con-face" x="1" y="1" width="158" height="42"/>
+                <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                <g class="con-input is-focus" transform="translate(2 2)" role="textbox" tabindex="0" aria-label="Focus field">
+                  <text x="12" y="25">Text</text>
+                </g>
+                <rect class="con-ring" x="-3.5" y="-3.5" width="167" height="51"/>
+              </g>
+              <g class="con-btn con-btn--primary is-focus" transform="translate(420 86)" role="button" tabindex="0">
+                <path class="con-face" d="M0 0h110a22 22 0 0 1 22 22v0a22 22 0 0 1 -22 22h-110v-44z"/>
+                <text x="44.9" y="32">Button</text>
+                <rect class="con-after" x="105" y="-1" width="5" height="46"/>
+                <path class="con-ring" d="M-3.5 -3.5h113.5a25.5 25.5 0 0 1 25.5 25.5v0a25.5 25.5 0 0 1 -25.5 25.5h-113.5v-51z"/>
+              </g>
+              <text class="con-label" x="630" y="17">Active</text>
+              <g class="con-box" transform="translate(658 28)">
+                <rect class="con-face" x="1" y="1" width="158" height="42"/>
+                <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                <g class="con-input is-active" transform="translate(2 2)" role="textbox" tabindex="0" aria-label="Active field">
+                  <text x="12" y="25">Text</text>
+                </g>
+                <rect class="con-ring" x="-3.5" y="-3.5" width="167" height="51"/>
+              </g>
+              <g class="con-btn con-btn--primary is-active" transform="translate(630 86)" role="button" tabindex="0">
+                <path class="con-face" d="M0 0h110a22 22 0 0 1 22 22v0a22 22 0 0 1 -22 22h-110v-44z"/>
+                <text x="44.9" y="32">Button</text>
+                <rect class="con-after" x="105" y="-1" width="5" height="46"/>
+                <path class="con-ring" d="M-3.5 -3.5h113.5a25.5 25.5 0 0 1 25.5 25.5v0a25.5 25.5 0 0 1 -25.5 25.5h-113.5v-51z"/>
+              </g>
+              <text class="con-label" x="840" y="17">Disabled</text>
+              <g class="con-box" transform="translate(868 28)">
+                <rect class="con-face" x="1" y="1" width="158" height="42"/>
+                <path class="con-before" d="M-6 0h0v44h0a22 22 0 0 1 -22 -22v0a22 22 0 0 1 22 -22z"/>
+                <text class="con-input is-disabled" aria-disabled="true" x="14" y="27">Text</text>
+                <rect class="con-ring" x="-3.5" y="-3.5" width="167" height="51"/>
+              </g>
+              <g class="con-btn con-btn--primary is-disabled" transform="translate(840 86)" aria-disabled="true">
+                <path class="con-face" d="M1 1h109a21 21 0 0 1 21 21v0a21 21 0 0 1 -21 21h-109v-42z"/>
+                <text x="42.9" y="32">Button</text>
+                <rect class="con-after" x="108" y="2" width="2" height="40"/>
+              </g>
+            </g>
+          </g>
+        </g>
+      </g>
+      <g id="footer" data-demo="footer" class="con-beam con-beam--bottom con-footer" transform="translate(24 3238.6)">
+        <g class="con-elbow con-elbow--bl con-c1" transform="translate(0 -100)">
+          <path class="con-face" d="M0 0V40A88 88 0 0 0 88 128H308V100H210A34 34 0 0 1 176 66V0z"/>
+          <text class="con-code" x="134.1" y="23">09-300</text>
+        </g>
+        <g class="con-seg con-c1" transform="translate(314 0)">
+          <rect class="con-face" x="0" y="0" width="114.9" height="28"/>
+        </g>
+        <text class="con-beam__text" x="440.9" y="19">Placeholder footer</text>
+        <g class="con-seg con-c3" transform="translate(565.4 0)">
+          <rect class="con-face" x="0" y="0" width="344.7" height="28"/>
+        </g>
+        <g class="con-seg con-c5" transform="translate(916.1 0)">
+          <rect class="con-face" x="0" y="0" width="114.9" height="28"/>
+        </g>
+        <a class="con-beam__text con-link" transform="translate(1037 -1)" href="#">
+          <rect class="con-face" x="0" y="0" width="48.2" height="30"/>
+          <text x="24.1" y="20" text-anchor="middle">Terms</text>
+          <rect class="con-ring" x="-3.5" y="-3.5" width="55.2" height="37"/>
+        </a>
+        <g class="con-seg con-c4" transform="translate(1091.2 0)">
+          <rect class="con-face" x="0" y="0" width="46" height="28"/>
+        </g>
+        <a class="con-beam__text con-link" transform="translate(1143.2 -1)" href="#">
+          <rect class="con-face" x="0" y="0" width="54.8" height="30"/>
+          <text x="27.4" y="20" text-anchor="middle">Privacy</text>
+          <rect class="con-ring" x="-3.5" y="-3.5" width="61.8" height="37"/>
+        </a>
+        <g class="con-cap con-c4" transform="translate(1204 0)">
+          <path class="con-face" d="M0 0h14a14 14 0 0 1 14 14v0a14 14 0 0 1 -14 14h-14v-28z"/>
+        </g>
+      </g>
+    </g>
+  </g>
+</svg>

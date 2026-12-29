@@ -4,7 +4,7 @@ Usage: tools/check-svg.py FILE.svg [FILE.svg ...]
 
 Each file: well-formed, has a viewBox and a <title>, unique ids, every reference (href, url(#...), aria-labelledby)
 points to an id in it, every var(--x) without a fallback is defined, no <foreignObject>, bitmap, script or address
-outside the file. If more than one file is given, their <style> and <defs> must be the same."""
+outside the file. A font may be embedded as a data URI. If more than one file is given, their <style> and <defs> must be the same."""
 import re
 import sys
 import xml.etree.ElementTree as ET
@@ -45,7 +45,7 @@ def check(path):
             elif name != "a":
                 bad.append(f"reference outside the file: {h}")
     bad += [f"no such id: #{r}" for r in sorted(refs - ids)]
-    bad += [f"address outside the file: {u}" for u in re.findall(r"@import[^;]+|url\([\"']?(?!#)[^)]+\)", text)]
+    bad += [f"address outside the file: {u[:80]}" for u in re.findall(r"@import[^;]+|url\((?![\"']?(?:#|data:font/))[^)]+\)", text)]
     defined = set(re.findall(r"(--[\w-]+)\s*:", text))
     bad += [f"not defined: {v}" for v in sorted(set(re.findall(r"var\((--[\w-]+)\s*\)", text)) - defined)]
     shared = "".join(re.findall(r"<style>.*?</style>|<defs.*?</defs>", text, re.S))

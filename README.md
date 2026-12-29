@@ -17,7 +17,11 @@ Generates UI templates in SVG and HTML (other formats later) from sketches of UI
 <td width="33%" valign="top"><a href="templates/maternal-ui-svg-1/"><img src="docs/thumbnails/maternal-ui-svg-1.png" alt="Demo page of Maternal UI (SVG)"></a><br><b>Maternal UI (SVG)</b><br><code>maternal-ui-svg-1</code></td>
 </tr>
 <tr>
+<td width="33%" valign="top"><a href="templates/starfleet-ui-standard-html-1/"><img src="docs/thumbnails/starfleet-ui-standard-html-1.png" alt="Demo page of Starfleet UI Standard (HTML)"></a><br><b>Starfleet UI Standard (HTML)</b><br><code>starfleet-ui-standard-html-1</code></td>
+<td width="33%" valign="top"><a href="templates/starfleet-ui-standard-svg-1/"><img src="docs/thumbnails/starfleet-ui-standard-svg-1.png" alt="Demo page of Starfleet UI Standard (SVG)"></a><br><b>Starfleet UI Standard (SVG)</b><br><code>starfleet-ui-standard-svg-1</code></td>
 <td width="33%" valign="top"><a href="templates/the-internet-of-seuss-1/"><img src="docs/thumbnails/the-internet-of-seuss-1.png" alt="Demo page of The Internet of Seuss (HTML)"></a><br><b>The Internet of Seuss (HTML)</b><br><code>the-internet-of-seuss-1</code></td>
+</tr>
+<tr>
 <td width="33%" valign="top"><a href="templates/vanille-1/"><img src="docs/thumbnails/vanille-1.png" alt="Demo page of Vanille (HTML)"></a><br><b>Vanille (HTML)</b><br><code>vanille-1</code></td>
 </tr>
 </table>
@@ -115,7 +119,9 @@ Working by hand? Open `demo.html` or `demo.svg` to copy markup, and look up the 
 | `tools/check-scroll.mjs FILE.html [WIDTHxHEIGHT] [--cpu]` | Scrolls a page to the end and back in headless Chrome and times the frames; fails if over 5% come late. Also prints the size of the files the page loads. |
 | `tools/check-svg.py FILE.svg ...` | Checks that SVG files are well-formed and self-contained: `viewBox`, title, unique ids, every reference found, no bitmaps or `foreignObject`. Several files of one theme must share the same styles and definitions. |
 | `tools/check-docs.py FOLDER` | Checks that the files, classes, ids and properties named in `manifest.md` and `instructions.md` exist in the folder. |
+| `tools/motion-sheet.mjs FILE OUT.png "JS" [--area=...] [--before="JS"] [--every=40] [--count=12]` | Makes a contact sheet of a transition or animation, frame by frame, to look for jumps and flicker. "JS" starts it, such as a click; the comment at the top lists the options. |
 | `tools/html-to-svg.mjs PAGE.html THEME.svg OUT.svg [WIDTH]` | Lays out a themed HTML page and writes it as real SVG (groups, shapes, text, symbols), with the `<style>` and `<defs>` of THEME.svg. For themes made in both formats. |
+| `tools/narrow-font.mjs SPEC.json OUT.ttf [--css FILE ...]` | Makes a tall, very condensed display font from upright strokes with rounded corners, from a spec in `tools/specs/`. `--css` puts it as a data URI in a CSS file, or an SVG with a `<style>`, that has a `/* font */ /* end font */` mark. For Starfleet UI Standard: `tools/narrow-font.mjs tools/specs/starfleet-ui-standard-font.json renders/console-narrow.ttf --css templates/starfleet-ui-standard-html-1/starfleet-ui-standard.css templates/starfleet-ui-standard-svg-1/starfleet-ui-standard.svg templates/starfleet-ui-standard-svg-1/demo.svg`. |
 | `tools/gallery.py [FOLDER ...]` | Makes the thumbnail of each given template, and of any without one, then rewrites the gallery in this README. |
 | `tools/textile.mjs SPEC.json OUT_FOLDER [NAME ...]` | Draws textile textures fibre by fibre (pile, long or dyed fur in overlapping locks, and felt), the fuzzy outline and rim of pads, stitched icons and stuffed shapes, from a spec in `tools/specs/`. For Furry Fun: `tools/textile.mjs tools/specs/furry-fun.json templates/furry-fun-1`. |
 | `tools/cut-font.mjs SPEC.json OUT.ttf` | Makes a font of wedge-cut paper letters from strokes in `tools/specs/`, with two alternating cuts of each small letter and each Hebrew letter. For The Internet of Seuss: `tools/cut-font.mjs tools/specs/the-internet-of-seuss-font.json templates/the-internet-of-seuss-1/the-internet-of-seuss-letters.ttf`. |

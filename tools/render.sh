@@ -1,5 +1,5 @@
 #!/bin/bash
-# Take a picture of an HTML or SVG file with headless Chrome.
+# Take a picture of an HTML or SVG file with headless Chrome, with reduced motion, so that no animation is caught halfway.
 # Usage: tools/render.sh FILE [WIDTHxHEIGHT] [OUT.png]
 set -euo pipefail
 
@@ -31,7 +31,7 @@ cat > "$tmp/frame.html" <<HTML
 <iframe src="$url"></iframe>
 HTML
 
-"$chrome" --headless --disable-gpu --hide-scrollbars --no-first-run \
+"$chrome" --headless --disable-gpu --hide-scrollbars --no-first-run --force-prefers-reduced-motion \
   --user-data-dir="$tmp/profile" --window-size="${size/x/,}" --virtual-time-budget=2000 \
   --screenshot="$tmp/shot.png" "file://$tmp/frame.html" 2> "$tmp/log" ||
   { cat "$tmp/log" >&2; die "Chrome failed"; }
