@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Internet of Seuss: Hebrew letters</title>
+<link rel="stylesheet" href="the-internet-of-seuss-parts.css">
+<link rel="stylesheet" href="the-internet-of-seuss.css">
+<script src="the-internet-of-seuss-pen.js" defer></script>
+<script src="the-internet-of-seuss.js" defer></script>
+<style>
+  /* Layout of this page only. */
+  .main { gap: 54px; padding-bottom: 60px; }
+  .top { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 30px; padding: 24px 0 36px; }
+  .abc { font: 400 clamp(56px, 9.6vw, 122px)/1.2 var(--ds-font); color: var(--ds-letters); display: flex; flex-wrap: wrap; gap: 0 .2em; }
+  .pairs { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 26px; }
+  .pair { display: grid; justify-items: center; gap: 4px; text-align: center; }
+  .pair .ds-display { font-size: 68px; line-height: 1.2; color: var(--ds-ink); }
+  .small { font: 400 20px/1.5 var(--ds-font); }
+  .sizes p { font-family: var(--ds-font); line-height: 1.35; }
+  .signs { display: grid; justify-items: center; isolation: isolate; }
+  .signs .ds-sign + .ds-sign { margin-top: 7px; }
+  .signs .ds-trunk { margin-top: -8px; z-index: -1; }
+  .two { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: 44px; align-items: start; }
+  .mixed p { font: 400 clamp(26px, 3.4vw, 40px)/1.4 var(--ds-font); }
+  .mixed p + p { font-size: 20px; }
+  @media (max-width: 900px) { .two { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 700px) {
+    .top nav { flex: 1 1 100%; }
+    .pairs { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; } .pair .ds-display { font-size: 48px; }
+    .ds-empty > .ds-sign { font-size: 28px; }
+  }
+</style>
+</head>
+<body class="ds">
+<div class="ds-page">
+  <div class="top">
+    <header class="ds-brand"><span class="ds-tuft ds-orange" role="img" aria-label="תמונת פרופיל">אב</span><span>אותיות בעברית</span></header>
+    <nav aria-label="ראשי">
+      <ul class="ds-places ds-places--line">
+        <li><a class="ds-place" href="#">בית</a></li>
+        <li><a class="ds-place" href="#">פרויקטים</a></li>
+        <li><a class="ds-place ds-place--right" href="#" aria-current="page">פרופיל</a></li>
+        <li><a class="ds-place" href="#">עזרה</a></li>
+      </ul>
+    </nav>
+  </div>
+
+  <main class="ds-stack main">
+    <section id="alphabet" aria-labelledby="h-alphabet">
+      <h1 class="ds-hidden" id="h-alphabet">כל האותיות</h1>
+      <p class="abc"><span>א</span><span class="ds-letters-2">ב</span><span>ג</span><span class="ds-letters-2">ד</span><span>ה</span><span class="ds-letters-2">ו</span><span>ז</span><span class="ds-letters-2">ח</span><span>ט</span><span class="ds-letters-2">י</span><span>כ</span><span class="ds-letters-2">ך</span><span>ל</span><span class="ds-letters-2">מ</span><span>ם</span><span class="ds-letters-2">נ</span><span>ן</span><span class="ds-letters-2">ס</span><span>ע</span><span class="ds-letters-2">פ</span><span>ף</span><span class="ds-letters-2">צ</span><span>ץ</span><span class="ds-letters-2">ק</span><span>ר</span><span class="ds-letters-2">ש</span><span>ת</span><span class="ds-letters-2">־</span><span>׳</span><span class="ds-letters-2">״</span><span>₪</span></p>
+    </section>
+
+    <section class="ds-board" id="look-alikes" aria-labelledby="h-pairs">
+      <h2 class="ds-sign" id="h-pairs">אותיות דומות</h2>
+      <div class="pairs">
+      <div class="ds-board ds-board--thin ds-sky pair"><span class="ds-display">ד ר</span><span class="small">דוד רץ</span></div>
+      <div class="ds-board ds-board--thin ds-yellow pair"><span class="ds-display">ב כ</span><span class="small">בכל בית</span></div>
+      <div class="ds-board ds-board--thin ds-lilac pair"><span class="ds-display">ה ח ת</span><span class="small">החתול חזר</span></div>
+      <div class="ds-board ds-board--thin ds-lime pair"><span class="ds-display">ו ז ן</span><span class="small">זמן וחזון</span></div>
+      <div class="ds-board ds-board--thin ds-pink pair"><span class="ds-display">ם ס</span><span class="small">סיום קסם</span></div>
+      <div class="ds-board ds-board--thin ds-orange pair"><span class="ds-display">ג נ</span><span class="small">גינה נאה</span></div>
+      <div class="ds-board ds-board--thin ds-salmon pair"><span class="ds-display">ט מ</span><span class="small">מטמון</span></div>
+      <div class="ds-board ds-board--thin ds-paper pair"><span class="ds-display">ע צ</span><span class="small">עץ וצבע</span></div>
+      <div class="ds-board ds-board--thin ds-ochre pair"><span class="ds-display">י ו</span><span class="small">יומיים</span></div>
+      <div class="ds-board ds-board--thin ds-mauve pair"><span class="ds-display">ך ן</span><span class="small">לך לישון</span></div>
+      </div>
+    </section>
+
+    <section class="ds-board ds-sky ds-dots sizes" id="sizes" aria-labelledby="h-sizes">
+      <h2 class="ds-sign ds-sign--left ds-pink" id="h-sizes">גדול וקטן</h2>
+      <p style="font-size:clamp(34px, 5.6vw, 66px)">עטלף אבק נס דרך מזגן שהתפוצץ כי חם</p>
+      <p style="font-size:32px">עטלף אבק נס דרך מזגן שהתפוצץ כי חם</p>
+      <p style="font-size:20px">עטלף אבק נס דרך מזגן שהתפוצץ כי חם</p>
+      <p style="font-size:16px">עטלף אבק נס דרך מזגן שהתפוצץ כי חם</p>
+      <p class="ds-letters-2" style="font-size:40px">אא בב גג דד הה וו זז חח טט יי ככ לל ממ ננ סס עע פפ צצ קק רר שש תת</p>
+    </section>
+
+    <div class="two" id="signs">
+      <div class="signs">
+        <span class="ds-sign ds-lime">הגדרות</span>
+        <span class="ds-sign ds-sign--left ds-salmon">שמירה</span>
+        <span class="ds-sign ds-lilac">פרטים אישיים</span>
+        <span class="ds-sign ds-sign--flat ds-yellow">התראות</span>
+        <span class="ds-trunk ds-trunk--up" aria-hidden="true"></span>
+      </div>
+      <div class="ds-house">
+        <span class="ds-roof" aria-hidden="true"></span>
+        <section class="ds-board ds-yellow ds-stack" style="gap:16px" aria-labelledby="h-card">
+          <h2 class="ds-title" id="h-card">מחיקת חשבון</h2>
+          <p>טקסט רץ בעברית מוצג בגופן של המערכת, ישר וקל לקריאה. הכותרות, השלטים והכפתורים מוצגים באותיות הגזורות. <a class="ds-link" href="#">מידע נוסף</a></p>
+          <div class="ds-row">
+            <button class="ds-btn ds-btn--danger" type="button"><span class="ds-icon ds-icon--trash"></span>מחיקה</button>
+            <button class="ds-btn" type="button">ביטול</button>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="ds-board" id="buttons" aria-labelledby="h-buttons">
+      <h2 class="ds-sign ds-orange" id="h-buttons">כפתורים</h2>
+      <div class="ds-row">
+        <button class="ds-btn ds-btn--primary" type="button">שמירת השינויים</button>
+        <button class="ds-btn ds-yellow" type="button">ביטול</button>
+        <button class="ds-btn ds-btn--text" type="button">איפוס ההגדרות</button>
+        <button class="ds-btn ds-btn--danger" type="button">מחיקת חשבון</button>
+        <button class="ds-btn ds-btn--small" type="button">יציאה</button>
+        <button class="ds-btn ds-btn--primary" type="button" disabled>פרסום</button>
+        <button class="ds-btn ds-btn--primary" type="button" aria-busy="true"><span class="ds-spinner"></span>בשמירה</button>
+      </div>
+    </section>
+
+    <section class="ds-board ds-lilac ds-dots" id="fields" aria-labelledby="h-fields">
+      <h2 class="ds-sign ds-lime" id="h-fields">שדות ובחירות</h2>
+      <div class="ds-form">
+        <div class="ds-field"><label class="ds-label" for="h-name">שם מלא</label><div class="ds-box"><input id="h-name" value="ישראל לדוגמה" autocomplete="off"></div><p class="ds-help">השם שיוצג בפרופיל.</p></div>
+        <div class="ds-field"><label class="ds-label" for="h-land">מדינה</label><div class="ds-box"><select id="h-land"><option>ארץ לדוגמה</option><option>אי לדוגמה</option></select><span class="ds-end"><span class="ds-icon ds-icon--chevron"></span></span></div></div>
+        <div class="ds-field"><label class="ds-label" for="h-tags">כישורים</label><div class="ds-box ds-tags"><span class="ds-tag">מחקר<button class="ds-end" type="button" aria-label="הסרת מחקר"><span class="ds-icon ds-icon--close"></span></button></span><span class="ds-tag">כתיבה<button class="ds-end" type="button" aria-label="הסרת כתיבה"><span class="ds-icon ds-icon--close"></span></button></span><input id="h-tags" placeholder="הוספה" autocomplete="off"></div></div>
+        <div class="ds-field"><label class="ds-label" for="h-size">גודל טקסט <output data-ds-value-of="h-size"></output></label><input class="ds-range" id="h-size" type="range" min="12" max="24" value="15"></div>
+      </div>
+      <div class="ds-choices">
+        <label class="ds-choice"><input class="ds-check" type="checkbox" checked>תגובות</label>
+        <label class="ds-choice"><input class="ds-radio" type="radio" name="who" checked>ציבורי</label>
+        <label class="ds-choice"><input class="ds-radio" type="radio" name="who">פרטי</label>
+        <label class="ds-choice"><input class="ds-switch" type="checkbox" role="switch" checked>כניסה בשני שלבים</label>
+        <label class="ds-choice"><input class="ds-switch" type="checkbox" role="switch">תכונות ניסיוניות</label>
+      </div>
+    </section>
+
+    <section class="ds-board mixed ds-stack" style="gap:18px" id="mixed" aria-labelledby="h-mixed">
+      <h2 class="ds-sign ds-sign--left ds-sky" style="justify-self:start" id="h-mixed">עברית ואנגלית</h2>
+      <p>פרופיל של Alex Sample, גרסה 2.0, במחיר 145 ₪</p>
+      <p>המנכ״לית כתבה צ׳ק על 360 ₪ לסניף תל־אביב, ושלחה אותו עם Placeholder App ב־09:30.</p>
+      <div class="ds-progress" style="max-width:460px">
+        <span class="ds-legend" id="h-progress">הפרופיל מלא ב־70%</span>
+        <div class="ds-progress__track" role="progressbar" aria-labelledby="h-progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="70" style="--ds-value: 70%" data-ds-pen><span class="ds-trunk"><span class="ds-tuft"></span></span></div>
+      </div>
+      <nav class="ds-breadcrumb" aria-label="מיקום"><ol><li><a class="ds-link" href="#">בית</a></li><li><a class="ds-link" href="#">חשבון</a></li><li aria-current="page">פרופיל</li></ol></nav>
+      <nav class="ds-places ds-places--line" style="justify-content:flex-start" aria-label="עמודים" data-ds-pages>
+        <button class="ds-place ds-place--left" type="button" data-ds-move="-1" disabled>הקודם</button>
+        <button class="ds-place" type="button" aria-current="page">1</button>
+        <button class="ds-place" type="button">2</button>
+        <button class="ds-place" type="button">3</button>
+        <button class="ds-place ds-place--right" type="button" data-ds-move="1">הבא</button>
+      </nav>
+    </section>
+
+    <section class="ds-empty" aria-label="פרויקטים">
+      <span class="ds-hill ds-hill--slab" aria-hidden="true"></span>
+      <span class="ds-tree" style="right:5%;bottom:88px;width:120px;height:330px" aria-hidden="true"></span>
+      <span class="ds-tree ds-yellow" style="left:4%;bottom:84px;width:130px;height:360px" aria-hidden="true"></span>
+      <h2 class="ds-sign ds-salmon">אין פרויקטים עדיין</h2>
+      <span class="ds-trunk ds-trunk--up" aria-hidden="true"></span>
+      <button class="ds-btn ds-btn--primary" type="button"><span class="ds-icon ds-icon--plus"></span>יצירת פרויקט</button>
+    </section>
+  </main>
+</div>
+<footer class="ds-hill ds-footer"><span>כותרת תחתונה לדוגמה</span></footer>
+</body>
+</html>

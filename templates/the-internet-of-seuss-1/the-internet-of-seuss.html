@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Internet of Seuss: component reference</title>
+<link rel="stylesheet" href="the-internet-of-seuss-parts.css">
+<link rel="stylesheet" href="the-internet-of-seuss.css">
+<script src="the-internet-of-seuss-pen.js" defer></script>
+<script src="the-internet-of-seuss.js" defer></script>
+<style>
+  /* Layout of this page only. */
+  body { padding: 40px 0 0; }
+  .ds-page { padding-bottom: 60px; }
+  .swatches { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 24px; }
+  .growing { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 26px; }
+  .post { display: grid; justify-items: center; position: relative; }
+  .post > .ds-sign { margin-top: -5px; z-index: 1; }
+  .post > .ds-trunk { height: 90px; margin-top: -8px; }
+  .icons { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 18px 8px; text-align: center; font-size: 14px; --ds-icon: 30px; }
+  .icons span { display: grid; justify-items: center; gap: 4px; }
+</style>
+</head>
+<body class="ds">
+<main class="ds-page ds-stack" style="gap:52px">
+  <div>
+    <h1 class="ds-display">The Internet <span class="ds-letters-2">of Seuss</span></h1>
+    <p>Component reference. Placeholder text throughout.</p>
+  </div>
+
+  <section class="ds-board" id="boards" aria-labelledby="h-boards">
+    <h2 class="ds-sign" id="h-boards">Boards and colours</h2>
+    <div class="swatches">
+      <div class="ds-board ds-board--thin ds-paper"><code>ds-paper</code></div>
+      <div class="ds-board ds-board--thin ds-yellow ds-dots"><code>ds-yellow</code></div>
+      <div class="ds-board ds-board--thin ds-orange"><code>ds-orange</code></div>
+      <div class="ds-board ds-board--thin ds-salmon ds-dots"><code>ds-salmon</code></div>
+      <div class="ds-board ds-board--thin ds-pink"><code>ds-pink</code></div>
+      <div class="ds-board ds-board--thin ds-lilac ds-dots"><code>ds-lilac</code></div>
+      <div class="ds-board ds-board--thin ds-sky"><code>ds-sky</code></div>
+      <div class="ds-board ds-board--thin ds-lime ds-dots"><code>ds-lime</code></div>
+      <div class="ds-board ds-board--thin ds-ochre"><code>ds-ochre</code></div>
+      <div class="ds-board ds-board--thin ds-mauve ds-dots"><code>ds-mauve</code></div>
+    </div>
+  </section>
+
+  <section class="ds-grid" id="signs" aria-label="Signs">
+    <div class="post">
+      <span class="ds-sign ds-lime" style="--tilt:-4deg">Sign to the right</span>
+      <span class="ds-sign ds-sign--left ds-sky" style="--tilt:3deg">And to the left</span>
+      <span class="ds-sign ds-sign--flat ds-pink" style="--tilt:-2deg">A flat one</span>
+      <span class="ds-trunk ds-trunk--up" aria-hidden="true"></span>
+    </div>
+    <div class="ds-house">
+      <span class="ds-roof" aria-hidden="true"></span>
+      <div class="ds-board ds-sky ds-dots"><h2 class="ds-title">A board with a roof</h2><p>Placeholder text for a card.</p><hr class="ds-rule"><p>Text below a rule, with a <a class="ds-link" href="#">link</a>.</p></div>
+    </div>
+  </section>
+
+  <section id="building" aria-label="Building parts">
+    <div class="ds-plank"></div>
+    <div style="display:flex;justify-content:space-between;padding:0 24px"><span class="ds-strut ds-strut--left"></span><span class="ds-strut"></span></div>
+  </section>
+
+  <section class="growing" id="growing" aria-label="Trees">
+    <span class="ds-tree" aria-hidden="true"></span>
+    <span class="ds-tree ds-yellow" style="width:150px;height:340px" aria-hidden="true"></span>
+    <span class="ds-tree ds-lilac" style="width:90px;height:180px" aria-hidden="true"></span>
+    <span class="ds-tuft ds-tuft--big ds-orange" role="img" aria-label="Picture placeholder"><span aria-hidden="true">AB</span></span>
+    <span class="ds-tuft ds-lime" role="img" aria-label="Small picture placeholder">AB</span>
+  </section>
+
+  <section class="ds-board ds-salmon ds-dots" id="buttons" aria-labelledby="h-buttons">
+    <h2 class="ds-sign" id="h-buttons">Buttons</h2>
+    <div class="ds-row">
+      <button class="ds-btn ds-btn--primary" type="button">Primary</button>
+      <button class="ds-btn" type="button">Plain</button>
+      <button class="ds-btn ds-yellow" type="button">Coloured</button>
+      <button class="ds-btn ds-btn--danger" type="button">Danger</button>
+      <button class="ds-btn ds-btn--text" type="button">Text only</button>
+      <button class="ds-btn ds-btn--small" type="button">Small</button>
+      <button class="ds-btn ds-btn--icon ds-lime" type="button" aria-label="Edit"><span class="ds-icon ds-icon--edit"></span></button>
+      <button class="ds-btn" type="button" aria-pressed="false" data-ds-toggle>Stays down</button>
+      <button class="ds-btn" type="button" disabled>Disabled</button>
+      <button class="ds-btn ds-btn--primary" type="button" aria-busy="true"><span class="ds-spinner"></span>Busy</button>
+    </div>
+  </section>
+
+  <section class="ds-board ds-lilac" id="fields" aria-labelledby="h-fields">
+    <h2 class="ds-sign ds-sign--left ds-lime" id="h-fields">Fields and choices</h2>
+    <div class="ds-form">
+      <div class="ds-field"><label class="ds-label" for="r-text">Text</label><div class="ds-box"><input id="r-text" value="Placeholder"></div><p class="ds-help">Help text.</p></div>
+      <div class="ds-field"><label class="ds-label" for="r-list">List</label><div class="ds-box"><select id="r-list"><option>First</option><option>Second</option></select><span class="ds-end"><span class="ds-icon ds-icon--chevron"></span></span></div></div>
+      <div class="ds-field"><label class="ds-label" for="r-range">Slider <output data-ds-value-of="r-range"></output></label><input class="ds-range" id="r-range" type="range" value="60"></div>
+      <div class="ds-choices" style="margin:0;align-items:center">
+        <label class="ds-choice"><input class="ds-check" type="checkbox" checked>Check</label>
+        <label class="ds-choice"><input class="ds-radio" type="radio" checked>Radio</label>
+        <label class="ds-choice"><input class="ds-switch" type="checkbox" role="switch" checked>Switch</label>
+      </div>
+    </div>
+  </section>
+
+  <section class="ds-board" id="icons" aria-labelledby="h-icons">
+    <h2 class="ds-sign ds-orange" id="h-icons">Icons</h2>
+    <div class="icons">
+      <span><i class="ds-icon ds-icon--info"></i>info</span>
+      <span><i class="ds-icon ds-icon--success"></i>success</span>
+      <span><i class="ds-icon ds-icon--warning"></i>warning</span>
+      <span><i class="ds-icon ds-icon--error"></i>error</span>
+      <span><i class="ds-icon ds-icon--close"></i>close</span>
+      <span><i class="ds-icon ds-icon--plus"></i>plus</span>
+      <span><i class="ds-icon ds-icon--minus"></i>minus</span>
+      <span><i class="ds-icon ds-icon--chevron"></i>chevron</span>
+      <span><i class="ds-icon ds-icon--search"></i>search</span>
+      <span><i class="ds-icon ds-icon--trash"></i>trash</span>
+      <span><i class="ds-icon ds-icon--edit"></i>edit</span>
+      <span><i class="ds-icon ds-icon--copy"></i>copy</span>
+      <span><i class="ds-icon ds-icon--eye"></i>eye</span>
+      <span><i class="ds-icon ds-icon--eye-off"></i>eye-off</span>
+      <span><i class="ds-icon ds-icon--calendar"></i>calendar</span>
+      <span><i class="ds-icon ds-icon--clock"></i>clock</span>
+      <span><i class="ds-icon ds-icon--upload"></i>upload</span>
+      <span><i class="ds-icon ds-icon--sort"></i>sort</span>
+      <span><i class="ds-icon ds-icon--star"></i>star</span>
+      <span><i class="ds-icon ds-icon--bell"></i>bell</span>
+      <span><i class="ds-icon ds-icon--moon"></i>moon</span>
+      <span><i class="ds-icon ds-icon--home"></i>home</span>
+      <span><i class="ds-icon ds-icon--gear"></i>gear</span>
+    </div>
+  </section>
+</main>
+<footer class="ds-hill ds-footer">Placeholder footer</footer>
+</body>
+</html>
